@@ -490,6 +490,7 @@ var COLLS = ["users", "records", "documents", "audit", "meta", "acks", "seen", "
 var S = { users: {}, records: {}, documents: {}, audit: {}, meta: {}, acks: {}, seen: {}, former: {}, processes: {}, reports: {}, dashboards: {}, groups: {}, dms: {} };
 var loaded = {}, storeMode = "loading", storeNote = "", db = null, assets = null, downloads = null, userCap = null, mcp = null, writeChain = Promise.resolve();
 var LS_KEY = "mysite-qms-workspace-v1";
+var DEMO = {"codes": ["69a716c31b52d9f7437f3014deee2e06b7b85c0ec45e55593c5d89149a76983d", "0bf2b986b36dc950847900e766ec2f7410cba8924c5db4ff1cf4fd632d4c1e25", "4f855bf76c067c52acf71fb3492138c48a5820630348611dbc025008d66d842e", "7f62c8f7d314c141aa6ebb8b3cffeb24370eeaffa626a479b7caa97a2ab209eb", "03a6b63bea727a6d68b23ca6e999ee234a3430903220425067659c006b69f8ef"], "maxAdmins": 5}; /* the public demonstration build sets this: tools/make-public.py */
 var connLost = false, bootAt = Date.now();
 function timed(p){ return Promise.race([p, new Promise(function(_, rej){ setTimeout(function(){ rej(new Error("timeout")); }, 12000); })]); }
 function reloadPage(){ try { location.reload(); } catch (e) {} }
@@ -828,7 +829,10 @@ function heroPanel(){
 function viewSetup(){
   var emp = h("input", { class: "input", inputmode: "numeric" }), name = h("input", { class: "input", autocomplete: "name" }), mail = h("input", { class: "input", type: "text", autocomplete: "username", autocapitalize: "none" });
   var pw = h("input", { class: "input", type: "password", autocomplete: "new-password" }), err = h("div", { class: "note err", role: "alert", hidden: true });
+  var code = h("input", { class: "input", type: "text", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", placeholder: "DEMO-XXXX-XXXX-XXXX" });
   async function create(){
+    if (DEMO) { var given = code.value.trim().toUpperCase().replace(/\s+/g, ""), okCode = given && DEMO.codes.indexOf(await sha256hex("qms-demo|" + given)) >= 0;
+      if (!okCode) { err.textContent = "That access code is not valid. This demonstration is limited to " + DEMO.codes.length + " administrators, and each needs a code from the site owner."; err.hidden = false; code.focus(); return; } }
     var e = emp.value.trim(), n = name.value.trim(), p = pw.value, bad = !/^[A-Za-z0-9-]{3,20}$/.test(e) ? "Enter an employee number of 3 to 20 letters or digits." : !n ? "Enter a name." : usernameProblem(mail.value) || pwProblem(p);
     if (bad) { err.textContent = bad; err.hidden = false; return; }
     var cred = await makeCred(p);
@@ -837,9 +841,10 @@ function viewSetup(){
     await audit("Workspace set up", "First administrator " + n, e);
     render();
   }
-  [emp, name, mail, pw].forEach(function(i){ onEnter(i, create); });
+  [emp, name, mail, pw, code].forEach(function(i){ onEnter(i, create); });
   return h("div", { class: "login" }, heroPanel(), h("div", { class: "formside" }, h("div", { class: "formbox" },
     h("div", { class: "col g4" }, h("h1", null, "Set Up the Workspace"), h("p", { class: "muted" }, "No accounts exist yet. Create the first administrator.")), storeMode === "db" ? null : connNote(),
+    DEMO ? field("Access code", code, "This demonstration is limited to " + DEMO.codes.length + " administrators. Enter the code you were given.") : null,
     field("Employee number", emp), field("Full name", name), field("Username", mail), field("Password", pw, "At least " + settings().minPw + " characters, with letters and a number."), err,
     h("button", { class: "btn primary", type: "button", onclick: create }, "Create administrator"))));
 }
@@ -1670,6 +1675,8 @@ function adminUsers(u){
       var nameBad = usernameProblem(uname1.value, editId || ""); if (nameBad) return nameBad;
       var mailBad = cleanEmail(mail.value) || ssoOnly() ? emailProblem(mail.value, editId || "") : ""; if (mailBad) return mailBad;
       var r = self ? x.role : role.value, ext = r === "external";
+      if (DEMO && (r === "admin" || r === "superadmin") && !(x && (x.role === "admin" || x.role === "superadmin"))) { var admins = Object.keys(S.users).filter(function(k){ var q = S.users[k]; return q && (q.role === "admin" || q.role === "superadmin"); }).length;
+        if (admins >= DEMO.maxAdmins) return "This demonstration allows " + DEMO.maxAdmins + " administrator accounts at most. Give this person another role, or remove an administrator first."; }
       var patch = { name: name.value.trim(), username: cleanUsername(uname1.value), email: cleanEmail(mail.value), title: title.value.trim(), department: dept.value.trim().slice(0, 60), role: r, approver: appr.checked && !ext, access: { records: aRec.checked, library: aLib.checked && !ext, create: aNew.checked && !ext }, manager: mgr.value };
       async function afterSave(newId){
         var t = titleKey(patch), olds = !t || ext || (x && x.active === false) ? [] : vac.filter(function(k){ return titleKey(P(k)) === t; }), n = 0;
