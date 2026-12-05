@@ -1165,14 +1165,14 @@ function viewLibrary(u){
   return h("div", { class: "page" },
     h("div", { class: "row between g12" }, h("div", { class: "col g4" }, h("h1", null, "Library"), h("p", { class: "muted" }, "Controlled documents, organized by plant and document category.")), mayCreate ? h("button", { class: "btn primary", type: "button", onclick: newDocModal }, "New document") : null),
     ui.dropBusy ? h("div", { class: "note", role: "status" }, ui.dropBusy) : null,
-    ui.dropLog.length ? h("div", { class: "note", role: "status" }, h("ul", { style: "margin:0;padding-left:18px" }, ui.dropLog.map(function(t){ return h("li", null, t); }))) : null,
+    ui.dropLog.length ? h("div", { class: "note", role: "status" }, h("ul", { style: "margin:0;padding-left:18px" }, ui.dropLog.map(function(t){ var k = String(t).indexOf("Safe."); return k < 0 ? h("li", null, t) : h("li", null, t.slice(0, k), h("b", { style: "color:var(--ok)" }, "Safe"), t.slice(k + 4)); }))) : null,
     h("div", { class: "card pad row g16", style: "align-items:flex-end" }, h("div", { style: "flex:1 1 200px" }, field("Plant", fp)), h("div", { style: "flex:1 1 200px" }, field("Document category", fc)),
       h("div", { class: "col g4", style: "flex:1 1 200px" }, h("span", { class: "muted" }, docs.length + " of " + all.length + (all.length === 1 ? " document" : " documents")), filtered ? h("div", null, h("button", { class: "btn sm", type: "button", onclick: function(){ ui.libPlant = "all"; ui.libCat = "all"; render(); } }, "Clear filters")) : null)),
     loose && isAdmin(u) && ui.libPlant !== "none" ? h("div", { class: "note warn row between g12" }, h("span", null, loose + (loose === 1 ? " document has" : " documents have") + " no plant or category yet."), h("button", { class: "btn sm", type: "button", onclick: function(){ ui.libPlant = "none"; ui.libCat = "all"; render(); } }, "Show them")) : null,
     h("section", { class: "card list" }, docs.length ? docs.map(function(d){
       return h("div", { class: "row docrow", style: "border-bottom:1px solid var(--line)" },
         h("a", { href: "#doc-" + d.id, style: "border:0;flex:1 1 300px;width:auto" }, h("span", { class: "kind" }, d.id), h("span", { class: "grow col" }, h("b", null, d.title), h("span", { class: "muted small" }, "Version " + docVer(d) + ", revision " + d.rev + ", author " + uname(d.author) + (d.status === "In review" && d.approver ? ", sent to " + uname(d.approver) : ""))),
-          h("span", { class: "badge" + (isClassified(d) ? " plain" : " warn"), style: "white-space:normal" }, classText(d)), docBadge(d)),
+          h("span", { class: "badge" + (isClassified(d) ? " plain" : " warn"), style: "white-space:normal" }, classText(d)), docBadge(d), d.scan && !d.flag ? h("span", { class: "badge ok", title: "Security check passed on " + fmt(d.scan.at) }, "Safe") : null),
         canSend(d, u) || canRemoveDoc(d, u) || d.file || d.body ? h("div", { class: "row g8", style: "margin:8px 24px" }, dlButton(d, null, true), canSend(d, u) ? h("button", { class: "btn sm", type: "button", onclick: function(){ sendForApproval(d.id); } }, "Send for approval") : null,
           canRemoveDoc(d, u) ? h("button", { class: "btn sm", type: "button", "aria-label": "Remove " + d.id, onclick: function(){ removeDocModal(d.id); } }, "Remove") : null) : null,
         (d.past || []).filter(function(p){ return p.ver; }).slice().reverse().map(function(p){ return h("div", { class: "oldrow row g12" }, h("span", { class: "kind" }, d.id), h("span", { class: "grow col" }, h("b", null, "Version " + p.ver + " of " + (p.title || d.title)), h("span", { class: "small" }, "Revision " + p.rev + ". Replaced on " + fmt(p.replaced) + " by version " + (p.ver + 1) + ".")),
@@ -1311,9 +1311,77 @@ async function recheckAll(){
         problem = await scanBytes(extOf(d.file.name), bytes); if (!problem && d.file.sha256 && (await sha256bytes(bytes)) !== d.file.sha256) problem = "a stored file that no longer matches its fingerprint"; } catch (e) { report.unread.push(d.id); } } }
     if (problem) report.flagged.push(d.id + ": " + problem);
     if (problem && !(d.flag && d.flag.reason === problem)) { var c1 = clone(d); c1.flag = { at: Date.now(), reason: problem }; put("documents", d.id, c1); }
-    if (!problem && d.flag && report.unread.indexOf(d.id) < 0) { var c2 = clone(d); c2.flag = null; c2.scan = { at: Date.now() }; put("documents", d.id, c2); } }
+    if (!problem && (d.flag || !d.scan) && report.unread.indexOf(d.id) < 0) { var c2 = clone(d); c2.flag = null; c2.scan = { at: Date.now() }; put("documents", d.id, c2); } }
   await audit("All documents security-checked", report.total + " checked, " + report.flagged.length + " flagged" + (report.unread.length ? ", " + report.unread.length + " files could not be read" : ""));
   return report;
+}
+/* ---------- spelling check when a file is added ---------- */
+var spellLoad = null;
+function loadSpell(){ if (!spellLoad) spellLoad = new Promise(function(res, rej){ var sc = document.createElement("script"); sc.src = "spell-words.js";
+  sc.onload = function(){ if (!Array.isArray(window.QMS_WORDS)) return rej(new Error("x")); var m = new Map(); window.QMS_WORDS.forEach(function(t, i){ t.split(" ").forEach(function(w){ if (w && !m.has(w)) m.set(w, i); }); }); window.QMS_WORDS = null; res(m); };
+  sc.onerror = function(){ spellLoad = null; rej(new Error("x")); }; document.head.appendChild(sc); }); return spellLoad; }
+function spellKnown(m, w){ return m.has(w) || (/'s$/.test(w) && m.has(w.slice(0, -2))) || (w.indexOf("'") < 0 && w.length > 4 && /s$/.test(w) && m.has(w.slice(0, -1))); }
+function spellSuggest(m, w){
+  var got = {}, abc = "abcdefghijklmnopqrstuvwxyz", vow = /[aeiou]/, i, j;
+  function tryIt(c, cost){ if (c === w || !m.has(c)) return; var sc = m.get(c) * 4 + cost + (c[0] === w[0] ? 0 : 5); if (!(c in got) || sc < got[c]) got[c] = sc; }
+  for (i = 0; i < w.length - 1; i++) tryIt(w.slice(0, i) + w[i + 1] + w[i] + w.slice(i + 2), 0);
+  for (i = 0; i < w.length; i++) tryIt(w.slice(0, i) + w.slice(i + 1), w[i] === w[i - 1] ? 0 : 2);
+  for (i = 0; i <= w.length; i++) for (j = 0; j < 26; j++) tryIt(w.slice(0, i) + abc[j] + w.slice(i), abc[j] === w[i] || abc[j] === w[i - 1] ? 0 : 1);
+  for (i = 0; i < w.length; i++) for (j = 0; j < 26; j++) tryIt(w.slice(0, i) + abc[j] + w.slice(i + 1), vow.test(w[i]) && vow.test(abc[j]) ? 0 : 2);
+  return Object.keys(got).filter(function(c){ return got[c] < 24; }).sort(function(a, b){ return got[a] - got[b] || (a < b ? -1 : 1); }).slice(0, 3);
+}
+function spellFind(m, text){
+  var fixes = {}, unknown = {}, checked = 0, bad = 0, chunk = /\S+/g, c;
+  while ((c = chunk.exec(text))) {
+    var raw = c[0]; if (/[0-9@_\\\/#=<>{}\[\]|~^+*%$&]/.test(raw) || /[A-Za-z]\.[A-Za-z]/.test(raw) || /[^\x00-\x7f‘’“”–—…]/.test(raw)) continue;
+    var before = text.slice(Math.max(0, c.index - 3), c.index), start = c.index === 0 || /[.!?:;]\s*$|\n\s*$|^\s*$/.test(before) || /^[“"'(\-•*]/.test(raw), word = /[A-Za-z]+(?:['’][A-Za-z]+)?/g, w;
+    while ((w = word.exec(raw))) {
+      var tok = w[0], low = tok.toLowerCase().replace(/’/g, "'"); if (low.length < 4 || /[A-Z]/.test(tok.slice(1))) continue;
+      var cap = /^[A-Z]/.test(tok); if (cap && !(start && w.index < 2)) continue;
+      checked++; if (spellKnown(m, low)) continue; bad++;
+      var at = c.index + w.index;
+      if (fixes[low]) { fixes[low].at.push([at, tok]); continue; } if (unknown[low]) { unknown[low]++; continue; }
+      var sug = low.indexOf("'") < 0 ? spellSuggest(m, low) : []; if (sug.length) fixes[low] = { from: low, to: sug[0], options: sug, at: [[at, tok]] }; else if (!cap) unknown[low] = 1;
+    }
+  }
+  return { checked: checked, bad: bad, fixes: Object.keys(fixes).map(function(k){ return fixes[k]; }), unknown: Object.keys(unknown) };
+}
+function spellApply(text, fixes){
+  var spots = []; fixes.forEach(function(f){ f.at.forEach(function(a){ spots.push([a[0], a[1], f.to]); }); }); spots.sort(function(a, b){ return b[0] - a[0]; });
+  spots.forEach(function(x){ var to = /^[A-Z]/.test(x[1]) ? x[2][0].toUpperCase() + x[2].slice(1) : x[2]; if (text.substr(x[0], x[1].length) === x[1]) text = text.slice(0, x[0]) + to + text.slice(x[0] + x[1].length); });
+  return text;
+}
+function spellPrompt(name, found){
+  return new Promise(function(resolve){
+    var done = false, boxes = [];
+    function finish(x){ if (done) return; done = true; closeModal(); resolve(x); }
+    var n = found.fixes.reduce(function(a, f){ return a + f.at.length; }, 0);
+    var dlg = h("div", { class: "dialog", role: "dialog", "aria-modal": "true", "aria-label": "Spelling check", style: "max-width:620px" },
+      h("h2", null, "Spelling Check"),
+      h("p", null, h("b", null, name), " has " + found.fixes.length + (found.fixes.length === 1 ? " word" : " words") + " that look misspelled, in " + n + (n === 1 ? " place" : " places") + ". Untick any word that is correct as written, such as a name or a part code."),
+      h("div", { class: "col g4", style: "max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px 12px" }, found.fixes.map(function(f){
+        var cb = h("input", { type: "checkbox", checked: true, "aria-label": "Correct " + f.from }), pick = f.options.length > 1 ? h("select", { class: "input", style: "width:auto;padding:4px 8px;color:var(--ok);font-weight:600", "aria-label": "Correction for " + f.from, onchange: function(){ f.to = pick.value; } }, f.options.map(function(o){ return h("option", { value: o }, o); })) : h("b", { style: "color:var(--ok)" }, f.to); boxes.push([cb, f]);
+        return h("div", { class: "row g8 spellrow", style: "align-items:center;padding:4px 0" }, cb, h("span", { style: "color:var(--err);text-decoration:line-through" }, f.from), h("span", { "aria-hidden": "true" }, "→"), pick, h("span", { class: "muted small" }, f.at.length === 1 ? "1 place" : f.at.length + " places")); })),
+      found.unknown.length ? h("p", { class: "muted small" }, "Not recognized and left as written: " + found.unknown.slice(0, 20).join(", ") + (found.unknown.length > 20 ? " and " + (found.unknown.length - 20) + " more" : "") + ".") : null,
+      h("div", { class: "row g8", style: "justify-content:flex-end" },
+        h("button", { class: "btn", type: "button", onclick: function(){ finish("cancel"); } }, "Cancel upload"),
+        h("button", { class: "btn", type: "button", onclick: function(){ finish([]); } }, "Upload as written"),
+        h("button", { class: "btn primary", type: "button", onclick: function(){ finish(boxes.filter(function(b){ return b[0].checked; }).map(function(b){ return b[1]; })); } }, "Correct and upload")));
+    dlg.addEventListener("keydown", function(ev){ if (ev.key === "Escape") finish("cancel"); });
+    modalReturn = document.activeElement; var root = document.getElementById("overlay-root"); root.textContent = ""; root.appendChild(h("div", { class: "overlay" }, dlg)); modalOpen = true;
+    var b = dlg.querySelectorAll("button"); b[b.length - 1].focus();
+  });
+}
+async function spellStep(name, body){
+  var m; try { m = await loadSpell(); } catch (e) { return { body: body, note: " Spelling could not be checked because the word list did not load." }; }
+  var found = spellFind(m, body);
+  if (found.checked >= 20 && found.bad / found.checked > 0.4) return { body: body, note: " Spelling was not checked because the text does not look like English." };
+  if (!found.fixes.length) return { body: body, note: " Spelling checked, no mistakes found." };
+  ui.dropBusy = ""; render(); var pick = await spellPrompt(name, found);
+  if (pick === "cancel") return { cancel: true };
+  if (!pick.length) return { body: body, note: " Spelling left as written." };
+  var places = pick.reduce(function(a, f){ return a + f.at.length; }, 0);
+  return { body: spellApply(body, pick), fixed: places, list: pick.map(function(f){ return f.from + " to " + f.to; }).join(", ").slice(0, 400), note: " Spelling corrected in " + places + (places === 1 ? " place." : " places.") };
 }
 /* ---------- adding documents from files (drag and drop, or the file picker) ---------- */
 var TEXT_EXT = { txt: 1, md: 1, markdown: 1, csv: 1 }, FILE_EXT = { pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif" };
@@ -1340,6 +1408,9 @@ async function addOneFile(f, u, cls){
   if (FILE_EXT[ext] && !assets) return name + ": not added. File storage is not available to you here, so only text and Word files can be added.";
   if (!FILE_EXT[ext] && !body.trim()) return name + ": not added. No text was found in it.";
   if (body.length > MAX_TEXT) return name + ": not added. Its text is longer than " + MAX_TEXT.toLocaleString() + " characters.";
+  var sp = { note: FILE_EXT[ext] ? " Spelling is not checked in PDFs and images." : "" };
+  if (!FILE_EXT[ext] && ext !== "csv") { sp = await spellStep(name, body); if (sp.cancel) return name + ": not added. The upload was cancelled at the spelling check."; body = sp.body;
+    if (sp.fixed) await audit("Spelling corrected on upload", name.slice(0, 120) + ": " + sp.list); }
   var ex = sameNameDoc(title, cls), asVersion = false;
   if (ex) { var probe = FILE_EXT[ext] ? { name: name.slice(0, 200), type: FILE_EXT[ext], size: f.size, sha256: await sha256bytes(bytes) } : null, df = docDiff(ex, { body: body, file: probe });
     ui.dropBusy = ""; render(); var choice = await versionPrompt(ex, df);
@@ -1350,13 +1421,14 @@ async function addOneFile(f, u, cls){
     try { up = await assets.upload(new Blob([bytes], { type: FILE_EXT[ext] })); } catch (e) { return name + ": not added. The file could not be stored" + (e && e.code === "unsupported_type" ? " because its type is not accepted." : "."); }
     file = { id: String(up.id), name: name.slice(0, 200), type: FILE_EXT[ext], size: f.size, sha256: await sha256bytes(bytes) };
   }
-  if (asVersion && ex && S.documents[ex.id]) return (await addVersion(ex.id, { body: body, file: file }, u, "from file " + name.slice(0, 120) + " (security check passed)")) + " Security check passed.";
+  if (asVersion && ex && S.documents[ex.id]) return (await addVersion(ex.id, { body: body, file: file }, u, "from file " + name.slice(0, 120) + " (security check passed)")) + " Security check passed: Safe." + sp.note;
   var s = settings(), n = (s.counters.DOC || 0) + 1; s.counters.DOC = n; put("meta", "settings", s);
   var id = "DOC-" + ("0000" + n).slice(-4), d = { id: id, title: title, body: body, rev: "A", ver: 1, status: "Draft", author: u.id, created: Date.now(), signatures: [], past: [], scan: { at: Date.now() } };
+  if (!FILE_EXT[ext] && ext !== "csv") d.spell = { at: Date.now(), fixed: sp.fixed || 0 };
   if (cls) { d.plant = cls.plant; d.category = cls.category; }
   if (file) d.file = file;
   put("documents", id, d); await audit("Document added from file", id + " " + name.slice(0, 120) + " (security check passed)");
-  return id + " created as a draft from " + name + (cls ? " under " + plantLabel(cls.plant) + ", " + cls.category : "") + ". Security check passed.";
+  return id + " created as a draft from " + name + (cls ? " under " + plantLabel(cls.plant) + ", " + cls.category : "") + ". Security check passed: Safe." + sp.note;
 }
 async function addFiles(list, cls){
   var u = me(), files = Array.prototype.slice.call(list || []); if (!u || isExternal(u) || !can(u, "create") || !files.length || ui.dropBusy) return;
@@ -1370,7 +1442,7 @@ function dropZone(onFiles){
   var pick = h("input", { type: "file", multiple: true, hidden: true, accept: ".txt,.md,.markdown,.csv,.docx,.pdf,.png,.jpg,.jpeg,.webp,.gif", onchange: function(ev){ onFiles(ev.target.files); } });
   var zone = h("div", { class: "drop" },
     h("div", { class: "grow col g4", style: "flex:1 1 280px" }, h("b", null, "Drag files here to add them as draft documents"),
-      h("span", { class: "muted small" }, "Text, Markdown, CSV and Word files become the document text. PDFs and images are attached and fingerprinted. Up to 20 MB each. Downloads carry the document number, revision and plant on every page.")),
+      h("span", { class: "muted small" }, "Text, Markdown, CSV and Word files become the document text. PDFs and images are attached and fingerprinted. Every file is security-checked first, and spelling is checked in text and Word files. Up to 20 MB each. Downloads carry the document number, revision and plant on every page.")),
     pick, h("button", { class: "btn", type: "button", onclick: function(){ pick.click(); } }, "Choose files"));
   zone.addEventListener("dragover", function(ev){ ev.preventDefault(); zone.classList.add("over"); });
   zone.addEventListener("dragleave", function(){ zone.classList.remove("over"); });
@@ -1584,7 +1656,7 @@ function viewDoc(u, id){
       h("div", { class: "muted small" }, "Document number " + d.id + ". Version " + docVer(d) + ", revision " + d.rev + ". Author " + uname(d.author) + (d.effective && d.status === "Effective" ? ". Effective from " + fmt(d.effective) + "." : ".")),
       h("div", { class: "row g12" }, h("span", { class: "badge" + (isClassified(d) ? "" : " warn"), style: "white-space:normal" }, classText(d)), isAdmin(u) || (d.author === u.id && d.status === "Draft") ? h("button", { class: "btn sm", type: "button", onclick: function(){ classifyModal(id); } }, isClassified(d) ? "Change plant or category" : "Set plant and category") : null)),
     d.rejected && d.status === "Draft" ? h("div", { class: "note warn" }, "Rejected by " + uname(d.rejected.by) + " on " + fmt(d.rejected.at) + ". Comment: " + d.rejected.comment) : null,
-    d.flag ? h("div", { class: "note err" }, "Security check failed on " + fmt(d.flag.at) + ": found " + d.flag.reason + ". It cannot be sent for approval or approved. An administrator can remove it.") : d.scan ? h("div", { class: "small muted" }, "Security check passed on " + fmt(d.scan.at) + ".") : null,
+    d.flag ? h("div", { class: "note err" }, "Security check failed on " + fmt(d.flag.at) + ": found " + d.flag.reason + ". It cannot be sent for approval or approved. An administrator can remove it.") : d.scan ? h("div", { class: "small" }, h("b", { style: "color:var(--ok)" }, "Safe"), h("span", { class: "muted" }, ". Security check passed on " + fmt(d.scan.at) + "." + (d.spell ? (d.spell.fixed ? " Spelling corrected in " + d.spell.fixed + (d.spell.fixed === 1 ? " place" : " places") + " when it was added." : " Spelling checked when it was added.") : ""))) : null,
     h("div", { class: "split" },
       h("section", { class: "card wide pad col g16" },
         d.file && /^[A-Za-z0-9_-]+$/.test(String(d.file.id)) ? h("div", { class: "docfile col g8" },
