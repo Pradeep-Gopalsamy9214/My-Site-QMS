@@ -1455,15 +1455,15 @@ function oldVersionModal(d, p){
     docFooter(d, p), h("div", null, dlButton(d, p, true))), "Close", async function(){ return ""; });
 }
 function docFooter(d, p){ var v = p ? p.ver : docVer(d), rev = p ? p.rev : d.rev, st = p ? "Replaced on " + day(p.replaced) : d.status === "Effective" ? "Approved" + (d.effective ? " on " + day(d.effective) : "") : d.status === "In review" ? "Waiting for approval" : "Draft, not approved";
-  return h("footer", { class: "docfoot" }, h("span", null, "Document number ", h("b", null, d.id)), h("span", null, "Version ", h("b", null, v)), h("span", null, "Revision ", h("b", null, rev)), h("span", null, st), isClassified(d) ? h("span", null, classText(d)) : null); }
+  return h("footer", { class: "docfoot" }, h("span", null, h("b", null, footerLine(d, p))), h("span", null, "Document number ", h("b", null, d.id)), h("span", null, "Version ", h("b", null, v)), h("span", null, "Revision ", h("b", null, rev)), h("span", null, st), isClassified(d) ? h("span", null, classText(d)) : null); }
 /* ---------- controlled copy: a PDF with the document footer on every page ---------- */
 var pdfLibLoad = null;
 function loadPdfLib(){ if (!pdfLibLoad) pdfLibLoad = new Promise(function(res, rej){ var sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
   sc.onload = function(){ window.PDFLib ? res(window.PDFLib) : rej(new Error("x")); }; sc.onerror = function(){ pdfLibLoad = null; rej(new Error("x")); }; document.head.appendChild(sc); }); return pdfLibLoad; }
 function pdfSafe(t){ return String(t == null ? "" : t).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/·/g, "-").replace(/…/g, "...").replace(/\t/g, "    ").replace(/\r\n?/g, "\n").replace(/[^\x20-\x7e\xa1-\xff\n]/g, "?"); }
 function dlFail(msg){ return { msg: msg }; }
-function footerLine(d, p){ var st = p ? "Superseded version " + p.ver : d.status === "Effective" ? "Approved" : "Not approved";
-  return pdfSafe("Document number " + d.id + "     Revision " + (p ? p.rev : d.rev) + "     " + (isClassified(d) ? plantLabel(d.plant) : "Plant not set") + "     " + st); }
+function revNumber(rev){ var c = String(rev || "A").toUpperCase().charCodeAt(0); return c >= 65 && c <= 90 ? c - 64 : 1; }
+function footerLine(d, p){ return pdfSafe(d.id + " REV" + revNumber(p ? p.rev : d.rev) + " " + (!isClassified(d) ? "P-" : d.plant === 0 ? "PALL" : "P" + d.plant)); }
 function stampPages(L, pdf, font, text){
   var pages = pdf.getPages(), n = pages.length;
   pages.forEach(function(pg, i){
@@ -1593,7 +1593,7 @@ function viewDoc(u, id){
           h("div", { class: "small muted" }, "File fingerprint (SHA-256)"), h("div", { class: "mono" }, d.file.sha256)) : null,
         d.body ? h("div", { class: "docbody" }, d.body) : d.file ? null : h("p", { class: "muted" }, "This draft has no text yet."),
         docFooter(d),
-        d.file || d.body ? h("div", { class: "row g12", style: "align-items:center" }, dlButton(d, null), h("span", { class: "small muted", style: "flex:1 1 240px" }, "The download is a PDF. Every page carries the document number, revision and plant in its footer.")) : null),
+        d.file || d.body ? h("div", { class: "row g12", style: "align-items:center" }, dlButton(d, null), h("span", { class: "small muted", style: "flex:1 1 240px" }, "The download is a PDF. Every page carries " + footerLine(d) + " in its footer.")) : null),
       h("aside", { class: "narrow col g16" },
         (function(){ var past = (d.past || []).slice().reverse(), prev = past.filter(function(p){ return p.ver && (p.body || p.file) && !p.trimmed; })[0], df = prev ? docDiff(prev, d) : null;
           return h("section", { class: "card pad col g12" }, h("h3", null, "Versions"),
