@@ -1173,10 +1173,10 @@ function viewLibrary(u){
       return h("div", { class: "row docrow", style: "border-bottom:1px solid var(--line)" },
         h("a", { href: "#doc-" + d.id, style: "border:0;flex:1 1 300px;width:auto" }, h("span", { class: "kind" }, d.id), h("span", { class: "grow col" }, h("b", null, d.title), h("span", { class: "muted small" }, "Version " + docVer(d) + ", revision " + d.rev + ", author " + uname(d.author) + (d.status === "In review" && d.approver ? ", sent to " + uname(d.approver) : ""))),
           h("span", { class: "badge" + (isClassified(d) ? " plain" : " warn"), style: "white-space:normal" }, classText(d)), docBadge(d)),
-        canSend(d, u) || canRemoveDoc(d, u) ? h("div", { class: "row g8", style: "margin:8px 24px" }, canSend(d, u) ? h("button", { class: "btn sm", type: "button", onclick: function(){ sendForApproval(d.id); } }, "Send for approval") : null,
+        canSend(d, u) || canRemoveDoc(d, u) || d.file || d.body ? h("div", { class: "row g8", style: "margin:8px 24px" }, dlButton(d, null, true), canSend(d, u) ? h("button", { class: "btn sm", type: "button", onclick: function(){ sendForApproval(d.id); } }, "Send for approval") : null,
           canRemoveDoc(d, u) ? h("button", { class: "btn sm", type: "button", "aria-label": "Remove " + d.id, onclick: function(){ removeDocModal(d.id); } }, "Remove") : null) : null,
         (d.past || []).filter(function(p){ return p.ver; }).slice().reverse().map(function(p){ return h("div", { class: "oldrow row g12" }, h("span", { class: "kind" }, d.id), h("span", { class: "grow col" }, h("b", null, "Version " + p.ver + " of " + (p.title || d.title)), h("span", { class: "small" }, "Revision " + p.rev + ". Replaced on " + fmt(p.replaced) + " by version " + (p.ver + 1) + ".")),
-          h("span", { class: "badge plain" }, "Older version"), isAdmin(u) ? h("button", { class: "btn sm", type: "button", "aria-label": "Open version " + p.ver + " of " + d.id, onclick: function(){ oldVersionModal(d, p); } }, "Open") : null); })); })
+          h("span", { class: "badge plain" }, "Older version"), isAdmin(u) ? h("button", { class: "btn sm", type: "button", "aria-label": "Open version " + p.ver + " of " + d.id, onclick: function(){ oldVersionModal(d, p); } }, "Open") : null, isAdmin(u) ? dlButton(d, p, true) : null); })); })
       : h("p", { class: "pad muted" }, filtered ? "No documents match this plant and category." : mayCreate ? "No documents yet. Select New document to add files or write one." : "No documents yet.")),
     isAdmin(u) && docsRemoved().length ? h("section", { class: "card list" }, h("div", { class: "pad col g4" }, h("h2", null, "Removed Documents"), h("p", { class: "muted" }, "Only administrators see this list.")),
       docsRemoved().map(function(d){ return h("div", { class: "row", style: "border-top:1px solid var(--line)" },
@@ -1370,7 +1370,7 @@ function dropZone(onFiles){
   var pick = h("input", { type: "file", multiple: true, hidden: true, accept: ".txt,.md,.markdown,.csv,.docx,.pdf,.png,.jpg,.jpeg,.webp,.gif", onchange: function(ev){ onFiles(ev.target.files); } });
   var zone = h("div", { class: "drop" },
     h("div", { class: "grow col g4", style: "flex:1 1 280px" }, h("b", null, "Drag files here to add them as draft documents"),
-      h("span", { class: "muted small" }, "Text, Markdown, CSV and Word files become the document text. PDFs and images are attached and fingerprinted. Up to 20 MB each.")),
+      h("span", { class: "muted small" }, "Text, Markdown, CSV and Word files become the document text. PDFs and images are attached and fingerprinted. Up to 20 MB each. Downloads carry the document number, revision and plant on every page.")),
     pick, h("button", { class: "btn", type: "button", onclick: function(){ pick.click(); } }, "Choose files"));
   zone.addEventListener("dragover", function(ev){ ev.preventDefault(); zone.classList.add("over"); });
   zone.addEventListener("dragleave", function(){ zone.classList.remove("over"); });
@@ -1452,10 +1452,88 @@ function oldVersionModal(d, p){
     p.file && /^[A-Za-z0-9_-]+$/.test(String(p.file.id)) ? h("div", { class: "row g12" }, h("a", { href: "/_blob/" + p.file.id, target: "_blank", rel: "noopener" }, "Open " + p.file.name), h("span", { class: "muted small" }, fileSize(p.file.size))) : null,
     p.body ? h("div", { class: "docbody oldbody" }, p.body) : h("p", { class: "muted" }, p.trimmed ? "The text of this version is no longer kept. Only the five versions before the current one keep their text." : p.file ? "This version has no text, only the attached file." : "This version has no text."),
     (p.signatures || []).length ? h("p", { class: "small muted" }, "Signed by " + p.signatures.map(function(g){ return uname(g.by) + " on " + fmt(g.at); }).join("; ") + ".") : null,
-    docFooter(d, p)), "Close", async function(){ return ""; });
+    docFooter(d, p), h("div", null, dlButton(d, p, true))), "Close", async function(){ return ""; });
 }
 function docFooter(d, p){ var v = p ? p.ver : docVer(d), rev = p ? p.rev : d.rev, st = p ? "Replaced on " + day(p.replaced) : d.status === "Effective" ? "Approved" + (d.effective ? " on " + day(d.effective) : "") : d.status === "In review" ? "Waiting for approval" : "Draft, not approved";
   return h("footer", { class: "docfoot" }, h("span", null, "Document number ", h("b", null, d.id)), h("span", null, "Version ", h("b", null, v)), h("span", null, "Revision ", h("b", null, rev)), h("span", null, st), isClassified(d) ? h("span", null, classText(d)) : null); }
+/* ---------- controlled copy: a PDF with the document footer on every page ---------- */
+var pdfLibLoad = null;
+function loadPdfLib(){ if (!pdfLibLoad) pdfLibLoad = new Promise(function(res, rej){ var sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
+  sc.onload = function(){ window.PDFLib ? res(window.PDFLib) : rej(new Error("x")); }; sc.onerror = function(){ pdfLibLoad = null; rej(new Error("x")); }; document.head.appendChild(sc); }); return pdfLibLoad; }
+function pdfSafe(t){ return String(t == null ? "" : t).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/·/g, "-").replace(/…/g, "...").replace(/\t/g, "    ").replace(/\r\n?/g, "\n").replace(/[^\x20-\x7e\xa1-\xff\n]/g, "?"); }
+function dlFail(msg){ return { msg: msg }; }
+function footerLine(d, p){ var st = p ? "Superseded version " + p.ver : d.status === "Effective" ? "Approved" : "Not approved";
+  return pdfSafe("Document number " + d.id + "     Revision " + (p ? p.rev : d.rev) + "     " + (isClassified(d) ? plantLabel(d.plant) : "Plant not set") + "     " + st); }
+function stampPages(L, pdf, font, text){
+  var pages = pdf.getPages(), n = pages.length;
+  pages.forEach(function(pg, i){
+    var cb = pg.getCropBox(), rot = ((pg.getRotation().angle % 360) + 360) % 360, W = rot % 180 ? cb.height : cb.width, m = 28, size = 8, right = "Page " + (i + 1) + " of " + n;
+    while (size > 5 && font.widthOfTextAtSize(text, size) + font.widthOfTextAtSize(right, size) + 2 * m + 14 > W) size -= 0.5;
+    function pt(x, y){ var q = rot === 90 ? { x: cb.width - y, y: x } : rot === 180 ? { x: cb.width - x, y: cb.height - y } : rot === 270 ? { x: y, y: cb.height - x } : { x: x, y: y }; return { x: q.x + cb.x, y: q.y + cb.y }; }
+    var a = pt(0, 0), b = pt(W, 26);
+    pg.drawRectangle({ x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), width: Math.abs(a.x - b.x), height: Math.abs(a.y - b.y), color: L.rgb(1, 1, 1), opacity: 0.9 });
+    var l1 = pt(m, 22.5), l2 = pt(W - m, 22.5); pg.drawLine({ start: l1, end: l2, thickness: 0.5, color: L.rgb(0.6, 0.6, 0.6) });
+    var left = pt(m, 10), rt = pt(W - m - font.widthOfTextAtSize(right, size), 10), ink = L.rgb(0.15, 0.15, 0.15);
+    pg.drawText(text, { x: left.x, y: left.y, size: size, font: font, color: ink, rotate: L.degrees(rot) });
+    pg.drawText(right, { x: rt.x, y: rt.y, size: size, font: font, color: ink, rotate: L.degrees(rot) });
+  });
+}
+function wrapLine(font, size, text, width){
+  var out = [], line = "";
+  text.split(" ").forEach(function(w){
+    while (font.widthOfTextAtSize(w, size) > width) { var k = w.length; while (k > 1 && font.widthOfTextAtSize(w.slice(0, k), size) > width) k--; if (line) { out.push(line); line = ""; } out.push(w.slice(0, k)); w = w.slice(k); }
+    var t = line ? line + " " + w : w; if (font.widthOfTextAtSize(t, size) > width && line) { out.push(line); line = w; } else line = t; });
+  out.push(line); return out;
+}
+function textPages(L, pdf, font, bold, title, body){
+  var PW = 612, PH = 792, mx = 56, top = PH - 60, bottom = 58, width = PW - 2 * mx, pg = pdf.addPage([PW, PH]), y = top, ink = L.rgb(0.1, 0.1, 0.1);
+  function put(lines, f, size, lead){ lines.forEach(function(t){ if (y - lead < bottom) { pg = pdf.addPage([PW, PH]); y = top; } y -= lead; if (t) pg.drawText(t, { x: mx, y: y, size: size, font: f, color: ink }); }); }
+  put(wrapLine(bold, 15, pdfSafe(title).replace(/\n/g, " "), width), bold, 15, 20); y -= 10;
+  pdfSafe(body).split("\n").forEach(function(par){ put(par.trim() ? wrapLine(font, 10.5, par.replace(/\s+$/, ""), width) : [""], font, 10.5, 14.5); });
+}
+async function imagePage(L, pdf, bytes, type){
+  var img;
+  if (type === "image/png") img = await pdf.embedPng(bytes); else if (type === "image/jpeg") img = await pdf.embedJpg(bytes);
+  else { var bmp = await createImageBitmap(new Blob([bytes], { type: type })), cv = document.createElement("canvas"); cv.width = bmp.width; cv.height = bmp.height; cv.getContext("2d").drawImage(bmp, 0, 0);
+    var png = await new Promise(function(res){ cv.toBlob(res, "image/png"); }); img = await pdf.embedPng(new Uint8Array(await png.arrayBuffer())); }
+  var PW = 612, PH = 792, mx = 40, bottom = 44, k = Math.min((PW - 2 * mx) / img.width, (PH - 40 - bottom) / img.height, 1.5), w = img.width * k, hh = img.height * k;
+  pdf.addPage([PW, PH]).drawImage(img, { x: (PW - w) / 2, y: PH - 40 - hh, width: w, height: hh });
+}
+async function controlledPdf(d, p){
+  var src = p || d, f = src.file, bytes = null, L, pdf;
+  if (!f && !src.body) throw dlFail("This document has no content to download yet.");
+  try { L = await loadPdfLib(); } catch (e) { throw dlFail("The PDF maker could not be loaded. Check the connection and try again."); }
+  if (f) {
+    if (!/^[A-Za-z0-9_-]+$/.test(String(f.id))) throw dlFail("The stored file could not be read.");
+    try { var res = await fetch("/_blob/" + encodeURIComponent(f.id)); if (!res.ok) throw new Error("x"); bytes = new Uint8Array(await res.arrayBuffer()); } catch (e) { throw dlFail("The stored file could not be read."); }
+    if (f.sha256 && (await sha256bytes(bytes)) !== f.sha256) throw dlFail("The stored file no longer matches its fingerprint, so it was not downloaded.");
+  }
+  if (f && f.type === "application/pdf") { try { pdf = await L.PDFDocument.load(bytes); } catch (e) { throw dlFail("This PDF is password protected or damaged, so the footer cannot be added to it."); } }
+  else pdf = await L.PDFDocument.create();
+  var font = await pdf.embedFont(L.StandardFonts.Helvetica), bold = await pdf.embedFont(L.StandardFonts.HelveticaBold), title = (p && p.title) || d.title;
+  if (f && /^image\//.test(f.type)) { try { await imagePage(L, pdf, bytes, f.type); } catch (e) { throw dlFail("The image could not be placed in a PDF."); } }
+  if (src.body) textPages(L, pdf, font, bold, title, src.body);
+  if (!pdf.getPageCount()) throw dlFail("This document has no pages.");
+  stampPages(L, pdf, font, footerLine(d, p));
+  pdf.setTitle(pdfSafe(d.id + " " + title)); pdf.setSubject(footerLine(d, p));
+  return pdf.save();
+}
+async function saveFile(name, bytes){
+  var blob = new Blob([bytes], { type: "application/pdf" });
+  if (downloads) { await downloads.save({ filename: name, data: blob }); return; }
+  var url = URL.createObjectURL(blob), a = h("a", { href: url, download: name, hidden: true }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+}
+var dlBusy = "";
+async function downloadDoc(id, ver){
+  var u = me(), d = S.documents[id]; if (!u || !d || d.removed || isExternal(u) || dlBusy) return;
+  var p = ver ? (d.past || []).filter(function(x){ return x.ver === ver; })[0] : null; if (ver && (!p || !isAdmin(u))) return;
+  var rev = p ? p.rev : d.rev, name = (d.id + "-rev-" + rev + "-" + String((p && p.title) || d.title).replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48).replace(/-+$/, "")) + ".pdf";
+  dlBusy = id; toast("Preparing " + d.id + " with its footer on every page.");
+  try { var out = await controlledPdf(d, p); await saveFile(name, out); await audit("Document downloaded", d.id + " revision " + rev + (p ? ", older version " + p.ver : "") + ", as " + name); toast(d.id + " revision " + rev + " downloaded."); }
+  catch (e) { toast(e && e.msg ? e.msg : e && e.code === "declined" ? "Download cancelled." : "The document could not be downloaded."); }
+  dlBusy = "";
+}
+function dlButton(d, p, small){ return (p ? p.file || p.body : d.file || d.body) ? h("button", { class: "btn" + (small ? " sm" : ""), type: "button", "aria-label": "Download " + d.id + (p ? " version " + p.ver : ""), onclick: function(){ downloadDoc(d.id, p ? p.ver : 0); } }, "Download") : null; }
 function newDocModal(){
   var title = h("input", { class: "input", maxlength: "140" }), body = h("textarea", { class: "input", maxlength: "20000", style: "min-height:160px" });
   var ps = plantSelect(ui.libPlant !== "all" && ui.libPlant !== "none" ? ui.libPlant : null, ["", "Choose a plant"]), cs = categorySelect(ui.libCat !== "all" ? ui.libCat : null, ["", "Choose a category"]);
@@ -1511,10 +1589,11 @@ function viewDoc(u, id){
       h("section", { class: "card wide pad col g16" },
         d.file && /^[A-Za-z0-9_-]+$/.test(String(d.file.id)) ? h("div", { class: "docfile col g8" },
           /^image\//.test(d.file.type) ? h("img", { src: "/_blob/" + d.file.id, alt: "Attached image: " + d.file.name }) : null,
-          h("div", { class: "row g12" }, h("a", { href: "/_blob/" + d.file.id, target: "_blank", rel: "noopener" }, "Open " + d.file.name), h("span", { class: "muted small" }, fileSize(d.file.size))),
+          h("div", { class: "row g12" }, h("a", { href: "/_blob/" + d.file.id, target: "_blank", rel: "noopener" }, "Open the original file, " + d.file.name), h("span", { class: "muted small" }, fileSize(d.file.size))),
           h("div", { class: "small muted" }, "File fingerprint (SHA-256)"), h("div", { class: "mono" }, d.file.sha256)) : null,
         d.body ? h("div", { class: "docbody" }, d.body) : d.file ? null : h("p", { class: "muted" }, "This draft has no text yet."),
-        docFooter(d)),
+        docFooter(d),
+        d.file || d.body ? h("div", { class: "row g12", style: "align-items:center" }, dlButton(d, null), h("span", { class: "small muted", style: "flex:1 1 240px" }, "The download is a PDF. Every page carries the document number, revision and plant in its footer.")) : null),
       h("aside", { class: "narrow col g16" },
         (function(){ var past = (d.past || []).slice().reverse(), prev = past.filter(function(p){ return p.ver && (p.body || p.file) && !p.trimmed; })[0], df = prev ? docDiff(prev, d) : null;
           return h("section", { class: "card pad col g12" }, h("h3", null, "Versions"),
