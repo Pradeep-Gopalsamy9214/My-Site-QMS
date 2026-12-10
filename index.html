@@ -123,6 +123,22 @@ th:last-child,td:last-child{padding-right:24px}
 .sysgroup summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
 .sysgroup[open] summary{margin-bottom:8px}
 .sysgroup .sysline{margin-top:4px}
+.meter{position:relative;height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter span{display:block;height:100%;border-radius:999px;background:var(--primary)}
+.meter.good span{background:var(--ok)}
+.meter.low span{background:var(--warn)}
+.meter i{position:absolute;top:0;bottom:0;width:2px;background:var(--text)}
+.floor{max-width:860px}
+.floorq{font-size:clamp(1.4rem,3.4vw,2rem);line-height:1.25}
+.btn.big{min-height:64px;padding:14px 26px;font-size:18px;border-radius:14px}
+.ansrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ansrow .btn.big{border-width:2px;font-weight:700}
+.ansrow .btn.pass{border-color:var(--ok);color:var(--ok)}
+.ansrow .btn.fail{border-color:var(--err);color:var(--err)}
+.ansrow .btn.pass[aria-pressed="true"]{background:var(--ok);color:#fff}
+.ansrow .btn.fail[aria-pressed="true"]{background:var(--err);color:#fff}
+.ansrow .btn.na[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (max-width:560px){.ansrow{grid-template-columns:1fr}}
 .drop.sm{padding:14px 16px;border-radius:12px;gap:10px;font-size:14px}
 .filerow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .filerow:first-child{border-top:0}
@@ -1226,6 +1242,7 @@ function viewRecord(u, id){
               h("p", { class: "muted" }, (st.sign ? "Requires a signature" : "No signature needed") + (st.other ? " from someone other than the person who opened the record." : "."))),
             h("div", { class: "row g12" }, h("span", { class: overdue(r) ? "" : "muted", style: overdue(r) ? "color:var(--warn);font-weight:600" : "" }, r.due ? (overdue(r) ? "Was due " : "Due ") + day(r.due) : "No due date set"), manage ? h("button", { class: "btn sm", type: "button", onclick: dueModal }, "Change due date") : null),
             block ? h("div", { class: "note" }, block) : h("button", { class: "btn primary", type: "button", onclick: act }, st.sign ? "Sign and complete" : "Complete step")),
+        lpaCard(r, u, ext),
         recFilesCard(r, u, ext),
         checklistCard(r, u, ext),
         h("section", { class: "card pad col g12" }, h("h3", null, "Steps"), h("ol", { class: "steps" }, r.steps.map(function(x, i){
@@ -2805,13 +2822,13 @@ async function loadSample(u, quiet){
       put("records", id, { id: id, type: t, title: titles[i % titles.length] + (i >= titles.length ? " (" + (Math.floor(i / titles.length) + 1) + ")" : ""), description: "Sample record.", plant: pick(usePlants), fields: fields, participants: [], creator: pick(people), owner: owner, created: created,
         due: closed ? 0 : now + (Math.random() < 0.3 ? -Math.floor(Math.random() * 20 + 1) : Math.floor(Math.random() * 14 + 1)) * DAY, stepIndex: idx, closed: closed, external: [], messages: [], steps: steps, sample: true });
       made[t].push(id); total++; } });
-  put("meta", "settings", s); seedSampleRoute(u && u.id); var nd = await loadSampleDocs(); await writeChain; await audit("Sample data loaded", total + " sample records and " + nd + " sample documents", u && u.id); ui.sampleBusy = false; if (!quiet) { toast(total + " sample records and " + nd + " sample documents loaded."); render(); }
+  put("meta", "settings", s); seedSampleRoute(u && u.id); seedSampleLpa(u && u.id); var nd = await loadSampleDocs(); await writeChain; await audit("Sample data loaded", total + " sample records and " + nd + " sample documents", u && u.id); ui.sampleBusy = false; if (!quiet) { toast(total + " sample records and " + nd + " sample documents loaded."); render(); }
 }
 async function removeSample(){
   if (ui.sampleBusy) return; ui.sampleBusy = true; render(); var ids = Object.keys(S.records).filter(function(k){ return S.records[k] && S.records[k].sample; });
   ids.forEach(function(k){ del("records", k); }); var dids = Object.keys(S.documents).filter(function(k){ return S.documents[k] && S.documents[k].sample; }); dids.forEach(function(k){ del("documents", k); });
   var uids = Object.keys(S.users).filter(function(k){ return S.users[k] && S.users[k].sample; }); uids.forEach(function(k){ del("users", k); });
-  var st = settings(); if (st.sampleRoute) { st.routes = {}; st.sampleRoute = false; put("meta", "settings", st); }
+  var st = settings(); if (st.sampleRoute) { st.routes = {}; st.sampleRoute = false; } st.lpaPlans = lpaPlans().filter(function(x){ return !x.sample; }); put("meta", "settings", st);
   await writeChain; await audit("Sample data removed", ids.length + " sample records, " + dids.length + " sample documents and " + uids.length + " sample people"); ui.sampleBusy = false; toast("Sample data removed."); render();
 }
 
@@ -2824,6 +2841,183 @@ document.addEventListener("pointermove", function(ev){
   ptr.x = Math.max(-1, Math.min(1, (ev.clientX / Math.max(1, window.innerWidth)) * 2 - 1)); ptr.y = Math.max(-1, Math.min(1, (ev.clientY / Math.max(1, window.innerHeight)) * 2 - 1));
   if (!ptr.raf) ptr.raf = requestAnimationFrame(function(){ ptr.raf = 0; var el = document.querySelector("#app > .login"); if (el) { el.style.setProperty("--mx", ptr.x.toFixed(3)); el.style.setProperty("--my", ptr.y.toFixed(3)); } });
 }, { passive: true });
+/* ---------- layered process audits: question sets, schedule, shop-floor mode, completion ---------- */
+var LPA_DAY = 86400000, LPA_TARGET = 95, LPA_EVERY = { day: "Every working day", week: "Every week", month: "Every month" };
+var LPA_DEFAULT_SETS = [
+  { id: "general", name: "General station check", station: "", questions: ["Is the current work instruction at the station?", "Is the operator trained and signed off for this job?", "Are the required checks recorded for this shift?", "Are nonconforming parts tagged and held?", "Is the correct protective equipment worn?", "Is the work area clean, safe and free of leaks?"] },
+  { id: "paint", name: "Paint booth", station: "Paint booth", questions: ["Is booth air flow within the posted limits?", "Are the filters within their change date?", "Is paint viscosity checked and recorded this shift?", "Are spray guns set to the posted pressure?", "Is the first-part approval signed for this run?"] },
+  { id: "oven", name: "Cure oven", station: "Cure oven", questions: ["Is the oven temperature within the posted window?", "Is the line speed at the posted setting?", "Is the temperature log filled in for this shift?", "Is the last oven profile within its due date?"] }];
+function lpaSets(){ var s = settings().lpaSets; return Array.isArray(s) && s.length ? s : LPA_DEFAULT_SETS; }
+function lpaSetFor(station, setId){ var all = lpaSets(), i; if (setId) for (i = 0; i < all.length; i++) if (all[i].id === setId) return all[i];
+  for (i = 0; i < all.length; i++) if (all[i].station && all[i].station === station) return all[i]; for (i = 0; i < all.length; i++) if (!all[i].station) return all[i]; return all[0]; }
+function lpaPlans(){ var p = settings().lpaPlans; return Array.isArray(p) ? p : []; }
+function lpaField(id){ var def = procs().LPA, f = def && (def.fields || []).filter(function(x){ return x.id === id; })[0]; return (f && f.options) || []; }
+function isLpa(r){ return !!r && r.type === "LPA" && Array.isArray(r.steps); }
+function lpaAnswers(r){ return r && r.audit && Array.isArray(r.audit.questions) ? r.audit.questions : []; }
+function lpaDone(r){ return !!(r && r.audit && r.audit.finishedAt); }
+function lpaCanDo(r, u){ return !!u && !r.closed && !r.removed && !isExternal(u) && u.role !== "readonly" && (r.owner === u.id || isAdmin(u)); }
+function lpaYmd(d){ return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+function lpaSlot(every, t){ var d = new Date(t); d.setHours(0, 0, 0, 0);
+  if (every === "day") { if (d.getDay() === 0 || d.getDay() === 6) return null; return { key: lpaYmd(d), start: d.getTime(), end: d.getTime() + LPA_DAY - 1, label: day(d.getTime()) }; }
+  if (every === "week") { var mon = new Date(d); mon.setDate(d.getDate() - ((d.getDay() + 6) % 7)); var fri = new Date(mon); fri.setDate(mon.getDate() + 5); return { key: "W" + lpaYmd(mon), start: mon.getTime(), end: fri.getTime() - 1, label: "week of " + day(mon.getTime()) }; }
+  var first = new Date(d.getFullYear(), d.getMonth(), 1), next = new Date(d.getFullYear(), d.getMonth() + 1, 1); return { key: "M" + lpaYmd(first).slice(0, 7), start: first.getTime(), end: next.getTime() - 1, label: first.toLocaleDateString(undefined, { month: "long", year: "numeric" }) }; }
+function lpaSlots(every, from, to){ var out = [], seen = {}, d = new Date(from); d.setHours(12, 0, 0, 0);
+  for (var i = 0; i < 400 && d.getTime() <= to + LPA_DAY; i++) { var sl = lpaSlot(every, d.getTime()); if (sl && !seen[sl.key] && sl.end >= from && sl.start <= to) { seen[sl.key] = 1; out.push(sl); } d.setDate(d.getDate() + 1); } return out; }
+function lpaOpenRecord(o){ var s = settings(), n = (s.counters.LPA || 0) + 1, def = procs().LPA; if (!def) return null; s.counters.LPA = n; put("meta", "settings", s);
+  var id = "LPA-" + ("0000" + n).slice(-4), r = { id: id, type: "LPA", title: o.title.slice(0, 140), description: o.description || "", plant: o.plant, fields: { workstation_type: o.station || "", layer: o.layer || "" }, participants: [], creator: o.creator, owner: o.owner,
+    created: Date.now(), due: o.due, priority: "Normal", stepIndex: 0, closed: false, external: [], messages: [], steps: def.steps.map(function(x){ return { name: x.name, sign: !!x.sign, other: !!x.other }; }) };
+  if (o.setId) r.setId = o.setId; if (o.planId) { r.planId = o.planId; r.slot = o.slot; } sysMsg(r, o.note); saveRecord(r); return r; }
+/* Creates the audits that are due now. It runs when someone has the site open; nothing runs while it is closed. */
+function lpaGenerate(){ var u = me(); if (!u || isExternal(u)) return 0; var now = Date.now(), made = 0;
+  lpaPlans().forEach(function(pl){ if (!pl.active || !S.users[pl.auditor] || S.users[pl.auditor].active === false) return; var sl = lpaSlot(pl.every, now); if (!sl || sl.start < pl.created - LPA_DAY) return;
+    if (Object.keys(S.records).some(function(k){ var r = S.records[k]; return r && r.planId === pl.id && r.slot === sl.key; })) return;
+    var r = lpaOpenRecord({ title: (pl.station || "Station") + " audit, " + sl.label, description: "Scheduled layered process audit. " + pl.layer + ", " + LPA_EVERY[pl.every].toLowerCase() + ".", plant: pl.plant, station: pl.station, layer: pl.layer, creator: pl.by && S.users[pl.by] ? pl.by : pl.auditor, owner: pl.auditor, due: sl.end, setId: pl.setId, planId: pl.id, slot: sl.key, note: "Scheduled from the audit plan for " + uname(pl.auditor) + ". Due " + day(sl.end) + "." });
+    if (r) { made++; audit("LPA scheduled", r.id + " for " + uname(pl.auditor) + ", " + plantLabel(pl.plant) + ", " + (pl.station || "any station")); notify([pl.auditor], "Layered process audit due: " + r.id, [r.title + ", " + plantLabel(pl.plant) + ".", "Due " + day(sl.end) + "."]); } });
+  return made; }
+function lpaStart(id){ var u = me(), cur = clone(S.records[id]); if (!isLpa(cur) || cur.audit || !lpaCanDo(cur, u)) return;
+  var set = lpaSetFor((cur.fields || {}).workstation_type, cur.setId); cur.audit = { setId: set.id, setName: set.name, startedAt: Date.now(), by: u.id, questions: set.questions.map(function(q){ return { q: q, a: "", note: "" }; }) };
+  if (cur.stepIndex === 0 && cur.steps.length > 1 && !cur.steps[0].sign) { cur.steps[0].doneBy = u.id; cur.steps[0].doneAt = Date.now(); cur.stepIndex = 1; }
+  sysMsg(cur, "Started the audit with the question set “" + set.name + "”, " + set.questions.length + " questions."); saveRecord(cur); audit("LPA started", id + ": " + set.name); }
+function lpaAnswer(id, i, a, note){ var cur = clone(S.records[id]); if (!isLpa(cur) || lpaDone(cur) || !lpaCanDo(cur, me()) || !lpaAnswers(cur)[i]) return; var q = cur.audit.questions[i]; q.a = a; q.note = a === "fail" ? String(note || "").slice(0, 500) : ""; q.at = Date.now(); saveRecord(cur); }
+function lpaProblem(r){ var qs = lpaAnswers(r), left = qs.filter(function(q){ return !q.a; }).length; if (left) return "Answer every question. " + left + (left === 1 ? " is" : " are") + " left."; if (qs.some(function(q){ return q.a === "fail" && !q.note.trim(); })) return "Add a note to every Fail."; return ""; }
+function lpaCount(r){ var c = { pass: 0, fail: 0, na: 0, open: 0 }; lpaAnswers(r).forEach(function(q){ c[q.a || "open"]++; }); return c; }
+async function lpaFinish(id){ var u = me(), cur = clone(S.records[id]); if (!isLpa(cur) || lpaDone(cur) || !lpaCanDo(cur, u) || lpaProblem(cur)) return; var c = lpaCount(cur), fails = cur.audit.questions.filter(function(q){ return q.a === "fail"; });
+  cur.audit.finishedAt = Date.now(); cur.audit.finishedBy = u.id; cur.fields = Object.assign({}, cur.fields || {}, { result: fails.length ? "NOK" : "OK", nonconforming_answers: fails.map(function(q){ return q.q + " Finding: " + q.note; }).join("\n").slice(0, 4000) });
+  if (cur.stepIndex === 1 && cur.steps.length > 2 && !cur.steps[1].sign) { cur.steps[1].doneBy = u.id; cur.steps[1].doneAt = Date.now(); cur.stepIndex = 2; }
+  sysMsg(cur, "Finished the audit: " + c.pass + " pass, " + c.fail + " fail, " + c.na + " not applicable. Result " + (fails.length ? "NOK" : "OK") + "."); saveRecord(cur); await audit("LPA finished", id + ": " + c.pass + " pass, " + c.fail + " fail, " + c.na + " not applicable"); }
+async function lpaClose(id){ var u = me(), r = S.records[id]; if (!isLpa(r) || r.closed || !lpaDone(r) || stepBlock(r, u)) return; var st = curStep(r);
+  async function done(sig){ var cur = clone(S.records[id]), s2 = cur.steps[cur.stepIndex]; s2.doneBy = u.id; s2.doneAt = Date.now(); if (sig) s2.sig = sig; cur.stepIndex++; if (cur.stepIndex >= cur.steps.length) { cur.stepIndex = cur.steps.length - 1; cur.closed = true; } cur.due = cur.closed ? 0 : Date.now() + WEEK;
+    sysMsg(cur, (sig ? "Signed and completed the step “" : "Completed the step “") + s2.name + "”." + (cur.closed ? " The record is closed." : "")); saveRecord(cur); await audit(sig ? "Step signed" : "Step completed", id + ": " + s2.name + (sig ? " (" + sig.slice(0, 12) + ")" : "")); if (cur.closed) await audit("Record closed", id); toast(cur.closed ? "Signed. The audit is closed." : "Step completed."); render(); }
+  if (st.sign) { var fp = await recFingerprint(r); signModal("Sign: " + st.name, fp, function(){ return done(fp); }, null); } else done(null); }
+async function lpaRaise(id, i){ var u = me(), r = S.records[id], q = lpaAnswers(r)[i], def = procs().CAPA; if (!q || q.a !== "fail" || q.car || !def || !can(u, "create") || isExternal(u)) return;
+  if (!q.note.trim()) { toast("Add a note to the Fail first."); return; }
+  var s = settings(), n = (s.counters.CAPA || 0) + 1; s.counters.CAPA = n; put("meta", "settings", s); var cid = "CAPA-" + ("0000" + n).slice(-4), station = (r.fields || {}).workstation_type || "station";
+  var c = { id: cid, type: "CAPA", title: ("LPA finding: " + q.q).slice(0, 140), description: "Raised from the layered process audit " + id + " (" + station + ", " + plantLabel(r.plant) + ").\nQuestion: " + q.q + "\nFinding: " + q.note, plant: r.plant, fields: {}, participants: [], creator: u.id,
+    owner: def.owner && S.users[def.owner] && S.users[def.owner].active !== false ? def.owner : u.id, created: Date.now(), due: Date.now() + (def.dueDays || 7) * LPA_DAY, priority: "High", stepIndex: 0, closed: false, external: [], messages: [], source: id, steps: def.steps.map(function(x){ return { name: x.name, sign: !!x.sign, other: !!x.other }; }) };
+  sysMsg(c, "Opened from the layered process audit " + id + "."); saveRecord(c);
+  var cur = clone(S.records[id]); cur.audit.questions[i].car = cid; sysMsg(cur, "Raised " + cid + " for the failed question: " + q.q); saveRecord(cur);
+  await audit("Record opened", cid + " " + c.title + " (from " + id + ")"); toast(cid + " opened for this finding."); render(); }
+function lpaAnsBadge(q){ return q.a === "pass" ? h("span", { class: "badge ok" }, "Pass") : q.a === "fail" ? h("span", { class: "badge err" }, "Fail") : q.a === "na" ? h("span", { class: "badge plain" }, "Not applicable") : h("span", { class: "badge plain" }, "Not answered"); }
+function lpaCard(r, u, ext){
+  if (!isLpa(r) || ext) return null; var qs = lpaAnswers(r), c = lpaCount(r), can1 = lpaCanDo(r, u);
+  if (!r.audit) return h("section", { class: "card pad col g12", style: "border-color:var(--primary)" }, h("h3", null, "Audit Questions"), h("p", { class: "muted" }, "The audit uses the question set “" + lpaSetFor((r.fields || {}).workstation_type, r.setId).name + "”. Answer each question Pass, Fail or Not applicable."),
+    can1 ? h("div", null, h("button", { class: "btn primary", type: "button", onclick: function(){ lpaStart(r.id); go("lpa-go-" + r.id); } }, "Start audit")) : h("p", { class: "small muted" }, "Only the auditor or an administrator can start it."));
+  return h("section", { class: "card pad col g12" }, h("h3", null, "Audit Questions"),
+    h("p", { class: "muted small" }, r.audit.setName + ". " + c.pass + " pass, " + c.fail + " fail, " + c.na + " not applicable" + (c.open ? ", " + c.open + " not answered" : "") + "." + (lpaDone(r) ? " Finished " + fmt(r.audit.finishedAt) + " by " + uname(r.audit.finishedBy) + "." : "")),
+    qs.map(function(q, i){ return h("div", { class: "filerow" }, h("span", { class: "grow col g4", style: "flex:1 1 180px" }, h("span", null, (i + 1) + ". " + q.q), q.note ? h("span", { class: "small muted" }, "Finding: " + q.note) : null, q.car ? h("a", { class: "small", href: "#rec-" + q.car }, "Corrective action " + q.car) : null), lpaAnsBadge(q)); }),
+    !lpaDone(r) && can1 ? h("div", null, h("button", { class: "btn primary", type: "button", onclick: function(){ go("lpa-go-" + r.id); } }, "Continue in shop-floor mode")) : lpaDone(r) && can1 && c.fail ? h("div", null, h("button", { class: "btn", type: "button", onclick: function(){ go("lpa-go-" + r.id); } }, "Open the audit summary")) : null);
+}
+function viewLpaGo(u, id){
+  var r = S.records[id];
+  if (!isLpa(r) || r.removed || !recOpenTo(r, u)) return h("div", { class: "page" }, h("h1", null, "Audit Not Found"), h("div", null, h("a", { href: "#lpa" }, "Back to audits")));
+  var can1 = lpaCanDo(r, u), qs = lpaAnswers(r), done = lpaDone(r), f = r.fields || {};
+  var head = h("div", { class: "col g4" }, h("div", { class: "small muted" }, h("a", { href: "#lpa" }, "Audits"), " / ", h("a", { href: "#rec-" + r.id }, r.id)), h("h1", null, r.title), h("p", { class: "muted" }, [f.workstation_type, f.layer, plantLabel(r.plant)].filter(Boolean).join(". ") + ". Auditor " + uname(r.owner) + "." + (r.due && !r.closed ? " Due " + day(r.due) + "." : "")));
+  if (!r.audit) return h("div", { class: "page floor" }, head, h("section", { class: "card pad col g16" }, h("p", null, "Question set: " + lpaSetFor(f.workstation_type, r.setId).name + ", " + lpaSetFor(f.workstation_type, r.setId).questions.length + " questions. Each one is answered Pass, Fail or Not applicable."),
+    can1 ? h("button", { class: "btn primary big", type: "button", onclick: function(){ lpaStart(id); ui.lpaId = ""; render(); } }, "Start audit") : h("div", { class: "note" }, r.closed ? "This audit is closed." : "Only the auditor or an administrator can start this audit.")));
+  if (ui.lpaId !== id) { ui.lpaId = id; ui.lpaFail = -1; var first = -1; qs.forEach(function(q, i){ if (first < 0 && !q.a) first = i; }); ui.lpaAt = first < 0 ? qs.length : first; }
+  var at = done || !can1 ? qs.length : Math.max(0, Math.min(ui.lpaAt, qs.length)), answered = qs.filter(function(q){ return q.a; }).length;
+  var bar = h("div", { class: "meter", role: "img", "aria-label": answered + " of " + qs.length + " questions answered" }, h("span", { style: "width:" + Math.round(100 * answered / Math.max(1, qs.length)) + "%" }));
+  if (at < qs.length) { var q = qs[at], failing = ui.lpaFail === at || q.a === "fail", note = h("textarea", { class: "input", maxlength: "500", placeholder: "What did you see? This note is needed for a Fail.", "aria-label": "Finding", style: "min-height:96px;font-size:18px" }); note.value = q.note || "";
+    function pick(a){ lpaAnswer(id, at, a, ""); ui.lpaFail = -1; ui.lpaAt = at + 1; render(); }
+    return h("div", { class: "page floor" }, head, h("section", { class: "card pad col g16" },
+      h("div", { class: "row between g12" }, h("b", null, "Question " + (at + 1) + " of " + qs.length), q.a ? lpaAnsBadge(q) : null), bar,
+      h("h2", { class: "floorq" }, q.q),
+      h("div", { class: "ansrow" }, h("button", { class: "btn big pass", type: "button", "aria-pressed": String(q.a === "pass"), onclick: function(){ pick("pass"); } }, "Pass"),
+        h("button", { class: "btn big fail", type: "button", "aria-pressed": String(failing), onclick: function(){ ui.lpaFail = at; render(); } }, "Fail"),
+        h("button", { class: "btn big na", type: "button", "aria-pressed": String(q.a === "na"), onclick: function(){ pick("na"); } }, "Not applicable")),
+      failing ? h("div", { class: "col g12" }, field("Finding", note), h("div", null, h("button", { class: "btn primary big", type: "button", onclick: function(){ if (!note.value.trim()) { toast("Write what you saw before saving a Fail."); note.focus(); return; } var bad = scanText(note.value); if (bad) { toast("The note cannot contain script or HTML code."); return; } lpaAnswer(id, at, "fail", note.value.trim()); ui.lpaFail = -1; ui.lpaAt = at + 1; render(); } }, "Save Fail and go on"))) : null,
+      h("div", { class: "row between g12" }, at > 0 ? h("button", { class: "btn", type: "button", onclick: function(){ ui.lpaFail = -1; ui.lpaAt = at - 1; render(); } }, "Back") : h("span", null), h("button", { class: "btn", type: "button", onclick: function(){ ui.lpaFail = -1; ui.lpaAt = qs.length; render(); } }, "Go to summary"))));
+  }
+  var c = lpaCount(r), problem = lpaProblem(r), blocked = stepBlock(r, u);
+  return h("div", { class: "page floor" }, head, h("section", { class: "card pad col g16" },
+    h("div", { class: "row between g12" }, h("h2", null, done ? "Audit Finished" : "Summary"), h("span", { class: "badge" + (done ? (c.fail ? " err" : " ok") : "") }, done ? (c.fail ? "Result NOK" : "Result OK") : answered + " of " + qs.length + " answered")), bar,
+    h("p", { class: "muted" }, c.pass + " pass, " + c.fail + " fail, " + c.na + " not applicable" + (c.open ? ", " + c.open + " not answered" : "") + "."),
+    h("div", null, qs.map(function(q, i){ return h("div", { class: "filerow" }, h("span", { class: "grow col g4", style: "flex:1 1 220px" }, h("span", null, (i + 1) + ". " + q.q), q.note ? h("span", { class: "small muted" }, "Finding: " + q.note) : null, q.car ? h("a", { class: "small", href: "#rec-" + q.car }, "Corrective action " + q.car) : null), lpaAnsBadge(q),
+      q.a === "fail" && !q.car && q.note && can(u, "create") && !r.closed ? h("button", { class: "btn sm", type: "button", onclick: function(){ lpaRaise(id, i); } }, "Raise corrective action") : null,
+      !done && can1 ? h("button", { class: "btn sm", type: "button", "aria-label": "Change the answer to question " + (i + 1), onclick: function(){ ui.lpaFail = -1; ui.lpaAt = i; render(); } }, q.a ? "Change" : "Answer") : null); })),
+    !done && can1 ? [problem ? h("div", { class: "note warn" }, problem) : null, h("button", { class: "btn primary big", type: "button", disabled: !!problem, onclick: function(){ lpaFinish(id).then(render); } }, "Finish audit")] : null,
+    done && !r.closed ? (blocked ? h("div", { class: "note" }, "Finished " + fmt(r.audit.finishedAt) + ". " + blocked) : h("button", { class: "btn primary big", type: "button", onclick: function(){ lpaClose(id); } }, curStep(r).sign ? "Sign and close" : "Complete: " + curStep(r).name)) : null,
+    r.closed ? h("div", { class: "note ok" }, "This audit is signed and closed.") : null,
+    h("div", { class: "row g8" }, h("button", { class: "btn", type: "button", onclick: function(){ go("lpa"); } }, "Back to audits"), h("button", { class: "btn", type: "button", onclick: function(){ go("rec-" + id); } }, "Open the full record"))));
+}
+function lpaNewModal(){ var u = me(); if (!can(u, "create") || isExternal(u)) return;
+  var ps = plantSelect(null, ["", "Choose a plant"]), st = h("select", { class: "input" }, h("option", { value: "" }, "Choose a workstation"), lpaField("workstation_type").map(function(o){ return h("option", { value: o }, o); })), ly = h("select", { class: "input" }, lpaField("layer").map(function(o){ return h("option", { value: o }, o); }));
+  var set = h("select", { class: "input" }, h("option", { value: "" }, "Match the workstation"), lpaSets().map(function(x){ return h("option", { value: x.id }, x.name + " (" + x.questions.length + " questions)"); }));
+  openModal("Start an Audit Now", h("div", { class: "col g12" }, h("p", { class: "muted" }, "For an audit that is not on the schedule. It is yours to complete today."), field("Plant", ps), field("Workstation", st), field("Layer", ly), field("Question set", set)), "Start audit", async function(){
+    var p = parseInt(ps.value, 10); if (ps.value === "" || isNaN(p)) return "Choose a plant."; if (!st.value) return "Choose a workstation."; var d = new Date(); d.setHours(23, 59, 59, 0);
+    var r = lpaOpenRecord({ title: st.value + " audit, " + day(Date.now()), description: "Layered process audit started by " + u.name + ".", plant: p, station: st.value, layer: ly.value, creator: u.id, owner: u.id, due: d.getTime(), setId: set.value, note: "Opened the audit. Auditor: " + u.name + "." });
+    if (!r) return "The audit process is not available."; await audit("Record opened", r.id + " " + r.title + " (Layered Process Audit, " + plantLabel(p) + ")"); lpaStart(r.id); ui.lpaId = ""; go("lpa-go-" + r.id); return ""; }); }
+function lpaPlanModal(){ if (!isAdmin(me())) return; var people = internalUsers().filter(function(k){ return S.users[k].active !== false && S.users[k].role !== "readonly" && can(S.users[k], "records"); }).sort(function(a, b){ return uname(a).localeCompare(uname(b)); });
+  var ly = h("select", { class: "input" }, lpaField("layer").map(function(o){ return h("option", { value: o }, o); })), ev = h("select", { class: "input" }, Object.keys(LPA_EVERY).map(function(k){ return h("option", { value: k }, LPA_EVERY[k]); })), ps = plantSelect(null, ["", "Choose a plant"]);
+  var st = h("select", { class: "input" }, h("option", { value: "" }, "Choose a workstation"), lpaField("workstation_type").map(function(o){ return h("option", { value: o }, o); })), who = h("select", { class: "input" }, h("option", { value: "" }, "Choose an auditor"), people.map(function(k){ return h("option", { value: k }, uname(k) + (S.users[k].title ? ", " + S.users[k].title : "")); }));
+  var set = h("select", { class: "input" }, h("option", { value: "" }, "Match the workstation"), lpaSets().map(function(x){ return h("option", { value: x.id }, x.name + " (" + x.questions.length + " questions)"); }));
+  openModal("Add to the Audit Schedule", h("div", { class: "col g12" }, field("Layer", ly), field("How often", ev, "Daily audits are planned for Monday to Friday. Weekly audits are due by Friday, monthly by the end of the month."), field("Plant", ps), field("Workstation", st), field("Auditor", who), field("Question set", set)), "Add to schedule", async function(){
+    var p = parseInt(ps.value, 10); if (ps.value === "" || isNaN(p)) return "Choose a plant."; if (!st.value) return "Choose a workstation."; if (!who.value) return "Choose an auditor.";
+    var s = settings(), list = lpaPlans().slice(); if (list.length >= 200) return "The schedule holds up to 200 lines."; list.push({ id: "P" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), layer: ly.value, every: ev.value, plant: p, station: st.value, auditor: who.value, setId: set.value, active: true, created: Date.now(), by: me().id }); s.lpaPlans = list; put("meta", "settings", s);
+    await audit("LPA schedule line added", ly.value + ", " + LPA_EVERY[ev.value].toLowerCase() + ", " + plantLabel(p) + ", " + st.value + ", " + uname(who.value)); ui.lpaGen = 0; return ""; }); }
+function lpaPlanSet(id, patch, action){ var s = settings(); s.lpaPlans = lpaPlans().map(function(x){ return x.id === id ? Object.assign({}, x, patch) : x; }).filter(function(x){ return !x.gone; }); put("meta", "settings", s); audit(action, id).then(render); }
+function lpaSetModal(id){ if (!isAdmin(me())) return; var all = lpaSets(), cur = all.filter(function(x){ return x.id === id; })[0];
+  var nm = h("input", { class: "input", maxlength: "60" }), st = h("select", { class: "input" }, h("option", { value: "" }, "Any workstation"), lpaField("workstation_type").map(function(o){ return h("option", { value: o }, o); })), qs = h("textarea", { class: "input", maxlength: "6000", style: "min-height:220px" });
+  if (cur) { nm.value = cur.name; st.value = cur.station || ""; qs.value = cur.questions.join("\n"); }
+  openModal(cur ? "Edit Question Set" : "New Question Set", h("div", { class: "col g12" }, field("Name", nm), field("Used for", st, "An audit takes the set for its workstation. If there is none, it takes a set for any workstation."), field("Questions, one per line", qs, "Write each one so that Pass is the good answer. Up to 30 questions. Audits already started keep the questions they began with.")), "Save question set", async function(){
+    var list = qs.value.split(/\r?\n/).map(function(x){ return x.trim().slice(0, 200); }).filter(Boolean); if (!nm.value.trim()) return "Give the set a name."; if (!list.length) return "Write at least one question."; if (list.length > 30) return "A set holds up to 30 questions."; if (scanText(nm.value) || list.some(function(x){ return scanText(x); })) return "Names and questions cannot contain script or HTML code.";
+    var s = settings(), next = lpaSets().map(function(x){ return { id: x.id, name: x.name, station: x.station || "", questions: x.questions.slice() }; }), item = { id: cur ? cur.id : "S" + Date.now().toString(36), name: nm.value.trim(), station: st.value, questions: list };
+    if (cur) next = next.map(function(x){ return x.id === cur.id ? item : x; }); else next.push(item); s.lpaSets = next; put("meta", "settings", s); await audit(cur ? "LPA question set changed" : "LPA question set added", item.name + ": " + list.length + " questions"); return ""; }); }
+function lpaStats(days){ var now = Date.now(), from = now - days * LPA_DAY, recs = Object.keys(S.records).map(function(k){ return S.records[k]; }).filter(function(r){ return isLpa(r) && !r.removed; });
+  var rows = lpaPlans().map(function(pl){ var slots = lpaSlots(pl.every, Math.max(from, pl.created || from), now), keys = {}; slots.forEach(function(sl){ keys[sl.key] = sl; });
+    var mine = recs.filter(function(r){ return r.planId === pl.id && keys[r.slot]; }), done = mine.filter(lpaDone).length, cur = lpaSlot(pl.every, now), due = slots.filter(function(sl){ return sl.end < now || mine.some(function(r){ return r.slot === sl.key && lpaDone(r); }); }).length;
+    return { plan: pl, expected: due, done: Math.min(done, due), late: slots.filter(function(sl){ return sl.end < now && !mine.some(function(r){ return r.slot === sl.key && lpaDone(r); }); }).length, open: cur && keys[cur.key] && !mine.some(function(r){ return r.slot === cur.key && lpaDone(r); }) && cur.end >= now ? 1 : 0 }; });
+  var fin = recs.filter(function(r){ return lpaDone(r) && r.audit.finishedAt >= from; }), pass = 0, fail = 0, byQ = {}, rep = {}, openFind = 0;
+  fin.forEach(function(r){ lpaAnswers(r).forEach(function(q){ if (q.a === "pass") pass++; if (q.a !== "fail") return; fail++; byQ[q.q] = (byQ[q.q] || 0) + 1; var k = q.q + "|" + r.plant + "|" + ((r.fields || {}).workstation_type || ""); (rep[k] = rep[k] || { q: q.q, plant: r.plant, station: (r.fields || {}).workstation_type || "", n: 0 }).n++; if (!q.car || (S.records[q.car] && !S.records[q.car].closed)) openFind++; }); });
+  var exp = rows.reduce(function(t, x){ return t + x.expected; }, 0), dn = rows.reduce(function(t, x){ return t + x.done; }, 0);
+  return { rows: rows, expected: exp, done: dn, pct: exp ? Math.round(1000 * dn / exp) / 10 : null, pass: pass, fail: fail, passPct: pass + fail ? Math.round(1000 * pass / (pass + fail)) / 10 : null, finished: fin.length, extra: fin.filter(function(r){ return !r.planId; }).length,
+    top: Object.keys(byQ).map(function(k){ return { q: k, n: byQ[k] }; }).sort(function(a, b){ return b.n - a.n; }).slice(0, 5), repeats: Object.keys(rep).map(function(k){ return rep[k]; }).filter(function(x){ return x.n > 1; }).sort(function(a, b){ return b.n - a.n; }).slice(0, 8), openFind: openFind,
+    overdue: recs.filter(function(r){ return !r.closed && !lpaDone(r) && overdue(r); }).length }; }
+function lpaMeter(pct){ return h("div", { class: "meter" + (pct == null ? "" : pct >= LPA_TARGET ? " good" : " low"), "aria-hidden": "true" }, h("span", { style: "width:" + Math.max(0, Math.min(100, pct || 0)) + "%" }), h("i", { style: "left:" + LPA_TARGET + "%", title: "Target " + LPA_TARGET + "%" })); }
+function viewLpa(u){
+  var admin = isAdmin(u), tabs = [["mine", "My Audits"], ["results", "Results"]].concat(admin ? [["plan", "Schedule"], ["sets", "Questions"]] : []), tab = tabs.some(function(t){ return t[0] === ui.lpaTab; }) ? ui.lpaTab : "mine", body;
+  if (tab === "mine") { var all = recordsVisible(u).filter(function(r){ return isLpa(r) && !r.closed && (ui.lpaAll && admin ? true : r.owner === u.id); }).sort(function(a, b){ return (a.due || 9e15) - (b.due || 9e15); });
+    body = h("div", { class: "col g16" }, h("div", { class: "row between g12" }, h("span", { class: "muted" }, all.length + (all.length === 1 ? " audit" : " audits") + " to do"), h("div", { class: "row g8" }, admin ? h("label", { class: "row g8 small" }, h("input", { type: "checkbox", checked: !!ui.lpaAll, onchange: function(e){ ui.lpaAll = e.target.checked; render(); } }), "Show everyone’s") : null, can(u, "create") ? h("button", { class: "btn primary", type: "button", onclick: lpaNewModal }, "Start an audit now") : null)),
+      h("section", { class: "card pad col" }, all.length ? all.map(function(r){ var c = lpaCount(r), n = lpaAnswers(r).length, f = r.fields || {};
+        return h("div", { class: "filerow" }, h("a", { class: "kind", href: "#rec-" + r.id }, r.id), h("span", { class: "grow col", style: "flex:1 1 240px" }, h("b", null, r.title), h("span", { class: "small muted" }, [f.workstation_type, f.layer, plantLabel(r.plant)].filter(Boolean).join(", ") + (r.owner !== u.id ? ", auditor " + uname(r.owner) : "") + (n ? ". " + (n - c.open) + " of " + n + " answered" : ""))),
+          overdue(r) ? h("span", { class: "badge warn" }, "Overdue since " + day(r.due)) : r.due ? h("span", { class: "badge plain" }, "Due " + day(r.due)) : null, lpaDone(r) ? h("span", { class: "badge" }, "Waiting for sign-off") : null,
+          h("button", { class: "btn primary", type: "button", onclick: function(){ ui.lpaId = ""; go("lpa-go-" + r.id); } }, lpaDone(r) ? "Open" : n ? "Continue" : "Start")); }) : h("p", { class: "muted" }, "No audits are waiting for you. Scheduled audits appear here on the day they are due.")));
+  } else if (tab === "results") { var days = ui.lpaDays === 90 ? 90 : 30, s = lpaStats(days);
+    function tile(n, label, note, tone){ return h("div", { class: "tile" }, h("b", { style: tone ? "color:var(--" + tone + ")" : "" }, n), label, note ? h("div", { class: "small muted" }, note) : null); }
+    body = h("div", { class: "col g16" }, h("div", { class: "chips" }, [30, 90].map(function(d){ return h("button", { class: "chip", type: "button", "aria-pressed": String(days === d), onclick: function(){ ui.lpaDays = d; render(); } }, "Last " + d + " days"); })),
+      h("section", { class: "card tiles" }, tile(s.pct == null ? "—" : s.pct + "%", "Scheduled audits completed", s.pct == null ? "Nothing was due in this period" : s.done + " of " + s.expected + ". Target " + LPA_TARGET + "%: " + (s.pct >= LPA_TARGET ? "on target" : "below target"), s.pct == null ? "" : s.pct >= LPA_TARGET ? "ok" : "warn"),
+        tile(s.passPct == null ? "—" : s.passPct + "%", "Questions passed", s.pass + " pass, " + s.fail + " fail in " + s.finished + " finished audits"), tile(s.openFind, "Findings still open", "Fails with no corrective action, or one not closed", s.openFind ? "warn" : ""), tile(s.overdue, "Audits overdue now", s.extra ? s.extra + " extra audits were done off schedule" : "", s.overdue ? "warn" : "")),
+      h("section", { class: "card pad col g12" }, h("h2", null, "Completion by Schedule Line"), s.rows.length ? h("div", { class: "tablewrap" }, h("table", { style: "min-width:720px" }, h("thead", null, h("tr", null, ["Layer", "How often", "Plant and workstation", "Auditor", "Completed", ""].map(function(t){ return h("th", { scope: "col" }, t); }))),
+        h("tbody", null, s.rows.map(function(x){ var pct = x.expected ? Math.round(1000 * x.done / x.expected) / 10 : null; return h("tr", null, h("td", null, x.plan.layer), h("td", null, LPA_EVERY[x.plan.every] + (x.plan.active ? "" : " (paused)")), h("td", null, plantLabel(x.plan.plant), h("div", { class: "small muted" }, x.plan.station)), h("td", null, uname(x.plan.auditor)),
+          h("td", { style: "white-space:nowrap" }, pct == null ? "Nothing due yet" : x.done + " of " + x.expected + " (" + pct + "%)", x.late ? h("div", { class: "small", style: "color:var(--warn)" }, x.late + " missed") : null), h("td", { style: "min-width:160px" }, lpaMeter(pct))); })))) : h("p", { class: "muted" }, admin ? "The schedule is empty. Add lines under Schedule." : "The schedule is empty."),
+        h("p", { class: "small muted" }, "An audit counts as completed when it is finished in its own day, week or month. The line on each bar marks the " + LPA_TARGET + "% target.")),
+      h("div", { class: "split" }, h("section", { class: "card wide pad col g12" }, h("h2", null, "Questions That Fail Most"), s.top.length ? s.top.map(function(x){ return h("div", { class: "filerow" }, h("span", { class: "grow", style: "flex:1 1 240px" }, x.q), h("b", null, x.n + (x.n === 1 ? " fail" : " fails"))); }) : h("p", { class: "muted" }, "No question failed in this period.")),
+        h("section", { class: "card narrow pad col g12" }, h("h2", null, "Repeat Failures"), s.repeats.length ? s.repeats.map(function(x){ return h("div", { class: "filerow" }, h("span", { class: "grow col", style: "flex:1 1 180px" }, h("span", null, x.q), h("span", { class: "small muted" }, plantLabel(x.plant) + (x.station ? ", " + x.station : ""))), h("b", null, x.n + " times")); }) : h("p", { class: "muted" }, "No question failed twice at the same station."))));
+  } else if (tab === "plan") { var plans = lpaPlans();
+    body = h("div", { class: "col g16" }, h("div", { class: "row between g12" }, h("p", { class: "muted", style: "flex:1 1 320px" }, "Each line creates one audit for its auditor every working day, week or month. Audits are created when someone has the site open, so a day when nobody signs in shows as missed."), h("button", { class: "btn primary", type: "button", onclick: lpaPlanModal }, "Add to schedule")),
+      h("section", { class: "card pad col" }, plans.length ? plans.map(function(pl){ return h("div", { class: "filerow" }, h("span", { class: "grow col", style: "flex:1 1 260px" }, h("b", null, pl.layer + ", " + LPA_EVERY[pl.every].toLowerCase()), h("span", { class: "small muted" }, plantLabel(pl.plant) + ", " + pl.station + ". Auditor " + uname(pl.auditor) + ". Questions: " + lpaSetFor(pl.station, pl.setId).name + ".")),
+        pl.active ? h("span", { class: "badge ok" }, "Active") : h("span", { class: "badge plain" }, "Paused"), h("button", { class: "btn sm", type: "button", onclick: function(){ lpaPlanSet(pl.id, { active: !pl.active }, pl.active ? "LPA schedule line paused" : "LPA schedule line resumed"); } }, pl.active ? "Pause" : "Resume"),
+        h("button", { class: "btn sm", type: "button", onclick: function(){ openModal("Remove Schedule Line", h("p", { class: "muted" }, pl.layer + ", " + LPA_EVERY[pl.every].toLowerCase() + ", " + plantLabel(pl.plant) + ", " + pl.station + ". No new audits will be created. Audits already created stay."), "Remove line", async function(){ lpaPlanSet(pl.id, { gone: true }, "LPA schedule line removed"); return ""; }); } }, "Remove")); }) : h("p", { class: "muted" }, "Nothing is scheduled yet. Add a line for each layer, plant and workstation you want audited.")));
+  } else { var sets = lpaSets(), custom = Array.isArray(settings().lpaSets) && settings().lpaSets.length;
+    body = h("div", { class: "col g16" }, h("div", { class: "row between g12" }, h("p", { class: "muted", style: "flex:1 1 320px" }, custom ? "These are your question sets." : "These are starter sets. Edit them or add your own to match your audit sheets."), h("button", { class: "btn primary", type: "button", onclick: function(){ lpaSetModal(""); } }, "New question set")),
+      sets.map(function(x){ return h("section", { class: "card pad col g12" }, h("div", { class: "row between g12" }, h("div", { class: "col g4" }, h("h2", null, x.name), h("span", { class: "small muted" }, (x.station ? "Used for " + x.station : "Used for any workstation") + ". " + x.questions.length + " questions.")), h("button", { class: "btn sm", type: "button", onclick: function(){ lpaSetModal(x.id); } }, "Edit")),
+        h("ol", { style: "margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px" }, x.questions.map(function(q){ return h("li", null, q); }))); })); }
+  return h("div", { class: "page" }, h("div", { class: "col g4" }, h("h1", null, "Layered Process Audits"), h("p", { class: "muted" }, "Short, regular checks at the workstation by each layer of the plant.")),
+    h("div", { class: "chips" }, tabs.map(function(t){ return h("button", { class: "chip", type: "button", "aria-pressed": String(tab === t[0]), onclick: function(){ ui.lpaTab = t[0]; render(); } }, t[1]); })), body);
+}
+function seedSampleLpa(boss){
+  if (lpaPlans().length || !procs().LPA || !boss || !S.users[boss]) return; var ppl = internalUsers().filter(function(k){ return S.users[k].sample && S.users[k].active !== false; }); if (ppl.length < 2) return;
+  var plants = plantList().map(function(p){ return p.n; }), now = Date.now(), s = settings(), def = procs().LPA, n = s.counters.LPA || 0;
+  var plans = [{ id: "PS1", layer: "Team lead", every: "day", plant: plants[0], station: "Paint booth", auditor: ppl[0], setId: "", active: true, created: now - 21 * LPA_DAY, by: boss, sample: true },
+    { id: "PS2", layer: "Supervisor", every: "week", plant: plants[0], station: "Cure oven", auditor: ppl[1], setId: "", active: true, created: now - 56 * LPA_DAY, by: boss, sample: true },
+    { id: "PS3", layer: "Plant manager", every: "month", plant: plants[1] || plants[0], station: "Wash", auditor: boss, setId: "", active: true, created: now - 100 * LPA_DAY, by: boss, sample: true }];
+  plans.forEach(function(pl){ var set = lpaSetFor(pl.station, ""); lpaSlots(pl.every, pl.created, now).forEach(function(sl){ if (sl.end >= now || Math.random() < 0.07) return; n++;
+    var id = "LPA-" + ("0000" + n).slice(-4), at = Math.min(sl.end - 3600000, sl.start + 10 * 3600000), qs = set.questions.map(function(q, i){ var x = Math.random(), a = i === 1 && x < 0.22 ? "fail" : x < 0.06 ? "fail" : x < 0.1 ? "na" : "pass"; return { q: q, a: a, note: a === "fail" ? "Not as posted at the time of the audit." : "", at: at }; }), fails = qs.filter(function(q){ return q.a === "fail"; });
+    put("records", id, { id: id, type: "LPA", title: pl.station + " audit, " + sl.label, description: "Sample scheduled audit.", plant: pl.plant, fields: { workstation_type: pl.station, layer: pl.layer, result: fails.length ? "NOK" : "OK", nonconforming_answers: fails.map(function(q){ return q.q; }).join("\n") }, participants: [], creator: boss, owner: pl.auditor, created: sl.start, due: 0, priority: "Normal",
+      stepIndex: def.steps.length - 1, closed: true, external: [], messages: [], planId: pl.id, slot: sl.key, sample: true, audit: { setId: set.id, setName: set.name, startedAt: at - 300000, by: pl.auditor, finishedAt: at, finishedBy: pl.auditor, questions: qs },
+      steps: def.steps.map(function(x, j){ return { name: x.name, sign: !!x.sign, other: !!x.other, doneBy: pl.auditor, doneAt: at + j * 60000 }; }) }); }); });
+  s.counters.LPA = n; s.lpaPlans = plans; put("meta", "settings", s);
+}
 function dataChanged(){ var a = document.activeElement; if (modalOpen || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.value)) { dirty = true; return; } render(); }
 document.addEventListener("focusout", function(){ setTimeout(function(){ if (dirty && !modalOpen) { var a = document.activeElement; if (!a || !/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) render(); } }, 50); });
 function render(){
@@ -2842,11 +3036,14 @@ function render(){
     if (r === "admin" && !isAdmin(u)) r = "inbox";
     if (/^(manage$|proc-)/.test(r) && !isAdmin(u)) r = homeFor(u);
     if (/^(dashboards$|dash-|rep-)/.test(r) && !can(u, "records")) r = "inbox";
-    if (/^(records$|rec-)/.test(r) && !can(u, "records")) r = "inbox";
+    if (/^(records$|rec-|lpa$|lpa-go-)/.test(r) && !can(u, "records")) r = "inbox";
+    if (!ext && (!ui.lpaGen || Date.now() - ui.lpaGen > 60000)) { ui.lpaGen = Date.now(); setTimeout(function(){ try { if (lpaGenerate()) render(); } catch (e) {} }, 0); }
     if (/^(library$|doc-)/.test(r) && !can(u, "library")) r = "inbox";
     if (r.indexOf("rec-") === 0) { page = viewRecord(u, r.slice(4)); cur = "records"; }
     else if (r.indexOf("doc-") === 0) { page = viewDoc(u, r.slice(4)); cur = "library"; }
     else if (r === "records") { page = viewRecords(u); cur = r; }
+    else if (r.indexOf("lpa-go-") === 0) { page = viewLpaGo(u, r.slice(7)); cur = "lpa"; }
+    else if (r === "lpa") { page = viewLpa(u); cur = r; }
     else if (r === "library") { page = viewLibrary(u); cur = r; }
     else if (r === "admin") { page = viewAdmin(u); cur = r; }
     else if (r === "superadmin") { page = viewSuperAdmin(u); cur = r; }
@@ -2861,7 +3058,7 @@ function render(){
     else if (r.indexOf("proc-") === 0) { page = viewProcEdit(u, r.slice(5)); cur = "manage"; }
     else { page = viewInbox(u); cur = "inbox"; }
     var n = ext ? 0 : inboxItems(u).length;
-    var links = ext ? [["records", "Records"], ["account", "Account"]] : (u.role === "superadmin" ? [["superadmin", "Super Admin"]] : []).concat([["home", "Home"], ["inbox", "Inbox"]], can(u, "records") ? [["records", "Records"]] : [], can(u, "library") ? [["library", "Library"]] : [], can(u, "records") ? [["dashboards", "Dashboards"]] : [], [["messages", "Messages"], ["contacts", "Contacts"]], isAdmin(u) ? [["manage", "Manage"], ["admin", "Admin"]] : [], [["account", "Account"]]);
+    var links = ext ? [["records", "Records"], ["account", "Account"]] : (u.role === "superadmin" ? [["superadmin", "Super Admin"]] : []).concat([["home", "Home"], ["inbox", "Inbox"]], can(u, "records") ? [["records", "Records"], ["lpa", "Audits"]] : [], can(u, "library") ? [["library", "Library"]] : [], can(u, "records") ? [["dashboards", "Dashboards"]] : [], [["messages", "Messages"], ["contacts", "Contacts"]], isAdmin(u) ? [["manage", "Manage"], ["admin", "Admin"]] : [], [["account", "Account"]]);
     var dmN = ext ? 0 : dmUnread(u).reduce(function(t, x){ return t + x.n; }, 0);
     view = h("div", { class: "shell" },
       h("nav", { class: "side", "aria-label": "Main" }, h("div", { class: "brand" }, wordmark(), h("span", { class: "small", style: "color:#b5d2ec" }, "QMS Workspace")),
