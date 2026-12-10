@@ -1082,6 +1082,70 @@ function viewRecords(u){
       recordsRemoved().map(function(r){ return h("div", { class: "filerow" }, h("span", { class: "kind" }, r.id), h("span", { class: "grow col", style: "flex:1 1 200px" }, h("b", null, r.title), h("span", { class: "muted small" }, "Removed by " + uname(r.removed.by) + ", " + fmt(r.removed.at) + ". Reason: " + r.removed.reason)),
         h("button", { class: "btn sm", type: "button", onclick: function(){ restoreRecord(r.id); } }, "Restore")); })) : null);
 }
+/* ---------- corrective action requests: four types, step requirements, evidence or approved not-applicable ---------- */
+var CAR_TYPES = {
+  "Formal": { note: "Full 8D. For customer complaints and repeat problems.", steps: [
+    { name: "D1 Team and problem description" },
+    { name: "D2 Contain affected product", needs: [{ k: "contain", t: "evidence", kind: "implementation", label: "Containment evidence" }] },
+    { name: "D3 Root cause analysis", sign: true, needs: [{ k: "cause", t: "note", label: "Root cause statement" }] },
+    { name: "D4 Approve the root cause", sign: true, other: true },
+    { name: "D5 Corrective action plan", needs: [{ k: "plan", t: "note", label: "Corrective actions, owners and dates" }] },
+    { name: "D6 Implement the actions", needs: [{ k: "impl", t: "evidence", kind: "implementation", label: "Implementation evidence" }] },
+    { name: "D7 Prevent recurrence", needs: [{ k: "fmea", t: "check", label: "FMEA reviewed and updated" }, { k: "cplan", t: "check", label: "Control Plan reviewed and updated" }, { k: "train", t: "evidence", kind: "training", label: "Training evidence" }, { k: "audit", t: "check", label: "Follow-up audit planned" }] },
+    { name: "D8 Verify effectiveness and close", sign: true, needs: [{ k: "verify", t: "note", label: "Effectiveness check result" }] }] },
+  "Informal": { note: "Short form. For internal problems caught early.", steps: [
+    { name: "Describe the problem" }, { name: "Root cause", needs: [{ k: "cause", t: "note", label: "Root cause statement" }] },
+    { name: "Corrective action", needs: [{ k: "impl", t: "evidence", kind: "implementation", label: "Implementation evidence" }] },
+    { name: "Verify and close", sign: true, needs: [{ k: "verify", t: "note", label: "Effectiveness check result" }] }] },
+  "Supplier": { note: "The supplier answers. Invite the supplier to the record.", steps: [
+    { name: "Describe the problem" }, { name: "Supplier containment", needs: [{ k: "contain", t: "evidence", kind: "implementation", label: "Containment evidence from the supplier" }] },
+    { name: "Supplier root cause", needs: [{ k: "cause", t: "note", label: "Root cause statement from the supplier" }] }, { name: "Review the supplier response", sign: true, other: true },
+    { name: "Supplier corrective action", needs: [{ k: "impl", t: "evidence", kind: "implementation", label: "Implementation evidence from the supplier" }] },
+    { name: "Verify effectiveness and close", sign: true, needs: [{ k: "verify", t: "note", label: "Effectiveness check result" }] }] },
+  "Simple ICN": { note: "Internal correction notice. For a quick fix with no investigation.", steps: [
+    { name: "Describe the issue" }, { name: "Correct it", needs: [{ k: "plan", t: "note", label: "What was corrected" }] }, { name: "Confirm and close" }] } };
+var CAR_KIND = { implementation: "Implementation evidence", training: "Training evidence" };
+function carSteps(type){ var d = CAR_TYPES[type]; return d ? d.steps.map(function(x){ var o = { name: x.name, sign: !!x.sign, other: !!x.other }; if (x.needs) o.needs = x.needs.map(function(n){ return Object.assign({}, n); }); return o; }) : null; }
+function carNeeds(r, i){ var st = r && r.steps && r.steps[i]; return st && Array.isArray(st.needs) ? st.needs : []; }
+function hasNeeds(r){ return !!r && Array.isArray(r.steps) && r.steps.some(function(x){ return Array.isArray(x.needs) && x.needs.length; }); }
+function carFiles(r, k){ return (r.files || []).filter(function(f){ return f.req === k; }); }
+function carState(r, n){ var q = (r.reqs || {})[n.k] || {}; if (q.na) return q.na.ok ? "na" : "nawait"; if (n.t === "evidence") return carFiles(r, n.k).length ? "done" : "open"; return q.at && (n.t === "check" || String(q.text || "").trim()) ? "done" : "open"; }
+function carMissing(r){ if (!r || r.closed) return []; return carNeeds(r, r.stepIndex).filter(function(n){ var s = carState(r, n); return s === "open" || s === "nawait"; }).map(function(n){ return n.label + (carState(r, n) === "nawait" ? " (the not-applicable request is waiting for approval)" : n.t === "evidence" ? " (attach a file, or have not applicable approved)" : ""); }); }
+function carCanEdit(r, u){ if (!u || r.closed || r.removed || u.role === "readonly") return false; if (isExternal(u)) return r.carType === "Supplier" && (r.external || []).indexOf(u.id) >= 0; return r.owner === u.id || r.creator === u.id || isAdmin(u) || (r.participants || []).indexOf(u.id) >= 0; }
+function carSave(id, k, patch, line, action){ var cur = clone(S.records[id]); cur.reqs = Object.assign({}, cur.reqs || {}); cur.reqs[k] = patch; sysMsg(cur, line); saveRecord(cur); return audit(action, id + ": " + line.slice(0, 160)); }
+function carNoteModal(id, n){ var r = S.records[id], q = (r.reqs || {})[n.k] || {}, ta = h("textarea", { class: "input", maxlength: "2000", style: "min-height:140px" }); ta.value = q.text || "";
+  openModal(n.label, h("div", { class: "col g12" }, n.t === "check" ? h("p", { class: "muted" }, "Say what was reviewed or changed, with the document or revision where there is one. If nothing needed to change, use Not applicable instead, which needs approval.") : null, field(n.t === "check" ? "What was done" : n.label, ta)), n.t === "check" ? "Mark as done" : "Save", async function(){
+    var t = ta.value.trim(); if (!t) return "Write something first."; var bad = scanText(t); if (bad) return "The text cannot contain script or HTML code."; if (!carCanEdit(S.records[id], me())) return "You cannot change this record.";
+    await carSave(id, n.k, { text: t, by: me().id, at: Date.now() }, (n.t === "check" ? "Marked done: " : "Filled in: ") + n.label + ".", "CAR requirement met"); return ""; }); }
+function carNaModal(id, n){ var why = h("textarea", { class: "input", maxlength: "500", style: "min-height:90px" });
+  openModal("Not Applicable: " + n.label, h("div", { class: "col g12" }, h("p", { class: "muted" }, "Say why this does not apply. An approver or administrator other than you must approve it before the step can be completed."), field("Reason", why)), "Ask for approval", async function(){
+    var t = why.value.trim(); if (!t) return "Give a reason."; if (scanText(t)) return "The reason cannot contain script or HTML code."; if (!carCanEdit(S.records[id], me())) return "You cannot change this record.";
+    var r = S.records[id]; await carSave(id, n.k, { na: { reason: t, by: me().id, at: Date.now() } }, "Asked for not applicable on " + n.label + ". Reason: " + t, "CAR not-applicable requested");
+    notify(Object.keys(S.users).filter(function(k){ return k !== me().id && S.users[k].active !== false && canApprove(S.users[k]) && !isExternal(S.users[k]) && (k === r.owner || isAdmin(S.users[k])); }), "Not applicable needs approval in " + id, [me().name + " asked for not applicable on “" + n.label + "” in " + id + ", " + r.title + ".", "Reason: " + t]); return ""; }); }
+async function carNaDecide(id, n, yes){ var u = me(), r = S.records[id], q = (r.reqs || {})[n.k]; if (!q || !q.na || q.na.ok || !canApprove(u) || isExternal(u) || q.na.by === u.id) return;
+  if (yes) await carSave(id, n.k, { na: Object.assign({}, q.na, { ok: { by: u.id, at: Date.now() } }) }, "Approved not applicable on " + n.label + ".", "CAR not-applicable approved");
+  else await carSave(id, n.k, {}, "Refused not applicable on " + n.label + ". It is needed.", "CAR not-applicable refused");
+  notify([q.na.by], "Not applicable " + (yes ? "approved" : "refused") + " in " + id, [u.name + (yes ? " approved" : " refused") + " not applicable on “" + n.label + "” in " + id + "."]); render(); }
+function carBadge(r, n){ var s = carState(r, n); return s === "done" ? h("span", { class: "badge ok" }, "Done") : s === "na" ? h("span", { class: "badge plain" }, "Not applicable, approved") : s === "nawait" ? h("span", { class: "badge warn" }, "Not applicable, waiting for approval") : h("span", { class: "badge err" }, "Missing"); }
+function carCard(r, u){
+  if (!hasNeeds(r)) return null; var edit = carCanEdit(r, u), now = carNeeds(r, r.stepIndex), ext = isExternal(u);
+  function row(n, live){ var q = (r.reqs || {})[n.k] || {}, s = carState(r, n), files = carFiles(r, n.k), pick = null;
+    if (live && edit && n.t === "evidence") pick = h("input", { type: "file", multiple: true, hidden: true, accept: ".txt,.md,.markdown,.csv,.docx,.pdf,.png,.jpg,.jpeg,.webp,.gif", onchange: async function(ev){ var list = Array.prototype.slice.call(ev.target.files || []), notes = []; for (var i = 0; i < list.length; i++) { var m = await addRecFile(list[i], r.id, u, { req: n.k, kind: n.kind, label: n.label }); if (m) notes.push(m); } ui.recNotes = notes; if (!notes.length) toast("Evidence attached. Security check passed: Safe."); render(); } });
+    return h("div", { class: "filerow" }, h("span", { class: "grow col g4", style: "flex:1 1 180px;min-width:0" }, h("b", null, n.label), n.t === "evidence" ? h("span", { class: "small muted" }, CAR_KIND[n.kind] + (files.length ? ": " + files.map(function(f){ return f.name; }).join(", ") : ". A file is needed, or an approved not applicable.")) : null,
+        q.text ? h("span", { class: "small", style: "white-space:pre-wrap;overflow-wrap:anywhere" }, q.text) : null, q.at ? h("span", { class: "small muted" }, uname(q.by) + ", " + fmt(q.at)) : null,
+        q.na ? h("span", { class: "small muted" }, "Not applicable asked by " + uname(q.na.by) + ": " + q.na.reason + (q.na.ok ? " Approved by " + uname(q.na.ok.by) + ", " + fmt(q.na.ok.at) + "." : "")) : null),
+      carBadge(r, n), pick,
+      live && edit && n.t === "evidence" && !q.na ? h("button", { class: "btn sm", type: "button", onclick: function(){ pick.click(); } }, files.length ? "Add another file" : "Attach evidence") : null,
+      live && edit && n.t !== "evidence" && !q.na ? h("button", { class: "btn sm", type: "button", onclick: function(){ carNoteModal(r.id, n); } }, s === "done" ? "Edit" : n.t === "check" ? "Mark as done" : "Write") : null,
+      live && edit && !ext && s === "open" ? h("button", { class: "btn sm", type: "button", onclick: function(){ carNaModal(r.id, n); } }, "Not applicable") : null,
+      live && s === "nawait" && canApprove(u) && !ext && q.na.by !== u.id ? [h("button", { class: "btn sm primary", type: "button", onclick: function(){ carNaDecide(r.id, n, true); } }, "Approve"), h("button", { class: "btn sm", type: "button", onclick: function(){ carNaDecide(r.id, n, false); } }, "Refuse")] : null,
+      live && s === "nawait" && q.na.by === u.id ? h("button", { class: "btn sm", type: "button", onclick: function(){ carSave(r.id, n.k, {}, "Withdrew the not-applicable request on " + n.label + ".", "CAR not-applicable withdrawn").then(render); } }, "Withdraw") : null); }
+  var earlier = []; r.steps.forEach(function(st, i){ if (i !== r.stepIndex || r.closed) carNeeds(r, i).forEach(function(n){ earlier.push([st.name, n, i]); }); });
+  return h("section", { class: "card pad col g12" }, h("h3", null, r.closed ? "Requirements" : "What This Step Needs"),
+    r.closed ? null : now.length ? [h("p", { class: "small muted" }, "The step “" + r.steps[r.stepIndex].name + "” can be completed when everything below is done, or approved as not applicable."), h("div", null, now.map(function(n){ return row(n, true); }))] : h("p", { class: "small muted" }, "The step “" + r.steps[r.stepIndex].name + "” needs nothing extra."),
+    earlier.length ? h("details", { class: "sysgroup" }, h("summary", null, r.closed ? "All requirements" : "Requirements of the other steps"), earlier.map(function(x){ return h("div", null, h("div", { class: "small muted", style: "margin-top:8px" }, x[0] + (x[2] > r.stepIndex && !r.closed ? " (locked until its step)" : "")), row(x[1], false)); })) : null);
+}
+function carStepState(r, i){ var st = r.steps[i]; if (st.doneAt) return ""; if (r.closed) return ""; if (i > r.stepIndex) return "Locked"; if (i < r.stepIndex) return ""; return st.rejected ? "Rejected, to be redone" : overdue(r) ? "Overdue" : "Ready"; }
 /* ---------- record extras: automatic updates in the conversation, priority, stars, attachments, removal ---------- */
 function sysMsg(cur, text){ var w = me(); cur.messages = cur.messages || []; cur.messages.push({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), by: w ? w.id : "", at: Date.now(), text: text, sys: true, internal: false, mentions: [] }); }
 var PRIORITIES = ["Low", "Normal", "High", "Urgent"];
@@ -1103,7 +1167,7 @@ function removeRecordModal(id){
 }
 function restoreRecord(id){ var u = me(); if (!u || u.role !== "superadmin" || !S.records[id]) return; var cur = clone(S.records[id]); cur.removed = null; sysMsg(cur, "Restored the record."); saveRecord(cur); audit("Record restored", id).then(render); toast(id + " restored."); }
 var REC_INLINE_MAX = 200 * 1024;
-async function addRecFile(f, id, u){
+async function addRecFile(f, id, u, tag){
   var name = String(f.name || "Untitled").replace(/[‪-‮⁦-⁩]/g, ""), ext = extOf(name);
   if (f.size > MAX_FILE) return name + ": not attached. Files can be up to 20 MB.";
   if (!f.size) return name + ": not attached. The file is empty.";
@@ -1115,11 +1179,12 @@ async function addRecFile(f, id, u){
   if (problem) { await audit("File blocked by security check", name.replace(/[^\w .()-]/g, "_").slice(0, 120) + ": " + problem); return name + ": blocked. The security check found " + problem + "."; }
   var type = FILE_EXT[ext] || (ext === "docx" ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : ext === "csv" ? "text/csv" : "text/plain");
   var item = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), name: name.slice(0, 200), type: type, size: f.size, sha256: await sha256bytes(bytes), by: u.id, at: Date.now() };
+  if (tag && tag.req) { item.req = tag.req; item.kind = tag.kind || ""; item.label = tag.label || ""; }
   if (assets && FILE_EXT[ext]) { try { var up = await assets.upload(new Blob([bytes], { type: type })); item.blob = String(up.id); } catch (e) { return name + ": not attached. The file could not be stored."; } }
   else { if (f.size > REC_INLINE_MAX) return name + ": not attached. " + (FILE_EXT[ext] ? "File storage is not available to you here, so attachments" : "Text and Word attachments") + " can be up to 200 KB.";
     var bin = ""; for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); item.data = btoa(bin); }
   if (!S.records[id] || S.records[id].closed) return name + ": not attached. The record is closed.";
-  var cur = clone(S.records[id]); cur.files = (cur.files || []).concat([item]); sysMsg(cur, "Attached the file " + item.name + " (" + fileSize(item.size) + "). Security check passed: Safe."); saveRecord(cur);
+  var cur = clone(S.records[id]); cur.files = (cur.files || []).concat([item]); sysMsg(cur, (item.req ? "Attached " + (CAR_KIND[item.kind] || "evidence").toLowerCase() + " for " + item.label + ": " : "Attached the file ") + item.name + " (" + fileSize(item.size) + "). Security check passed: Safe."); saveRecord(cur);
   await audit("File attached to record", id + ": " + item.name + " (security check passed)"); return "";
 }
 function openRecFile(x){
@@ -1149,7 +1214,7 @@ function recFilesCard(r, u, ext){
   return h("section", { class: "card pad col g12" }, h("h3", null, "Attachments"),
     files.length ? h("div", null, files.map(function(x){ return h("div", { class: "filerow" },
       h("span", { class: "grow col", style: "flex:1 1 150px;min-width:0" }, h("b", { style: "overflow-wrap:anywhere" }, x.name), h("span", { class: "small muted" }, fileSize(x.size) + ", " + uname(x.by) + ", " + fmt(x.at))),
-      h("span", { class: "badge ok", title: "Passed the security check when it was attached" }, "Safe"),
+      x.req ? h("span", { class: "badge" + (x.kind === "training" ? " plain" : "") }, CAR_KIND[x.kind] || "Evidence") : null, h("span", { class: "badge ok", title: "Passed the security check when it was attached" }, "Safe"),
       h("button", { class: "btn sm", type: "button", onclick: function(){ openRecFile(x); } }, x.blob ? "Open" : "Download"),
       canDrop ? h("button", { class: "btn sm", type: "button", onclick: function(){ drop(x); } }, "Remove") : null); })) : h("p", { class: "muted small" }, "No files attached yet."),
     zone, canAdd ? h("span", { class: "small muted" }, "Every file is security-checked before it is attached. Text, Markdown, CSV, Word, PDF and image files.") : null,
@@ -1158,9 +1223,11 @@ function recFilesCard(r, u, ext){
 function viewRecord(u, id){
   var r = S.records[id];
   if (!r || !Array.isArray(r.steps) || r.removed || (isExternal(u) && (r.external || []).indexOf(u.id) < 0) || !recOpenTo(r, u)) return h("div", { class: "page" }, h("h1", null, "Record Not Found"), h("p", { class: "muted" }, "It does not exist or you do not have access to it."), h("div", null, h("a", { href: "#records" }, "Back to records")));
-  var ext = isExternal(u), block = stepBlock(r, u), st = curStep(r);
+  var ext = isExternal(u), block = stepBlock(r, u), st = curStep(r), miss = carMissing(r);
+  if (!block && miss.length) block = h("div", { class: "col g4" }, h("b", null, "This step cannot be completed yet. Still missing:"), h("ul", { style: "margin:0;padding-left:18px" }, miss.map(function(t){ return h("li", null, t); })));
   async function complete(sig){
-    var cur = clone(S.records[id]), s2 = cur.steps[cur.stepIndex]; s2.doneBy = u.id; s2.doneAt = Date.now(); if (sig) s2.sig = sig;
+    if (carMissing(S.records[id]).length) { toast("This step still has missing requirements."); render(); return; }
+    var cur = clone(S.records[id]), s2 = cur.steps[cur.stepIndex]; s2.doneBy = u.id; s2.doneAt = Date.now(); if (sig) s2.sig = sig; delete s2.rejected;
     cur.stepIndex++; if (cur.stepIndex >= cur.steps.length) { cur.stepIndex = cur.steps.length - 1; cur.closed = true; }
     cur.due = cur.closed ? 0 : Date.now() + WEEK;
     sysMsg(cur, (sig ? "Signed and completed the step \u201c" : "Completed the step \u201c") + s2.name + "\u201d." + (cur.closed ? " The record is closed." : " Next step: " + cur.steps[cur.stepIndex].name + "."));
@@ -1172,7 +1239,7 @@ function viewRecord(u, id){
   async function reject(comment){
     var cur = clone(S.records[id]), s2 = cur.steps[cur.stepIndex]; cur.messages = cur.messages || [];
     cur.messages.push({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), by: u.id, at: Date.now(), text: "Rejected the step \u201c" + s2.name + "\u201d. " + comment, internal: false, mentions: [] });
-    if (cur.stepIndex > 0) { cur.stepIndex--; var p = cur.steps[cur.stepIndex]; delete p.doneBy; delete p.doneAt; delete p.sig; }
+    if (cur.stepIndex > 0) { cur.stepIndex--; var p = cur.steps[cur.stepIndex]; delete p.doneBy; delete p.doneAt; delete p.sig; p.rejected = { by: u.id, at: Date.now(), comment: comment }; }
     cur.due = Date.now() + WEEK; saveRecord(cur); await audit("Step rejected", id + ": " + s2.name + ". " + comment);
     notify([cur.owner, cur.creator], "Step rejected in " + id, [u.name + " rejected the step \u201c" + s2.name + "\u201d in " + id + ", " + cur.title + ".", "Comment: " + comment]);
     toast("Rejected. The record went back one step."); render();
@@ -1226,7 +1293,7 @@ function viewRecord(u, id){
   return h("div", { class: "page" },
     h("div", { class: "col g8" }, h("div", { class: "small muted" }, h("a", { href: "#records" }, "Records"), " / " + r.id),
       h("div", { class: "row g12" }, h("h1", null, r.title), h("button", { class: "btn sm", type: "button", "aria-pressed": String(starred), title: starred ? "Remove from your starred records" : "Add to your starred records", onclick: function(){ toggleStar(u.id, r.id); } }, starred ? "\u2605 Starred" : "\u2606 Star"),
-        r.closed ? h("span", { class: "badge ok" }, "Closed") : h("span", { class: "badge" }, st.name), priorityBadge(r), overdue(r) ? h("span", { class: "badge warn" }, "Overdue since " + day(r.due)) : null),
+        r.closed ? h("span", { class: "badge ok" }, "Closed") : h("span", { class: "badge" }, st.name), r.carType ? h("span", { class: "badge plain" }, r.carType + " CAR") : null, priorityBadge(r), overdue(r) ? h("span", { class: "badge warn" }, "Overdue since " + day(r.due)) : null),
       h("div", { class: "muted small" }, procName(r.type) + ". " + plantLabel(r.plant) + ". Owner " + uname(r.owner) + ". Opened " + fmt(r.created) + " by " + uname(r.creator) + ". " + recPriority(r) + " priority.")),
     h("div", { class: "split" },
       h("section", { class: "card wide", "aria-label": "Conversation" },
@@ -1242,13 +1309,15 @@ function viewRecord(u, id){
               h("p", { class: "muted" }, (st.sign ? "Requires a signature" : "No signature needed") + (st.other ? " from someone other than the person who opened the record." : "."))),
             h("div", { class: "row g12" }, h("span", { class: overdue(r) ? "" : "muted", style: overdue(r) ? "color:var(--warn);font-weight:600" : "" }, r.due ? (overdue(r) ? "Was due " : "Due ") + day(r.due) : "No due date set"), manage ? h("button", { class: "btn sm", type: "button", onclick: dueModal }, "Change due date") : null),
             block ? h("div", { class: "note" }, block) : h("button", { class: "btn primary", type: "button", onclick: act }, st.sign ? "Sign and complete" : "Complete step")),
+        carCard(r, u),
         lpaCard(r, u, ext),
         recFilesCard(r, u, ext),
         checklistCard(r, u, ext),
         h("section", { class: "card pad col g12" }, h("h3", null, "Steps"), h("ol", { class: "steps" }, r.steps.map(function(x, i){
           var done = !!x.doneAt, now = !r.closed && i === r.stepIndex;
           return h("li", null, h("span", { class: "dot" + (done ? " done" : now ? " now" : ""), "aria-hidden": "true" }, i + 1),
-            h("span", { class: "col" }, h("span", { style: now ? "font-weight:600" : "" }, x.name), done ? h("span", { class: "small muted" }, (x.sig ? "Signed by " : "Completed by ") + uname(x.doneBy) + ", " + fmt(x.doneAt)) : null, x.sig ? h("span", { class: "mono muted" }, x.sig.slice(0, 24) + "…") : null)); }))),
+            h("span", { class: "col" }, h("span", { style: now ? "font-weight:600" : "" }, x.name), done ? h("span", { class: "small muted" }, (x.sig ? "Signed by " : "Completed by ") + uname(x.doneBy) + ", " + fmt(x.doneAt)) : null,
+              !done && carStepState(r, i) ? h("span", { class: "small", style: carStepState(r, i) === "Locked" ? "color:var(--muted)" : carStepState(r, i) === "Ready" ? "color:var(--ok);font-weight:600" : "color:var(--warn);font-weight:600" }, carStepState(r, i) + (x.rejected && now ? ": " + x.rejected.comment : "") + (Array.isArray(x.needs) && x.needs.length && !done ? ". " + x.needs.length + (x.needs.length === 1 ? " requirement" : " requirements") : "")) : null, x.sig ? h("span", { class: "mono muted" }, x.sig.slice(0, 24) + "…") : null)); }))),
         ext ? null : h("section", { class: "card pad col g12" }, h("h3", null, "People"),
           h("div", { class: "col g4" }, h("span", null, uname(r.owner) + ", owner"), r.creator !== r.owner ? h("span", null, uname(r.creator) + ", opened the record") : null,
             (r.external || []).map(function(k){ return h("span", null, uname(k) + ", external supplier"); })),
@@ -2169,7 +2238,7 @@ function fld(type, label, options, target){ var f = { id: label.toLowerCase().re
 var HOME_GROUPS = ["Quality", "Change Control", "APQP", "Supplier Management", "Audits", "Calibration & Maintenance", "Training", "Environmental", "Helpdesk"];
 var BUILTIN = {
   CAPA: { name: "Corrective Action Request (CAR)", group: "Quality", steps: ["Describe the problem", "Contain affected product", "Root cause analysis*", "Approve the root cause^", "Corrective action plan", "Verify effectiveness and close*"],
-    fields: [fld("picklist", "Source", ["Customer", "Internal", "Supplier", "Audit"]), fld("picklist", "Severity", ["Low", "Medium", "High"]), fld("text", "Customer"), fld("text", "Part number"), fld("longtext", "Root cause"), fld("longtext", "Corrective action")] },
+    fields: [fld("picklist", "Source", ["Customer", "Internal", "Supplier", "Audit"]), fld("picklist", "Severity", ["Low", "Medium", "High"]), fld("text", "Customer"), fld("text", "Part number"), fld("longtext", "Root cause"), fld("longtext", "Corrective action"), fld("picklist", "CAR type", ["Formal", "Informal", "Supplier", "Simple ICN"])] },
   NCR: { name: "Nonconformance Report", group: "Quality", steps: ["Describe the nonconformance", "Propose a disposition*", "Approve the disposition^", "Close the report"],
     fields: [fld("picklist", "Defect type", ["Appearance", "Adhesion", "Thickness", "Contamination", "Other"]), fld("number", "Quantity affected"), fld("picklist", "Disposition", ["Use as is", "Rework", "Scrap", "Return to supplier"])] },
   CMP: { name: "Customer Complaint", group: "Quality", steps: ["Log the complaint", "Investigate", "Reply to the customer", "Close the complaint*"],
@@ -2226,7 +2295,10 @@ function newRecordModal(pre){
   if (typeof pre === "string" && P[pre]) type.value = pre;
   var ps = plantSelect(null, ["", "Choose a plant"]), title = h("input", { class: "input", maxlength: "140" }), desc = h("textarea", { class: "input", maxlength: "4000" });
   var prio = h("select", { class: "input" }, PRIORITIES.map(function(x){ return h("option", { value: x }, x); })); prio.value = "Normal";
-  openModal("New Record", h("div", { class: "col g12" }, field("Process", type), field("Plant", ps), field("Title", title), field("Priority", prio), field("Description", desc)), "Create record", async function(){
+  var ctype = h("select", { class: "input" }, Object.keys(CAR_TYPES).map(function(k){ return h("option", { value: k }, k + " (" + CAR_TYPES[k].steps.length + " steps)"); })), cnote = h("span", null, ""), cfield = field("Type of corrective action", ctype, cnote);
+  function ctShow(){ cfield.hidden = type.value !== "CAPA"; cnote.textContent = CAR_TYPES[ctype.value].note + " Steps: " + CAR_TYPES[ctype.value].steps.map(function(x){ return x.name; }).join(", ") + "."; }
+  type.addEventListener("change", ctShow); ctype.addEventListener("change", ctShow); ctShow();
+  openModal("New Record", h("div", { class: "col g12" }, field("Process", type), cfield, field("Plant", ps), field("Title", title), field("Priority", prio), field("Description", desc)), "Create record", async function(){
     var u = me(); if (!u || isExternal(u) || !can(u, "create")) return "You do not have access to create records.";
     var t = type.value, def = procs()[t], p = parseInt(ps.value, 10); if (!def) return "Choose a process.";
     if (ps.value === "" || isNaN(p) || (p > 0 && !plantOf(p))) return "Choose a plant."; if (!title.value.trim()) return "Enter a title.";
@@ -2234,7 +2306,8 @@ function newRecordModal(pre){
     var id = t + "-" + ("0000" + n).slice(-4);
     var r = { id: id, type: t, title: title.value.trim(), description: desc.value.trim(), plant: p, fields: {}, participants: [], creator: u.id, owner: def.owner && S.users[def.owner] && S.users[def.owner].active !== false ? def.owner : u.id,
       created: Date.now(), due: Date.now() + (def.dueDays || 7) * 86400000, priority: prio.value, stepIndex: 0, closed: false, external: [], messages: [], steps: def.steps.map(function(x){ return { name: x.name, sign: !!x.sign, other: !!x.other }; }) };
-    sysMsg(r, "Opened the record. Owner: " + uname(r.owner) + ". First step: " + r.steps[0].name + ".");
+    if (t === "CAPA" && CAR_TYPES[ctype.value]) { r.carType = ctype.value; r.steps = carSteps(ctype.value); r.reqs = {}; r.fields.car_type = ctype.value; }
+    sysMsg(r, "Opened the record" + (r.carType ? " as a " + r.carType + " corrective action" : "") + ". Owner: " + uname(r.owner) + ". First step: " + r.steps[0].name + ".");
     saveRecord(r); await audit("Record opened", id + " " + r.title + " (" + def.name + ", " + plantLabel(p) + ")");
     var g = def.notifyGroup && S.groups[def.notifyGroup]; notify((g ? g.members || [] : []).concat(r.owner !== u.id ? [r.owner] : []), "New " + def.name + ": " + id, [u.name + " opened " + id + ", " + r.title + ", for " + plantLabel(p) + "."]);
     go("rec-" + id); return "";
@@ -2247,6 +2320,7 @@ function checklistCard(r, u, ext){
   var rows = fs.map(function(f){
     if (f.type === "section") return h("h3", { style: "margin-top:6px;color:var(--link)" }, f.label);
     var v = vals[f.id], el;
+    if (f.id === "car_type") return v ? h("div", { class: "col" }, h("span", { class: "small muted" }, f.label), h("span", null, v + ". Set when the record was opened.")) : null;
     if (!canEdit) return h("div", { class: "col" }, h("span", { class: "small muted" }, f.label), h("span", { style: "white-space:pre-wrap;overflow-wrap:anywhere" }, fieldText(f, v) || "—"));
     if (f.type === "picklist") { var opts = (f.options || []).slice(); if (v && opts.indexOf(v) < 0) opts.push(v); el = h("select", { class: "input" }, h("option", { value: "" }, "Choose"), opts.map(function(o){ return h("option", { value: o }, o); })); }
     else if (f.type === "user") el = userSelect(v);
@@ -2307,7 +2381,7 @@ var REPORT_DEF = [
   R("aud-owner", "All audits by owner and status", "AUD", "owner", "status", "all"), R("aud-plant", "Available audits by plant and type", "AUD", "plant", "f:audit_type"), R("aud-type", "Pending audits by type and status", "AUD", "f:audit_type", "status"), R("aud-overdue", "Overdue audits by owner", "AUD", "owner", "", "overdue"),
   R("lpa-station", "LPAs by workstation type and result", "LPA", "f:workstation_type", "f:result", "all"), R("lpa-plant", "LPA results by plant", "LPA", "plant", "f:result", "all"), R("lpa-layer", "Pending LPAs by layer", "LPA", "f:layer", "status"),
   R("ast-plant", "Assets by plant and status", "AST", "plant", "f:asset_status", "all"), R("cal-overdue", "Overdue calibrations by plant", "CAL", "plant", "", "overdue"), R("cal-plant", "Calibrations due by plant and status", "CAL", "plant", "status"),
-  R("car-owner", "Open CARs by owner and status", "CAPA", "owner", "status"), R("car-approval", "Pending CAR approvals by owner", "CAPA", "owner", "", "approval"), R("car-plant", "Open CARs by plant", "CAPA", "plant", "status"), R("car-overdue", "Overdue CARs by plant and owner", "CAPA", "plant", "owner", "overdue"),
+  R("car-owner", "Open CARs by owner and status", "CAPA", "owner", "status"), R("car-approval", "Pending CAR approvals by owner", "CAPA", "owner", "", "approval"), R("car-plant", "Open CARs by plant", "CAPA", "plant", "status"), R("car-type", "CARs by type", "CAPA", "f:car_type", "status", "all"), R("car-overdue", "Overdue CARs by plant and owner", "CAPA", "plant", "owner", "overdue"),
   R("doc-category", "Approved documents by category and plant", "docs", "category", "plant", "approved"), R("doc-status", "Documents by status", "docs", "status", "", "all", "donut"), R("doc-plant", "Documents by plant and status", "docs", "plant", "status", "all"),
   R("doc-cat-all", "Documents by category and status", "docs", "category", "status", "all"), R("doc-author", "Documents by author and status", "docs", "author", "status", "all"), R("doc-review-plant", "Documents waiting for approval by plant", "docs", "plant", "category", "review"), R("doc-approved-plant", "Approved documents by plant", "docs", "plant", "", "approved", "donut"),
   R("trn-employee", "Trainings by employee and status", "TRN", "f:employee", "f:training_status", "all"), R("trn-module", "Trainings by module and status", "TRN", "f:module", "f:training_status", "all"), R("trn-document", "Trainings by document and status", "TRN", "f:document", "f:training_status", "all"),
@@ -2319,7 +2393,7 @@ var DASH_DEF = [
   D("apqp", "01. APQP", ["apqp-manager", "apqp-owner", "apqp-customer", "apqp-plant"]), D("change", "02. Change control", ["cc-status", "cc-approval", "cc-type", "cc-owner"]),
   D("supplier", "03. Supplier Management", ["sup-status", "sup-type", "sa-status", "ppap-status"]), D("audits", "04. Audits", ["aud-owner", "aud-plant", "aud-type", "aud-overdue"]),
   D("lpa", "04.1 LPAs", ["lpa-station", "lpa-plant", "lpa-layer"]), D("calibration", "05. Calibration & Asset PM", ["ast-plant", "cal-overdue", "cal-plant"]),
-  D("cars", "06. CARs", ["car-owner", "car-approval", "car-plant", "car-overdue"]), D("documents", "07. Documents", ["doc-status", "doc-cat-all", "doc-plant", "doc-author", "doc-approved-plant", "doc-review-plant", "doc-category"]),
+  D("cars", "06. CARs", ["car-owner", "car-type", "car-approval", "car-plant", "car-overdue"]), D("documents", "07. Documents", ["doc-status", "doc-cat-all", "doc-plant", "doc-author", "doc-approved-plant", "doc-review-plant", "doc-category"]),
   D("training", "08. Training", ["trn-employee", "trn-document", "trn-module"]), D("environment", "09. Environmental Compliance", ["env-status", "env-type", "env-standard"]),
   D("overview", "10. All processes", ["all-open", "all-overdue-plant", "ncr-defect", "hd-status"])
 ];
@@ -2804,6 +2878,10 @@ async function loadSamplePeople(boss){
   for (var i = 0; i < SAMPLE_PEOPLE.length; i++) { var p = SAMPLE_PEOPLE[i]; if (S.users[p[0]]) continue;
     put("users", p[0], Object.assign({ name: p[1], username: p[1].toLowerCase().replace(/[^a-z]+/g, "."), email: "", title: p[2], department: p[3], role: "member", approver: p[4], access: { records: true, library: true, create: true }, manager: boss || "", active: true, fails: 0, mustChange: true, sample: true }, await makeCred(newSalt() + newSalt()))); }
 }
+function sampleCars(ids){ var types = Object.keys(CAR_TYPES); (ids || []).forEach(function(id, i){ var r = clone(S.records[id]); if (!r) return; var type = types[i % types.length], steps = carSteps(type), idx = r.closed ? steps.length - 1 : Math.min(steps.length - 1, Math.round(r.stepIndex * (steps.length - 1) / Math.max(1, r.steps.length - 1)));
+  r.carType = type; r.fields = Object.assign({}, r.fields, { car_type: type }); r.reqs = {};
+  steps.forEach(function(st, j){ if (j < idx || r.closed) { st.doneBy = r.owner; st.doneAt = r.created + (j + 1) * 86400000; (st.needs || []).forEach(function(n){ r.reqs[n.k] = n.t === "evidence" ? { na: { reason: "Sample record: the evidence is kept on paper.", by: r.owner, at: st.doneAt, ok: { by: r.creator, at: st.doneAt } } } : { text: "Sample entry.", by: r.owner, at: st.doneAt }; }); } });
+  r.steps = steps; r.stepIndex = idx; put("records", id, r); }); }
 function seedSampleRoute(boss){
   if (Object.keys(routes()).length) return; var ap = internalUsers().filter(function(k){ return S.users[k].sample && S.users[k].approver && S.users[k].active !== false; });
   if (!ap.length || !boss || !S.users[boss]) return; var s = settings(); s.routes = { "default": [{ name: "Quality review", user: ap[0] }, { name: "Final approval", user: boss }] }; s.sampleRoute = true; put("meta", "settings", s);
@@ -2822,6 +2900,7 @@ async function loadSample(u, quiet){
       put("records", id, { id: id, type: t, title: titles[i % titles.length] + (i >= titles.length ? " (" + (Math.floor(i / titles.length) + 1) + ")" : ""), description: "Sample record.", plant: pick(usePlants), fields: fields, participants: [], creator: pick(people), owner: owner, created: created,
         due: closed ? 0 : now + (Math.random() < 0.3 ? -Math.floor(Math.random() * 20 + 1) : Math.floor(Math.random() * 14 + 1)) * DAY, stepIndex: idx, closed: closed, external: [], messages: [], steps: steps, sample: true });
       made[t].push(id); total++; } });
+  sampleCars(made.CAPA);
   put("meta", "settings", s); seedSampleRoute(u && u.id); seedSampleLpa(u && u.id); var nd = await loadSampleDocs(); await writeChain; await audit("Sample data loaded", total + " sample records and " + nd + " sample documents", u && u.id); ui.sampleBusy = false; if (!quiet) { toast(total + " sample records and " + nd + " sample documents loaded."); render(); }
 }
 async function removeSample(){
@@ -2893,7 +2972,8 @@ async function lpaRaise(id, i){ var u = me(), r = S.records[id], q = lpaAnswers(
   if (!q.note.trim()) { toast("Add a note to the Fail first."); return; }
   var s = settings(), n = (s.counters.CAPA || 0) + 1; s.counters.CAPA = n; put("meta", "settings", s); var cid = "CAPA-" + ("0000" + n).slice(-4), station = (r.fields || {}).workstation_type || "station";
   var c = { id: cid, type: "CAPA", title: ("LPA finding: " + q.q).slice(0, 140), description: "Raised from the layered process audit " + id + " (" + station + ", " + plantLabel(r.plant) + ").\nQuestion: " + q.q + "\nFinding: " + q.note, plant: r.plant, fields: {}, participants: [], creator: u.id,
-    owner: def.owner && S.users[def.owner] && S.users[def.owner].active !== false ? def.owner : u.id, created: Date.now(), due: Date.now() + (def.dueDays || 7) * LPA_DAY, priority: "High", stepIndex: 0, closed: false, external: [], messages: [], source: id, steps: def.steps.map(function(x){ return { name: x.name, sign: !!x.sign, other: !!x.other }; }) };
+    owner: def.owner && S.users[def.owner] && S.users[def.owner].active !== false ? def.owner : u.id, created: Date.now(), due: Date.now() + (def.dueDays || 7) * LPA_DAY, priority: "High", stepIndex: 0, closed: false, external: [], messages: [], source: id, carType: "Informal", reqs: {}, steps: carSteps("Informal") };
+  c.fields.car_type = "Informal";
   sysMsg(c, "Opened from the layered process audit " + id + "."); saveRecord(c);
   var cur = clone(S.records[id]); cur.audit.questions[i].car = cid; sysMsg(cur, "Raised " + cid + " for the failed question: " + q.q); saveRecord(cur);
   await audit("Record opened", cid + " " + c.title + " (from " + id + ")"); toast(cid + " opened for this finding."); render(); }
