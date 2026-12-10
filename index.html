@@ -125,6 +125,7 @@ th:last-child,td:last-child{padding-right:24px}
 .sysgroup .sysline{margin-top:4px}
 .sigimg{max-height:60px;max-width:240px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px;display:block}
 .sigbox{min-height:44px;display:flex;align-items:center}
+.field[hidden],.small[hidden],.input[hidden]{display:none!important}
 .meter{position:relative;height:12px;border-radius:999px;background:var(--line);overflow:hidden}
 .meter span{display:block;height:100%;border-radius:999px;background:var(--primary)}
 .meter.good span{background:var(--ok)}
@@ -2380,8 +2381,9 @@ function signModal(title, fingerprint, onSigned, onReject){
   var sG = h("input", { type: "radio", name: "sigmark", checked: true }), sU = h("input", { type: "radio", name: "sigmark" }), mark = null, markNote = h("span", { class: "small muted" }, ""), preview = h("div", { class: "sigbox" }, sigMark(null, u0 ? u0.name : ""));
   var sigFile = h("input", { class: "input", type: "file", accept: ".png,.jpg,.jpeg,.webp,.gif", "aria-label": "Signature picture", hidden: true });
   var docFile = h("input", { class: "input", type: "file", accept: ".txt,.md,.markdown,.csv,.docx,.pdf,.png,.jpg,.jpeg,.webp,.gif" });
-  function show(){ sigFile.hidden = !sU.checked; preview.textContent = ""; preview.appendChild(sU.checked && mark ? sigMark(mark, u0.name) : sU.checked ? h("span", { class: "small muted" }, "No picture chosen yet.") : sigMark(null, u0 ? u0.name : "")); }
-  sG.addEventListener("change", show); sU.addEventListener("change", show);
+  var docField = field("Attach a document with this signature (optional)", docFile, "For example a signed form or a report. It is security-checked and kept with the signature."), picHint = h("span", { class: "small muted" }, "A picture can be PNG, JPEG, WebP or GIF, up to 300 KB.");
+  function show(){ sigFile.hidden = !sU.checked; docField.hidden = !sU.checked; picHint.hidden = !sU.checked; if (!sU.checked) docFile.value = ""; preview.textContent = ""; preview.appendChild(sU.checked && mark ? sigMark(mark, u0.name) : sU.checked ? h("span", { class: "small muted" }, "No picture chosen yet.") : sigMark(null, u0 ? u0.name : "")); }
+  sG.addEventListener("change", show); sU.addEventListener("change", show); show();
   sigFile.addEventListener("change", async function(){ mark = null; markNote.textContent = "Checking the picture…"; var f = sigFile.files && sigFile.files[0]; if (!f) { markNote.textContent = ""; show(); return; }
     var res = await checkedFile(f, { image: true, max: 300 * 1024, inline: true }); if (res.error) { markNote.textContent = res.error; sigFile.value = ""; } else { mark = { kind: "uploaded", type: res.item.type, data: res.item.data, name: res.item.name, sha256: res.item.sha256 }; markNote.textContent = "Security check passed. This picture is stored with your signature."; } show(); });
   openModal(title, h("div", { class: "col g12" },
@@ -2390,8 +2392,8 @@ function signModal(title, fingerprint, onSigned, onReject){
     sso ? h("p", { class: "muted" }, "Signing confirms your identity again through single sign-on.") : field("Re-enter your password to sign", pw),
     h("div", { class: "col g8" }, h("b", null, "Your signature"),
       h("div", { class: "row g16", role: "radiogroup", "aria-label": "How your signature is shown" }, h("label", { class: "row g8" }, sG, "Computer-generated signature"), h("label", { class: "row g8" }, sU, "Upload a picture of my signature")),
-      sigFile, preview, markNote, h("span", { class: "small muted" }, "Either way, the signature is confirmed by your password and tied to the fingerprint above. A picture can be PNG, JPEG, WebP or GIF, up to 300 KB.")),
-    field("Attach a document with this signature (optional)", docFile, "For example a signed form or a report. It is security-checked and kept with the signature."),
+      sigFile, picHint, preview, markNote, h("span", { class: "small muted" }, "Either way, the signature is confirmed by your password and tied to the fingerprint above.")),
+    docField,
     field(onReject ? "Comment (required for a rejection)" : "Comment (optional)", comment)), "Confirm and sign", async function(){
       var u = me(); if (!u) return "Your session has ended. Sign in again.";
       var rejecting = !!onReject && rR.checked, note = comment.value.trim();
@@ -2399,7 +2401,7 @@ function signModal(title, fingerprint, onSigned, onReject){
       if (!rejecting && sU.checked && !mark) return "Choose a picture of your signature, or use the computer-generated signature.";
       if (sso) { var email = await ssoIdentity(); if (!email || email !== cleanEmail(u.email)) { await audit("Signature refused", "Single sign-on did not confirm the signer: " + title); return "Single sign-on could not confirm that you are " + u.name + ". Nothing was signed."; } }
       else if (!(await checkPassword(u, pw.value))) { await audit("Signature refused", "Wrong password while signing: " + title); return "That password is not correct. Nothing was signed."; }
-      var doc = null, df = docFile.files && docFile.files[0]; if (df) { var res = await checkedFile(df, {}); if (res.error) return res.error + " Nothing was signed."; doc = res.item; }
+      var doc = null, df = sU.checked && docFile.files && docFile.files[0]; if (df) { var res = await checkedFile(df, {}); if (res.error) return res.error + " Nothing was signed."; doc = res.item; }
       if (rejecting) await onReject(note, { doc: doc }); else await onSigned(note, { mark: sU.checked && mark ? mark : { kind: "generated" }, doc: doc });
       return "";
     });
