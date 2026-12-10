@@ -669,6 +669,7 @@ function docBlock(d, u){
   if (d.flag) return "This document failed the security check and cannot be approved.";
   if (d.author === u.id) return "The author cannot approve their own document.";
   if (!canApprove(u)) return "Approval needs an approver or an administrator.";
+  if ((d.signatures || []).some(function(g){ return g.by === u.id; })) return "You already signed an earlier level of this document. The next level needs a different person.";
   if (d.approver && d.approver !== u.id && !isAdmin(u)) return "This document was sent to " + uname(d.approver) + " for approval.";
   return "";
 }
@@ -1263,17 +1264,83 @@ function retireDocModal(id){
 function reinstateDoc(id){ var u = me(); if (!isAdmin(u) || !S.documents[id]) return; var cur = clone(S.documents[id]); cur.retired = null; put("documents", id, cur); audit("Document reinstated", id + " revision " + cur.rev).then(render); toast(id + " reinstated."); }
 function docBadge(d){ if (d.flag) return h("span", { class: "badge err" }, "Failed security check"); if (d.retired) return h("span", { class: "badge plain" }, "Obsolete"); return h("span", { class: "badge" + (d.status === "Effective" ? " ok" : d.status === "In review" ? " warn" : " plain") }, d.status === "Effective" ? "Approved" : d.status === "In review" ? "Waiting for approval" : "Draft"); }
 function canSend(d, u){ return !d.flag && d.status !== "Effective" && !isExternal(u) && (d.author === u.id || isAdmin(u) || can(u, "create")); }
+/* ---------- approval routes: up to five levels, chosen by the document's plant ---------- */
+var MAX_LEVELS = 5;
+function routes(){ var r = settings().routes; return r && typeof r === "object" ? r : {}; }
+function cleanRoute(list){ return (Array.isArray(list) ? list : []).filter(function(x){ return x && x.name && x.user; }).slice(0, MAX_LEVELS).map(function(x){ return { name: String(x.name).slice(0, 60), user: String(x.user) }; }); }
+function routeKeyFor(d){ var r = routes(), k = String(d.plant); return typeof d.plant === "number" && cleanRoute(r[k]).length ? k : cleanRoute(r["default"]).length ? "default" : ""; }
+function routeFor(d){ var k = routeKeyFor(d); return k ? cleanRoute(routes()[k]) : []; }
+function routeName(k){ return k === "default" ? "Default route" : plantLabel(parseInt(k, 10)); }
+function docRoute(d){ return Array.isArray(d.route) ? d.route : []; }
+function levelText(d){ var r = docRoute(d); return r.length > 1 ? "level " + ((d.level || 0) + 1) + " of " + r.length + ", " + r[d.level || 0].name : ""; }
 function sendForApproval(id){
   var d = S.documents[id], u = me(); if (!d || !u || !canSend(d, u)) return;
   var list = approversFor(d);
   if (!list.length) { toast("No approver is available. Add one under Admin, Users and Roles."); return; }
-  var sel = h("select", { class: "input" }, list.map(function(k){ return h("option", { value: k }, uname(k) + (S.users[k].title ? ", " + S.users[k].title : "")); }));
-  if (d.approver && list.indexOf(d.approver) >= 0) sel.value = d.approver;
-  openModal("Send for Approval", h("div", { class: "col g12" }, h("p", { class: "muted" }, d.id + " revision " + d.rev + ", " + d.title + ". The content is locked while it waits for approval. The author cannot approve their own document."), field("Approver", sel)), "Send for approval", async function(){
+  var key = routeKeyFor(d), route = routeFor(d); if (!route.length) route = [{ name: "Approval", user: d.approver || "" }];
+  var sels = route.map(function(lv){ var sel = h("select", { class: "input" }, h("option", { value: "" }, "Choose an approver"), list.map(function(k){ return h("option", { value: k }, uname(k) + (S.users[k].title ? ", " + S.users[k].title : "")); }));
+    if (lv.user && list.indexOf(lv.user) >= 0) sel.value = lv.user; else if (route.length === 1 && !lv.user) sel.value = list[0]; return sel; });
+  var missing = route.filter(function(lv, i){ return lv.user && list.indexOf(lv.user) < 0; });
+  openModal("Send for Approval", h("div", { class: "col g12" },
+    h("p", { class: "muted" }, d.id + " revision " + d.rev + ", " + d.title + ". The content is locked while it waits for approval. The author cannot approve their own document."),
+    route.length > 1 ? h("div", { class: "note" }, "This document follows the approval route for " + routeName(key).replace(/^Default route$/, "all plants (the default route)") + ": " + route.length + " levels, signed in order. Each level needs a different person.") : null,
+    missing.length ? h("div", { class: "note warn" }, "Choose another approver for " + missing.map(function(lv){ return lv.name; }).join(", ") + ". The person on the route is the author, is not active, or can no longer approve.") : null,
+    route.map(function(lv, i){ return field(route.length > 1 ? "Level " + (i + 1) + ": " + lv.name : "Approver", sels[i]); })), "Send for approval", async function(){
     var cur = clone(S.documents[id]); if (cur.status === "Effective") return "This document is already approved.";
-    cur.status = "In review"; cur.approver = sel.value; cur.submitted = Date.now(); cur.sentBy = u.id; put("documents", id, cur);
-    await audit("Document sent for approval", id + " revision " + cur.rev + " to " + uname(sel.value)); toast("Sent to " + uname(sel.value) + " for approval.");
-    notify([sel.value], "Document waiting for your approval: " + id, [id + " revision " + cur.rev + ", " + cur.title + ", was sent to you for approval."]); return ""; });
+    var picked = sels.map(function(x){ return x.value; }); if (picked.some(function(v){ return !v; })) return "Choose an approver for every level.";
+    if (picked.some(function(v, i){ return picked.indexOf(v) !== i; })) return "Each level needs a different person.";
+    cur.status = "In review"; cur.route = route.map(function(lv, i){ return { name: lv.name, user: picked[i] }; }); cur.level = 0; cur.signatures = []; cur.approver = picked[0]; cur.submitted = Date.now(); cur.sentBy = u.id; cur.rejected = null; put("documents", id, cur);
+    await audit("Document sent for approval", id + " revision " + cur.rev + " to " + cur.route.map(function(lv){ return lv.name + ": " + uname(lv.user); }).join("; ")); toast("Sent to " + uname(picked[0]) + " for approval" + (picked.length > 1 ? ", level 1 of " + picked.length + "." : "."));
+    notify([picked[0]], "Document waiting for your approval: " + id, [id + " revision " + cur.rev + ", " + cur.title + ", was sent to you for approval" + (picked.length > 1 ? " (level 1 of " + picked.length + ", " + cur.route[0].name + ")." : ".")]); return ""; });
+}
+function changeApproverModal(id){
+  var d = S.documents[id], u = me(); if (!d || !isAdmin(u) || d.status !== "In review") return;
+  var r = docRoute(d), i = d.level || 0, taken = r.map(function(lv){ return lv.user; }).concat((d.signatures || []).map(function(g){ return g.by; }));
+  var list = approversFor(d).filter(function(k){ return k === d.approver || taken.indexOf(k) < 0; });
+  var sel = h("select", { class: "input" }, list.map(function(k){ return h("option", { value: k }, uname(k) + (S.users[k].title ? ", " + S.users[k].title : "")); })); if (list.indexOf(d.approver) >= 0) sel.value = d.approver;
+  openModal("Change Approver", h("div", { class: "col g12" }, h("p", { class: "muted" }, d.id + (r.length > 1 ? ", " + levelText(d) : "") + ". Use this when the approver is away or has changed role. Levels already signed stay as they are."), field("Approver for this level", sel)), "Save approver", async function(){
+    if (!sel.value) return "Choose an approver."; var cur = clone(S.documents[id]); if (cur.status !== "In review") return "This document is no longer waiting for approval."; if (sel.value === cur.approver) return "";
+    cur.approver = sel.value; if (Array.isArray(cur.route) && cur.route[cur.level || 0]) cur.route[cur.level || 0].user = sel.value; put("documents", id, cur);
+    await audit("Approver changed", id + " revision " + cur.rev + (r.length > 1 ? ", " + levelText(cur) : "") + ": " + uname(sel.value));
+    notify([sel.value], "Document waiting for your approval: " + id, [id + " revision " + cur.rev + ", " + cur.title + ", is now waiting for your approval."]); return ""; });
+}
+function routeCard(d){
+  var r = docRoute(d); if (r.length < 2) return null;
+  return h("ol", { class: "steps" }, r.map(function(lv, i){ var done = !!lv.at, now = d.status === "In review" && i === (d.level || 0);
+    return h("li", null, h("span", { class: "dot" + (done ? " done" : now ? " now" : ""), "aria-hidden": "true" }, i + 1),
+      h("span", { class: "col" }, h("span", { style: now ? "font-weight:600" : "" }, lv.name), h("span", { class: "small muted" }, done ? "Signed by " + uname(lv.by) + ", " + fmt(lv.at) : (now ? "Waiting for " : "Then ") + uname(lv.user)))); }));
+}
+function routeModal(key){
+  var cur = cleanRoute(routes()[key]), people = internalUsers().filter(function(k){ return S.users[k].active !== false && canApprove(S.users[k]); }).sort(function(a, b){ return uname(a).localeCompare(uname(b)); });
+  var rows = []; for (var i = 0; i < MAX_LEVELS; i++) { var nm = h("input", { class: "input", maxlength: "60", placeholder: i === 0 ? "For example: Plant Quality" : "Leave empty if not needed", "aria-label": "Name of level " + (i + 1) });
+    var who = h("select", { class: "input", "aria-label": "Approver for level " + (i + 1) }, h("option", { value: "" }, "Choose an approver"), people.map(function(k){ return h("option", { value: k }, uname(k) + (S.users[k].title ? ", " + S.users[k].title : "")); }));
+    if (cur[i]) { nm.value = cur[i].name; if (people.indexOf(cur[i].user) >= 0) who.value = cur[i].user; } rows.push([nm, who]); }
+  openModal("Approval Route: " + routeName(key), h("div", { class: "col g12" },
+    h("p", { class: "muted" }, "Up to five levels, signed in this order. A document is approved when the last level signs. Leave a row empty to use fewer levels. Documents already waiting for approval keep the route they were sent with."),
+    rows.map(function(rw, i){ return h("div", { class: "row g8", style: "align-items:flex-end" }, h("b", { style: "width:22px;padding-bottom:12px" }, i + 1), h("div", { class: "grow", style: "flex:1 1 180px" }, rw[0]), h("div", { class: "grow", style: "flex:1 1 180px" }, rw[1])); })), "Save route", async function(){
+    if (!isAdmin(me())) return "Only administrators can change approval routes.";
+    var out = [], gap = false, bad = "";
+    rows.forEach(function(rw, i){ var n = rw[0].value.trim(), w = rw[1].value; if (!n && !w) { gap = true; return; } if (gap) bad = "Fill the levels in order, with no empty row between them."; else if (!n) bad = "Give level " + (i + 1) + " a name."; else if (!w) bad = "Choose an approver for level " + (i + 1) + "."; else if (scanText(n)) bad = "A level name cannot contain script or HTML code."; out.push({ name: n, user: w }); });
+    if (bad) return bad; if (out.some(function(x, i){ return out.some(function(y, j){ return j < i && y.user === x.user; }); })) return "Each level needs a different person.";
+    var s = settings(), all = Object.assign({}, routes()); if (out.length) all[key] = out; else delete all[key]; s.routes = all; put("meta", "settings", s);
+    await audit(out.length ? "Approval route saved" : "Approval route removed", routeName(key) + (out.length ? ": " + out.map(function(x){ return x.name + " (" + uname(x.user) + ")"; }).join(", then ") : "")); return ""; });
+}
+function adminRoutes(){
+  var all = routes(), keys = Object.keys(all).filter(function(k){ return k !== "default" && cleanRoute(all[k]).length; }).sort(function(a, b){ return parseInt(a, 10) - parseInt(b, 10); }), def = cleanRoute(all["default"]);
+  var free = [{ n: 0 }].concat(plantList()).filter(function(pl){ return keys.indexOf(String(pl.n)) < 0; });
+  var add = h("select", { class: "input", "aria-label": "Plant", style: "max-width:320px" }, free.map(function(pl){ return h("option", { value: pl.n }, plantLabel(pl.n)); }));
+  function line(key, list){ return h("div", { class: "filerow" }, h("span", { class: "grow col g4", style: "flex:1 1 320px" }, h("b", null, routeName(key)),
+      list.length ? h("span", { class: "small" }, list.map(function(x, i){ return (i + 1) + ". " + x.name + ": " + uname(x.user) + (S.users[x.user] && S.users[x.user].active !== false && canApprove(S.users[x.user]) ? "" : " (cannot approve now)"); }).join("  →  ")) : h("span", { class: "small muted" }, "Not set. The sender chooses one approver.")),
+    h("button", { class: "btn sm", type: "button", onclick: function(){ routeModal(key); } }, list.length ? "Edit route" : "Set route")); }
+  var waiting = docsList().filter(function(d){ return d.status === "In review"; });
+  return h("div", { class: "col g16" },
+    h("section", { class: "card pad col g12" }, h("h2", null, "Approval Routes"),
+      h("p", { class: "muted" }, "A route is the list of people who must sign a document, in order, before it is approved. A document uses the route for its plant. If its plant has none, it uses the default route. If there is no default, the sender chooses one approver."),
+      line("default", def), keys.map(function(k){ return line(k, cleanRoute(all[k])); }),
+      free.length ? h("div", { class: "row g8", style: "border-top:1px solid var(--line);padding-top:12px" }, add, h("button", { class: "btn", type: "button", onclick: function(){ routeModal(String(add.value)); } }, "Add a route for this plant")) : null),
+    h("section", { class: "card pad col g12" }, h("h2", null, "Waiting for Approval"),
+      waiting.length ? waiting.map(function(d){ return h("div", { class: "filerow" }, h("a", { href: "#doc-" + d.id, class: "kind" }, d.id), h("span", { class: "grow col", style: "flex:1 1 240px" }, h("b", null, d.title), h("span", { class: "small muted" }, (levelText(d) ? levelText(d).replace(/^l/, "L") + ". " : "") + "Waiting for " + uname(d.approver) + (d.submitted ? " since " + day(d.submitted) : "") + ".")),
+        h("button", { class: "btn sm", type: "button", onclick: function(){ changeApproverModal(d.id); } }, "Change approver")); }) : h("p", { class: "muted" }, "No documents are waiting for approval.")));
 }
 function viewLibrary(u){
   var all = docsList(), mayCreate = can(u, "create");
@@ -1292,7 +1359,7 @@ function viewLibrary(u){
     loose && isAdmin(u) && ui.libPlant !== "none" ? h("div", { class: "note warn row between g12" }, h("span", null, loose + (loose === 1 ? " document has" : " documents have") + " no plant or category yet."), h("button", { class: "btn sm", type: "button", onclick: function(){ ui.libPlant = "none"; ui.libCat = "all"; render(); } }, "Show them")) : null,
     h("section", { class: "card list" }, docs.length ? docs.map(function(d){
       return h("div", { class: "row docrow", style: "border-bottom:1px solid var(--line)" },
-        h("a", { href: "#doc-" + d.id, style: "border:0;flex:1 1 300px;width:auto" }, h("span", { class: "kind" }, d.id), h("span", { class: "grow col" }, h("b", null, d.title), h("span", { class: "muted small" }, "Version " + docVer(d) + ", revision " + d.rev + ", author " + uname(d.author) + (d.status === "In review" && d.approver ? ", sent to " + uname(d.approver) : ""))),
+        h("a", { href: "#doc-" + d.id, style: "border:0;flex:1 1 300px;width:auto" }, h("span", { class: "kind" }, d.id), h("span", { class: "grow col" }, h("b", null, d.title), h("span", { class: "muted small" }, "Version " + docVer(d) + ", revision " + d.rev + ", author " + uname(d.author) + (d.status === "In review" && d.approver ? ", sent to " + uname(d.approver) + (levelText(d) ? " (" + levelText(d) + ")" : "") : ""))),
           h("span", { class: "badge" + (isClassified(d) ? " plain" : " warn"), style: "white-space:normal" }, classText(d)), docBadge(d), reviewBadge(d), d.scan && !d.flag ? h("span", { class: "badge ok", title: "Security check passed on " + fmt(d.scan.at) }, "Safe") : null),
         canSend(d, u) || canRemoveDoc(d, u) || d.file || d.body ? h("div", { class: "row g8", style: "margin:8px 24px" }, dlButton(d, null, true), canSend(d, u) ? h("button", { class: "btn sm", type: "button", onclick: function(){ sendForApproval(d.id); } }, "Send for approval") : null,
           canRemoveDoc(d, u) ? h("button", { class: "btn sm", type: "button", "aria-label": "Remove " + d.id, onclick: function(){ removeDocModal(d.id); } }, "Remove") : null) : null,
@@ -1760,8 +1827,17 @@ function viewDoc(u, id){
     h("section", { class: "card pad col g12" }, d.file ? h("p", { class: "muted" }, "Attached file: " + d.file.name) : null, d.body ? h("div", { class: "docbody" }, d.body) : null, (d.signatures || []).map(function(g){ return h("p", { class: "small muted" }, "Signed by " + uname(g.by) + ", " + fmt(g.at)); })));
   var block = docBlock(d, u), check = h("div", { hidden: true });
   function save(patch, action){ var cur = Object.assign(clone(S.documents[id]), patch); put("documents", id, cur); return audit(action, id + " revision " + cur.rev).then(render); }
-  async function sign(){ var fp = await docFingerprint(d); signModal("Approve " + d.id + " Revision " + d.rev, fp, function(){
-    return save({ status: "Effective", effective: Date.now(), retired: null, reviewDue: Date.now() + (REVIEW_CHOICES.indexOf(d.reviewMonths) >= 0 ? d.reviewMonths : 12) * MONTH, signatures: (d.signatures || []).concat([{ by: u.id, at: Date.now(), hash: fp }]) }, "Document signed and made effective").then(function(){ notify([d.author, d.sentBy], "Document approved: " + d.id, [d.id + " revision " + d.rev + ", " + d.title + ", was signed and approved by " + u.name + ". It is now in effect."]); }); }, function(comment){ return save({ status: "Draft", approver: "", rejected: { by: u.id, at: Date.now(), comment: comment } }, "Document rejected").then(function(){ notify([d.author, d.sentBy], "Document rejected: " + d.id, [d.id + " revision " + d.rev + ", " + d.title + ", was rejected by " + u.name + ".", "Comment: " + comment]); }); }); }
+  async function sign(){ var fp = await docFingerprint(d), rt = docRoute(d), lvl = d.level || 0, last = rt.length < 2 || lvl >= rt.length - 1;
+    signModal("Approve " + d.id + " Revision " + d.rev + (rt.length > 1 ? " (Level " + (lvl + 1) + " of " + rt.length + ")" : ""), fp, function(){
+      var live = S.documents[id]; if (!live || live.status !== "In review" || (live.level || 0) !== lvl) return Promise.resolve(toast("This level was already signed. Nothing was changed."));
+      var sigs = (d.signatures || []).concat([{ by: u.id, at: Date.now(), hash: fp, level: rt.length > 1 ? rt[lvl].name : "" }]);
+      var route2 = rt.map(function(lv, i){ return i === lvl ? Object.assign({}, lv, { by: u.id, at: Date.now() }) : lv; });
+      if (!last) { var nx = route2[lvl + 1];
+        return save({ route: route2, level: lvl + 1, approver: nx.user, signatures: sigs }, "Document approved at level " + (lvl + 1) + " of " + rt.length + " (" + rt[lvl].name + ")").then(function(){
+          toast("Signed. Now waiting for " + uname(nx.user) + ", level " + (lvl + 2) + " of " + rt.length + ".");
+          notify([nx.user], "Document waiting for your approval: " + d.id, [d.id + " revision " + d.rev + ", " + d.title + ", was approved at level " + (lvl + 1) + " (" + rt[lvl].name + ") by " + u.name + ".", "It now needs your signature: level " + (lvl + 2) + " of " + rt.length + ", " + nx.name + "."]); }); }
+      return save({ status: "Effective", effective: Date.now(), retired: null, route: route2, approver: "", reviewDue: Date.now() + (REVIEW_CHOICES.indexOf(d.reviewMonths) >= 0 ? d.reviewMonths : 12) * MONTH, signatures: sigs }, "Document signed and made effective").then(function(){ notify([d.author, d.sentBy], "Document approved: " + d.id, [d.id + " revision " + d.rev + ", " + d.title + ", was signed and approved by " + u.name + (rt.length > 1 ? " at the last of " + rt.length + " levels" : "") + ". It is now in effect."]); }); },
+    function(comment){ return save({ status: "Draft", approver: "", level: 0, signatures: [], route: rt.map(function(lv){ return { name: lv.name, user: lv.user }; }), rejected: { by: u.id, at: Date.now(), comment: comment, level: rt.length > 1 ? rt[lvl].name : "" } }, "Document rejected" + (rt.length > 1 ? " at level " + (lvl + 1) + " (" + rt[lvl].name + ")" : "")).then(function(){ notify([d.author, d.sentBy].concat(rt.slice(0, lvl).map(function(lv){ return lv.by; })), "Document rejected: " + d.id, [d.id + " revision " + d.rev + ", " + d.title + ", was rejected by " + u.name + (rt.length > 1 ? " at level " + (lvl + 1) + ", " + rt[lvl].name : "") + ".", "Comment: " + comment, rt.length > 1 ? "Earlier signatures were cleared. It must be sent again and signed at every level." : ""]); }); }); }
   function edit(){ var body = h("textarea", { class: "input", maxlength: "20000", style: "min-height:200px" }); body.value = d.body;
     openModal("Edit Draft", field("Content", body), "Save draft", async function(){ if (!body.value.trim() && !d.file) return "The content cannot be empty.";
       var risky = scanText(body.value); if (risky) { await audit("Document text blocked by security check", id + ": " + risky); return "Not saved. The security check found " + risky + " in the text. Remove it and try again."; }
@@ -1771,7 +1847,7 @@ function viewDoc(u, id){
   var nextRev = String.fromCharCode(Math.min(90, String(d.rev).charCodeAt(0) + 1));
   return h("div", { class: "page" },
     h("div", { class: "col g8" }, h("div", { class: "small muted" }, h("a", { href: "#library" }, "Library"), " / " + d.id),
-      h("div", { class: "row g12" }, h("h1", null, d.title), docBadge(d), !d.removed && canSend(d, u) ? h("button", { class: "btn primary", type: "button", onclick: function(){ sendForApproval(id); } }, "Send for approval") : null,
+      h("div", { class: "row g12" }, h("h1", null, d.title), docBadge(d), !d.removed && d.status !== "In review" && canSend(d, u) ? h("button", { class: "btn primary", type: "button", onclick: function(){ sendForApproval(id); } }, "Send for approval") : null,
         reviewBadge(d), d.status === "Effective" && !d.retired && (isAdmin(u) || d.author === u.id) ? h("button", { class: "btn", type: "button", onclick: function(){ reviewModal(id); } }, "Record review") : null,
         d.status === "Effective" && !d.retired && isAdmin(u) ? h("button", { class: "btn", type: "button", onclick: function(){ retireDocModal(id); } }, "Retire document") : null,
         canRemoveDoc(d, u) && !d.removed ? h("button", { class: "btn", type: "button", onclick: function(){ removeDocModal(id); } }, "Remove document") : null),
@@ -1779,7 +1855,7 @@ function viewDoc(u, id){
       d.removed ? h("div", { class: "note warn row between g12" }, h("span", null, "Removed by " + uname(d.removed.by) + " on " + fmt(d.removed.at) + ". Reason: " + d.removed.reason), h("button", { class: "btn sm", type: "button", onclick: function(){ restoreDoc(id); } }, "Restore document")) : null,
       h("div", { class: "muted small" }, "Document number " + d.id + ". Version " + docVer(d) + ", revision " + d.rev + ". Author " + uname(d.author) + (d.effective && d.status === "Effective" ? ". Effective from " + fmt(d.effective) + "." : ".") + (d.status === "Effective" && !d.retired && d.reviewDue ? " Next review " + day(d.reviewDue) + "." : "") + (d.reviewed ? " Last reviewed " + day(d.reviewed.at) + " by " + uname(d.reviewed.by) + "." : "")),
       h("div", { class: "row g12" }, h("span", { class: "badge" + (isClassified(d) ? "" : " warn"), style: "white-space:normal" }, classText(d)), isAdmin(u) || (d.author === u.id && d.status === "Draft") ? h("button", { class: "btn sm", type: "button", onclick: function(){ classifyModal(id); } }, isClassified(d) ? "Change plant or category" : "Set plant and category") : null)),
-    d.rejected && d.status === "Draft" ? h("div", { class: "note warn" }, "Rejected by " + uname(d.rejected.by) + " on " + fmt(d.rejected.at) + ". Comment: " + d.rejected.comment) : null,
+    d.rejected && d.status === "Draft" ? h("div", { class: "note warn" }, "Rejected by " + uname(d.rejected.by) + (d.rejected.level ? " at " + d.rejected.level : "") + " on " + fmt(d.rejected.at) + ". Comment: " + d.rejected.comment) : null,
     d.flag ? h("div", { class: "note err" }, "Security check failed on " + fmt(d.flag.at) + ": found " + d.flag.reason + ". It cannot be sent for approval or approved. An administrator can remove it.") : d.scan ? h("div", { class: "small" }, h("b", { style: "color:var(--ok)" }, "Safe"), h("span", { class: "muted" }, ". Security check passed on " + fmt(d.scan.at) + "." + (d.spell ? (d.spell.fixed ? " Spelling corrected in " + d.spell.fixed + (d.spell.fixed === 1 ? " place" : " places") + " when it was added." : " Spelling checked when it was added.") : ""))) : null,
     h("div", { class: "split" },
       h("section", { class: "card wide pad col g16" },
@@ -1802,10 +1878,12 @@ function viewDoc(u, id){
         h("section", { class: "card pad col g12" }, h("h3", null, "Review and Approval"),
           d.status === "Draft" ? [h("p", { class: "muted" }, "Drafts can be edited. Sending for approval locks the content."),
             h("div", { class: "row g8" }, h("button", { class: "btn", type: "button", onclick: edit }, "Edit draft"))] : null,
-          d.status === "In review" ? [h("p", { class: "muted" }, (d.approver ? "Sent to " + uname(d.approver) : "Sent for approval") + (d.submitted ? " on " + fmt(d.submitted) : "") + ". Waiting for approval."),
-            block ? h("div", { class: "note" }, block) : h("button", { class: "btn primary", type: "button", onclick: sign }, "Sign and approve")] : null,
-          d.status === "Effective" ? [h("p", { class: "muted" }, "Signed content is never edited. A change starts a new revision."),
-            h("div", null, h("button", { class: "btn", type: "button", onclick: function(){ save({ rev: nextRev, ver: docVer(d) + 1, status: "Draft", approver: "", signatures: [], effective: null, past: pastWith(d) }, "New revision started"); } }, "Start version " + (docVer(d) + 1) + " (revision " + nextRev + ")"))] : null),
+          d.status === "In review" ? [h("p", { class: "muted" }, (d.approver ? "Sent to " + uname(d.approver) : "Sent for approval") + (d.submitted ? " on " + fmt(d.submitted) : "") + ". Waiting for approval" + (levelText(d) ? ", " + levelText(d) : "") + "."),
+            routeCard(d),
+            block ? h("div", { class: "note" }, block) : h("button", { class: "btn primary", type: "button", onclick: sign }, docRoute(d).length > 1 ? "Sign and approve level " + ((d.level || 0) + 1) : "Sign and approve"),
+            isAdmin(u) ? h("div", null, h("button", { class: "btn sm", type: "button", onclick: function(){ changeApproverModal(id); } }, "Change approver")) : null] : null,
+          d.status === "Effective" ? [routeCard(d), h("p", { class: "muted" }, "Signed content is never edited. A change starts a new revision."),
+            h("div", null, h("button", { class: "btn", type: "button", onclick: function(){ save({ rev: nextRev, ver: docVer(d) + 1, status: "Draft", approver: "", level: 0, route: null, signatures: [], effective: null, past: pastWith(d) }, "New revision started"); } }, "Start version " + (docVer(d) + 1) + " (revision " + nextRev + ")"))] : null),
         d.status === "Effective" ? (function(){
           var need = Object.keys(S.users).sort().filter(function(k){ return mustAck(d, k); }), got = need.filter(function(k){ return hasAck(d, k); }), waiting = need.filter(function(k){ return !hasAck(d, k); });
           var mine = S.acks[ackKey(d, u.id)];
@@ -1816,7 +1894,7 @@ function viewDoc(u, id){
             waiting.length && (isAdmin(u) || d.author === u.id) ? h("p", { class: "small muted" }, "Still waiting for: " + waiting.map(uname).join(", ")) : null);
         })() : null,
         h("section", { class: "card pad col g12" }, h("h3", null, "Signatures"),
-          (d.signatures || []).length ? (d.signatures || []).map(function(s){ return h("div", { class: "col g4" }, h("span", null, uname(s.by) + ", " + fmt(s.at)), h("span", { class: "mono muted" }, s.hash)); }) : h("p", { class: "muted" }, "Not signed yet."),
+          (d.signatures || []).length ? (d.signatures || []).map(function(s){ return h("div", { class: "col g4" }, h("span", null, (s.level ? s.level + ": " : "") + uname(s.by) + ", " + fmt(s.at)), h("span", { class: "mono muted" }, s.hash)); }) : h("p", { class: "muted" }, "Not signed yet."),
           (d.signatures || []).length ? h("div", null, h("button", { class: "btn sm", type: "button", onclick: verify }, "Check signature against content")) : null, check,
           (d.past || []).length ? h("p", { class: "small muted" }, "Earlier revisions: " + d.past.map(function(p){ return p.rev + " (" + (p.signatures || []).map(function(s){ return uname(s.by); }).join(", ") + ")"; }).join("; ")) : null))));
 }
@@ -1920,8 +1998,8 @@ function adminPlants(){
         Object.keys(usedCats).length ? Object.keys(usedCats).sort().map(function(c){ return h("div", { class: "row between g12" }, h("span", null, c), h("b", null, usedCats[c])); }) : h("p", { class: "muted" }, "No documents are classified yet."))));
 }
 function viewAdmin(u){
-  var tabs = [["users", "Users and Roles"], ["plants", "Plants and Categories"], ["security", "Security"], ["audit", "Audit Trail"]];
-  var body = ui.adminTab === "plants" ? adminPlants() : ui.adminTab === "security" ? adminSecurity() : ui.adminTab === "audit" ? adminAudit() : adminUsers(u);
+  var tabs = [["users", "Users and Roles"], ["plants", "Plants and Categories"], ["routes", "Approval Routes"], ["security", "Security"], ["audit", "Audit Trail"]];
+  var body = ui.adminTab === "routes" ? adminRoutes() : ui.adminTab === "plants" ? adminPlants() : ui.adminTab === "security" ? adminSecurity() : ui.adminTab === "audit" ? adminAudit() : adminUsers(u);
   return h("div", { class: "page" }, h("div", { class: "col g4" }, h("h1", null, "Admin"), h("p", { class: "muted" }, "Accounts, sign-in rules and the audit trail.")),
     h("div", { class: "chips" }, tabs.map(function(t){ return h("button", { class: "chip", type: "button", "aria-pressed": String(ui.adminTab === t[0]), onclick: function(){ ui.adminTab = t[0]; render(); } }, t[1]); })), body);
 }
@@ -2709,6 +2787,10 @@ async function loadSamplePeople(boss){
   for (var i = 0; i < SAMPLE_PEOPLE.length; i++) { var p = SAMPLE_PEOPLE[i]; if (S.users[p[0]]) continue;
     put("users", p[0], Object.assign({ name: p[1], username: p[1].toLowerCase().replace(/[^a-z]+/g, "."), email: "", title: p[2], department: p[3], role: "member", approver: p[4], access: { records: true, library: true, create: true }, manager: boss || "", active: true, fails: 0, mustChange: true, sample: true }, await makeCred(newSalt() + newSalt()))); }
 }
+function seedSampleRoute(boss){
+  if (Object.keys(routes()).length) return; var ap = internalUsers().filter(function(k){ return S.users[k].sample && S.users[k].approver && S.users[k].active !== false; });
+  if (!ap.length || !boss || !S.users[boss]) return; var s = settings(); s.routes = { "default": [{ name: "Quality review", user: ap[0] }, { name: "Final approval", user: boss }] }; s.sampleRoute = true; put("meta", "settings", s);
+}
 async function loadSample(u, quiet){
   if (ui.sampleBusy) return; ui.sampleBusy = true; if (!quiet) render();
   await loadSamplePeople(u && u.id);
@@ -2723,12 +2805,13 @@ async function loadSample(u, quiet){
       put("records", id, { id: id, type: t, title: titles[i % titles.length] + (i >= titles.length ? " (" + (Math.floor(i / titles.length) + 1) + ")" : ""), description: "Sample record.", plant: pick(usePlants), fields: fields, participants: [], creator: pick(people), owner: owner, created: created,
         due: closed ? 0 : now + (Math.random() < 0.3 ? -Math.floor(Math.random() * 20 + 1) : Math.floor(Math.random() * 14 + 1)) * DAY, stepIndex: idx, closed: closed, external: [], messages: [], steps: steps, sample: true });
       made[t].push(id); total++; } });
-  put("meta", "settings", s); var nd = await loadSampleDocs(); await writeChain; await audit("Sample data loaded", total + " sample records and " + nd + " sample documents", u && u.id); ui.sampleBusy = false; if (!quiet) { toast(total + " sample records and " + nd + " sample documents loaded."); render(); }
+  put("meta", "settings", s); seedSampleRoute(u && u.id); var nd = await loadSampleDocs(); await writeChain; await audit("Sample data loaded", total + " sample records and " + nd + " sample documents", u && u.id); ui.sampleBusy = false; if (!quiet) { toast(total + " sample records and " + nd + " sample documents loaded."); render(); }
 }
 async function removeSample(){
   if (ui.sampleBusy) return; ui.sampleBusy = true; render(); var ids = Object.keys(S.records).filter(function(k){ return S.records[k] && S.records[k].sample; });
   ids.forEach(function(k){ del("records", k); }); var dids = Object.keys(S.documents).filter(function(k){ return S.documents[k] && S.documents[k].sample; }); dids.forEach(function(k){ del("documents", k); });
   var uids = Object.keys(S.users).filter(function(k){ return S.users[k] && S.users[k].sample; }); uids.forEach(function(k){ del("users", k); });
+  var st = settings(); if (st.sampleRoute) { st.routes = {}; st.sampleRoute = false; put("meta", "settings", st); }
   await writeChain; await audit("Sample data removed", ids.length + " sample records, " + dids.length + " sample documents and " + uids.length + " sample people"); ui.sampleBusy = false; toast("Sample data removed."); render();
 }
 
