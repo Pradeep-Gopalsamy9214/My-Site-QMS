@@ -123,6 +123,8 @@ th:last-child,td:last-child{padding-right:24px}
 .sysgroup summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
 .sysgroup[open] summary{margin-bottom:8px}
 .sysgroup .sysline{margin-top:4px}
+.sigimg{max-height:60px;max-width:240px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px;display:block}
+.sigbox{min-height:44px;display:flex;align-items:center}
 .meter{position:relative;height:12px;border-radius:999px;background:var(--line);overflow:hidden}
 .meter span{display:block;height:100%;border-radius:999px;background:var(--primary)}
 .meter.good span{background:var(--ok)}
@@ -1214,7 +1216,7 @@ function recFilesCard(r, u, ext){
   return h("section", { class: "card pad col g12" }, h("h3", null, "Attachments"),
     files.length ? h("div", null, files.map(function(x){ return h("div", { class: "filerow" },
       h("span", { class: "grow col", style: "flex:1 1 150px;min-width:0" }, h("b", { style: "overflow-wrap:anywhere" }, x.name), h("span", { class: "small muted" }, fileSize(x.size) + ", " + uname(x.by) + ", " + fmt(x.at))),
-      x.req ? h("span", { class: "badge" + (x.kind === "training" ? " plain" : "") }, CAR_KIND[x.kind] || "Evidence") : null, h("span", { class: "badge ok", title: "Passed the security check when it was attached" }, "Safe"),
+      x.req ? h("span", { class: "badge" + (x.kind === "training" ? " plain" : "") }, CAR_KIND[x.kind] || "Evidence") : null, x.signed ? h("span", { class: "badge plain" }, "Attached at signing") : null, h("span", { class: "badge ok", title: "Passed the security check when it was attached" }, "Safe"),
       h("button", { class: "btn sm", type: "button", onclick: function(){ openRecFile(x); } }, x.blob ? "Open" : "Download"),
       canDrop ? h("button", { class: "btn sm", type: "button", onclick: function(){ drop(x); } }, "Remove") : null); })) : h("p", { class: "muted small" }, "No files attached yet."),
     zone, canAdd ? h("span", { class: "small muted" }, "Every file is security-checked before it is attached. Text, Markdown, CSV, Word, PDF and image files.") : null,
@@ -1225,9 +1227,10 @@ function viewRecord(u, id){
   if (!r || !Array.isArray(r.steps) || r.removed || (isExternal(u) && (r.external || []).indexOf(u.id) < 0) || !recOpenTo(r, u)) return h("div", { class: "page" }, h("h1", null, "Record Not Found"), h("p", { class: "muted" }, "It does not exist or you do not have access to it."), h("div", null, h("a", { href: "#records" }, "Back to records")));
   var ext = isExternal(u), block = stepBlock(r, u), st = curStep(r), miss = carMissing(r);
   if (!block && miss.length) block = h("div", { class: "col g4" }, h("b", null, "This step cannot be completed yet. Still missing:"), h("ul", { style: "margin:0;padding-left:18px" }, miss.map(function(t){ return h("li", null, t); })));
-  async function complete(sig){
+  async function complete(sig, x){
     if (carMissing(S.records[id]).length) { toast("This step still has missing requirements."); render(); return; }
     var cur = clone(S.records[id]), s2 = cur.steps[cur.stepIndex]; s2.doneBy = u.id; s2.doneAt = Date.now(); if (sig) s2.sig = sig; delete s2.rejected;
+    if (sig && x && x.mark) s2.mark = x.mark; if (x && x.doc) { cur.files = (cur.files || []).concat([Object.assign({}, x.doc, { signed: s2.name })]); sysMsg(cur, "Attached " + x.doc.name + " with the signature on \u201c" + s2.name + "\u201d. Security check passed: Safe."); }
     cur.stepIndex++; if (cur.stepIndex >= cur.steps.length) { cur.stepIndex = cur.steps.length - 1; cur.closed = true; }
     cur.due = cur.closed ? 0 : Date.now() + WEEK;
     sysMsg(cur, (sig ? "Signed and completed the step \u201c" : "Completed the step \u201c") + s2.name + "\u201d." + (cur.closed ? " The record is closed." : " Next step: " + cur.steps[cur.stepIndex].name + "."));
@@ -1236,15 +1239,16 @@ function viewRecord(u, id){
     else { var nx = cur.steps[cur.stepIndex]; notify(nx.other ? Object.keys(S.users).filter(function(k){ return canApprove(S.users[k]) && !isExternal(S.users[k]) && k !== cur.creator; }) : [cur.owner], "Next step in " + id + ": " + nx.name, [id + ", " + cur.title + ".", "The step \u201c" + s2.name + "\u201d was completed by " + u.name + ". Next: " + nx.name + (nx.sign ? " (needs a signature)." : "."), "Due " + day(cur.due) + "."]); }
     toast(sig ? "Signed. The signature is in the audit trail." : "Step completed."); render();
   }
-  async function reject(comment){
+  async function reject(comment, x){
     var cur = clone(S.records[id]), s2 = cur.steps[cur.stepIndex]; cur.messages = cur.messages || [];
+    if (x && x.doc) { cur.files = (cur.files || []).concat([Object.assign({}, x.doc, { signed: s2.name + " (rejection)" })]); sysMsg(cur, "Attached " + x.doc.name + " with the rejection of \u201c" + s2.name + "\u201d. Security check passed: Safe."); }
     cur.messages.push({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), by: u.id, at: Date.now(), text: "Rejected the step \u201c" + s2.name + "\u201d. " + comment, internal: false, mentions: [] });
     if (cur.stepIndex > 0) { cur.stepIndex--; var p = cur.steps[cur.stepIndex]; delete p.doneBy; delete p.doneAt; delete p.sig; p.rejected = { by: u.id, at: Date.now(), comment: comment }; }
     cur.due = Date.now() + WEEK; saveRecord(cur); await audit("Step rejected", id + ": " + s2.name + ". " + comment);
     notify([cur.owner, cur.creator], "Step rejected in " + id, [u.name + " rejected the step \u201c" + s2.name + "\u201d in " + id + ", " + cur.title + ".", "Comment: " + comment]);
     toast("Rejected. The record went back one step."); render();
   }
-  async function act(){ if (st.sign) { var fp = await recFingerprint(r); signModal("Sign: " + st.name, fp, function(){ return complete(fp); }, st.other ? reject : null); } else complete(null); }
+  async function act(){ if (st.sign) { var fp = await recFingerprint(r); signModal("Sign: " + st.name, fp, function(note, x){ return complete(fp, x); }, st.other ? reject : null); } else complete(null); }
   var draft = h("input", { class: "input grow", maxlength: "2000", placeholder: "Write a message. Use @ and a first name to mention someone.", "aria-label": "Write a message", style: "flex:1 1 220px" });
   var internal = h("input", { type: "checkbox" });
   async function send(){ var t = draft.value.trim(); if (!t) return; if (u.role === "readonly") { toast("Read only accounts cannot post messages."); return; } var cur = clone(S.records[id]); cur.messages = cur.messages || [];
@@ -1316,7 +1320,7 @@ function viewRecord(u, id){
         h("section", { class: "card pad col g12" }, h("h3", null, "Steps"), h("ol", { class: "steps" }, r.steps.map(function(x, i){
           var done = !!x.doneAt, now = !r.closed && i === r.stepIndex;
           return h("li", null, h("span", { class: "dot" + (done ? " done" : now ? " now" : ""), "aria-hidden": "true" }, i + 1),
-            h("span", { class: "col" }, h("span", { style: now ? "font-weight:600" : "" }, x.name), done ? h("span", { class: "small muted" }, (x.sig ? "Signed by " : "Completed by ") + uname(x.doneBy) + ", " + fmt(x.doneAt)) : null,
+            h("span", { class: "col" }, h("span", { style: now ? "font-weight:600" : "" }, x.name), done ? h("span", { class: "small muted" }, (x.sig ? "Signed by " : "Completed by ") + uname(x.doneBy) + ", " + fmt(x.doneAt)) : null, done && x.sig ? sigMark(x.mark, uname(x.doneBy)) : null,
               !done && carStepState(r, i) ? h("span", { class: "small", style: carStepState(r, i) === "Locked" ? "color:var(--muted)" : carStepState(r, i) === "Ready" ? "color:var(--ok);font-weight:600" : "color:var(--warn);font-weight:600" }, carStepState(r, i) + (x.rejected && now ? ": " + x.rejected.comment : "") + (Array.isArray(x.needs) && x.needs.length && !done ? ". " + x.needs.length + (x.needs.length === 1 ? " requirement" : " requirements") : "")) : null, x.sig ? h("span", { class: "mono muted" }, x.sig.slice(0, 24) + "…") : null)); }))),
         ext ? null : h("section", { class: "card pad col g12" }, h("h3", null, "People"),
           h("div", { class: "col g4" }, h("span", null, uname(r.owner) + ", owner"), r.creator !== r.owner ? h("span", null, uname(r.creator) + ", opened the record") : null,
@@ -1914,9 +1918,10 @@ function viewDoc(u, id){
   var block = docBlock(d, u), check = h("div", { hidden: true });
   function save(patch, action){ var cur = Object.assign(clone(S.documents[id]), patch); put("documents", id, cur); return audit(action, id + " revision " + cur.rev).then(render); }
   async function sign(){ var fp = await docFingerprint(d), rt = docRoute(d), lvl = d.level || 0, last = rt.length < 2 || lvl >= rt.length - 1;
-    signModal("Approve " + d.id + " Revision " + d.rev + (rt.length > 1 ? " (Level " + (lvl + 1) + " of " + rt.length + ")" : ""), fp, function(){
+    signModal("Approve " + d.id + " Revision " + d.rev + (rt.length > 1 ? " (Level " + (lvl + 1) + " of " + rt.length + ")" : ""), fp, function(note, x){
       var live = S.documents[id]; if (!live || live.status !== "In review" || (live.level || 0) !== lvl) return Promise.resolve(toast("This level was already signed. Nothing was changed."));
-      var sigs = (d.signatures || []).concat([{ by: u.id, at: Date.now(), hash: fp, level: rt.length > 1 ? rt[lvl].name : "" }]);
+      var one = { by: u.id, at: Date.now(), hash: fp, level: rt.length > 1 ? rt[lvl].name : "" }; if (x && x.mark) one.mark = x.mark; if (note) one.note = note; if (x && x.doc) one.doc = x.doc;
+      var sigs = (d.signatures || []).concat([one]);
       var route2 = rt.map(function(lv, i){ return i === lvl ? Object.assign({}, lv, { by: u.id, at: Date.now() }) : lv; });
       if (!last) { var nx = route2[lvl + 1];
         return save({ route: route2, level: lvl + 1, approver: nx.user, signatures: sigs }, "Document approved at level " + (lvl + 1) + " of " + rt.length + " (" + rt[lvl].name + ")").then(function(){
@@ -1980,7 +1985,7 @@ function viewDoc(u, id){
             waiting.length && (isAdmin(u) || d.author === u.id) ? h("p", { class: "small muted" }, "Still waiting for: " + waiting.map(uname).join(", ")) : null);
         })() : null,
         h("section", { class: "card pad col g12" }, h("h3", null, "Signatures"),
-          (d.signatures || []).length ? (d.signatures || []).map(function(s){ return h("div", { class: "col g4" }, h("span", null, (s.level ? s.level + ": " : "") + uname(s.by) + ", " + fmt(s.at)), h("span", { class: "mono muted" }, s.hash)); }) : h("p", { class: "muted" }, "Not signed yet."),
+          (d.signatures || []).length ? (d.signatures || []).map(function(s){ return h("div", { class: "col g4" }, h("span", null, (s.level ? s.level + ": " : "") + uname(s.by) + ", " + fmt(s.at)), sigMark(s.mark, uname(s.by)), s.doc ? h("div", { class: "row g8" }, h("span", { class: "small" }, "Attached: " + s.doc.name + " (" + fileSize(s.doc.size) + ")"), h("button", { class: "btn sm", type: "button", onclick: function(){ openRecFile(s.doc); } }, s.doc.blob ? "Open" : "Download")) : null, h("span", { class: "mono muted" }, s.hash)); }) : h("p", { class: "muted" }, "Not signed yet."),
           (d.signatures || []).length ? h("div", null, h("button", { class: "btn sm", type: "button", onclick: verify }, "Check signature against content")) : null, check,
           (d.past || []).length ? h("p", { class: "small muted" }, "Earlier revisions: " + d.past.map(function(p){ return p.rev + " (" + (p.signatures || []).map(function(s){ return uname(s.by); }).join(", ") + ")"; }).join("; ")) : null))));
 }
@@ -2350,22 +2355,52 @@ function procFilterSelect(){
 }
 
 /* ---------- signature dialog: approval or rejection, with a comment ---------- */
+/* A file chosen while signing: checked like every upload, then kept in file storage or, when small, inside the record. */
+async function checkedFile(f, opt){
+  opt = opt || {}; var u = me(), name = String(f.name || "Untitled").replace(/[‪-‮⁦-⁩]/g, ""), ext = extOf(name), limit = opt.max || MAX_FILE;
+  if (!f.size) return { error: name + ": the file is empty." }; if (f.size > limit) return { error: name + ": the file is larger than " + fileSize(limit) + "." };
+  var problem = scanName(name), isImg = /^image\//.test(FILE_EXT[ext] || "");
+  if (!problem && opt.image && !isImg) return { error: "Use a PNG, JPEG, WebP or GIF picture of your signature." };
+  if (!problem && !TEXT_EXT[ext] && ext !== "docx" && !FILE_EXT[ext]) return { error: name + ": use a text, Markdown, CSV, Word (.docx), PDF or image file." };
+  var bytes = problem ? null : new Uint8Array(await f.arrayBuffer());
+  if (!problem) problem = await scanBytes(ext, bytes);
+  if (!problem && TEXT_EXT[ext]) problem = scanText(new TextDecoder("utf-8").decode(bytes), ext === "csv");
+  if (problem) { await audit("File blocked by security check", name.replace(/[^\w .()-]/g, "_").slice(0, 120) + ": " + problem); return { error: name + ": blocked. The security check found " + problem + "." }; }
+  var type = FILE_EXT[ext] || (ext === "docx" ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : ext === "csv" ? "text/csv" : "text/plain");
+  var item = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), name: name.slice(0, 200), type: type, size: f.size, sha256: await sha256bytes(bytes), by: u ? u.id : "", at: Date.now() };
+  if (assets && FILE_EXT[ext] && !opt.inline) { try { var up = await assets.upload(new Blob([bytes], { type: type })); item.blob = String(up.id); } catch (e) { return { error: name + ": the file could not be stored." }; } }
+  else { if (f.size > REC_INLINE_MAX) return { error: name + ": without file storage, a file here can be up to 200 KB." }; var bin = ""; for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); item.data = btoa(bin); }
+  return { item: item };
+}
+function sigMark(m, name){ if (m && m.kind === "uploaded" && (m.blob || m.data) && /^image\/(png|jpeg|webp|gif)$/.test(m.type || "")) return h("img", { class: "sigimg", alt: "Signature of " + name, src: m.blob && /^[A-Za-z0-9_-]+$/.test(m.blob) ? "/_blob/" + m.blob : "data:" + m.type + ";base64," + String(m.data || "").replace(/[^A-Za-z0-9+/=]/g, "") }); return h("span", { class: "sigmark", title: "Computer-generated signature" }, name); }
 function signModal(title, fingerprint, onSigned, onReject){
   var u0 = me(), sso = !!session.sso;
   var pw = h("input", { class: "input", type: "password", autocomplete: "current-password" }), comment = h("textarea", { class: "input", maxlength: "500", style: "min-height:72px" });
   var rA = h("input", { type: "radio", name: "sigtype", checked: true }), rR = h("input", { type: "radio", name: "sigtype" });
+  var sG = h("input", { type: "radio", name: "sigmark", checked: true }), sU = h("input", { type: "radio", name: "sigmark" }), mark = null, markNote = h("span", { class: "small muted" }, ""), preview = h("div", { class: "sigbox" }, sigMark(null, u0 ? u0.name : ""));
+  var sigFile = h("input", { class: "input", type: "file", accept: ".png,.jpg,.jpeg,.webp,.gif", "aria-label": "Signature picture", hidden: true });
+  var docFile = h("input", { class: "input", type: "file", accept: ".txt,.md,.markdown,.csv,.docx,.pdf,.png,.jpg,.jpeg,.webp,.gif" });
+  function show(){ sigFile.hidden = !sU.checked; preview.textContent = ""; preview.appendChild(sU.checked && mark ? sigMark(mark, u0.name) : sU.checked ? h("span", { class: "small muted" }, "No picture chosen yet.") : sigMark(null, u0 ? u0.name : "")); }
+  sG.addEventListener("change", show); sU.addEventListener("change", show);
+  sigFile.addEventListener("change", async function(){ mark = null; markNote.textContent = "Checking the picture…"; var f = sigFile.files && sigFile.files[0]; if (!f) { markNote.textContent = ""; show(); return; }
+    var res = await checkedFile(f, { image: true, max: 300 * 1024, inline: true }); if (res.error) { markNote.textContent = res.error; sigFile.value = ""; } else { mark = { kind: "uploaded", type: res.item.type, data: res.item.data, name: res.item.name, sha256: res.item.sha256 }; markNote.textContent = "Security check passed. This picture is stored with your signature."; } show(); });
   openModal(title, h("div", { class: "col g12" },
     onReject ? h("div", { class: "row g16", role: "radiogroup", "aria-label": "Signature type" }, h("label", { class: "row g8" }, rA, "Approval"), h("label", { class: "row g8" }, rR, "Rejection")) : null,
     h("div", { class: "note" }, h("div", { class: "small" }, "Content fingerprint you are signing (SHA-256)"), h("div", { class: "mono" }, fingerprint)),
     sso ? h("p", { class: "muted" }, "Signing confirms your identity again through single sign-on.") : field("Re-enter your password to sign", pw),
-    field(onReject ? "Comment (required for a rejection)" : "Comment (optional)", comment),
-    h("div", { class: "col g4" }, h("span", { class: "small muted" }, "System-generated signature"), h("span", { class: "sigmark" }, u0 ? u0.name : ""))), "Confirm and sign", async function(){
+    h("div", { class: "col g8" }, h("b", null, "Your signature"),
+      h("div", { class: "row g16", role: "radiogroup", "aria-label": "How your signature is shown" }, h("label", { class: "row g8" }, sG, "Computer-generated signature"), h("label", { class: "row g8" }, sU, "Upload a picture of my signature")),
+      sigFile, preview, markNote, h("span", { class: "small muted" }, "Either way, the signature is confirmed by your password and tied to the fingerprint above. A picture can be PNG, JPEG, WebP or GIF, up to 300 KB.")),
+    field("Attach a document with this signature (optional)", docFile, "For example a signed form or a report. It is security-checked and kept with the signature."),
+    field(onReject ? "Comment (required for a rejection)" : "Comment (optional)", comment)), "Confirm and sign", async function(){
       var u = me(); if (!u) return "Your session has ended. Sign in again.";
       var rejecting = !!onReject && rR.checked, note = comment.value.trim();
       if (rejecting && !note) return "A rejection needs a comment."; if (scanText(note)) return "The comment cannot contain script or HTML code.";
+      if (!rejecting && sU.checked && !mark) return "Choose a picture of your signature, or use the computer-generated signature.";
       if (sso) { var email = await ssoIdentity(); if (!email || email !== cleanEmail(u.email)) { await audit("Signature refused", "Single sign-on did not confirm the signer: " + title); return "Single sign-on could not confirm that you are " + u.name + ". Nothing was signed."; } }
       else if (!(await checkPassword(u, pw.value))) { await audit("Signature refused", "Wrong password while signing: " + title); return "That password is not correct. Nothing was signed."; }
-      if (rejecting) await onReject(note); else await onSigned(note);
+      var doc = null, df = docFile.files && docFile.files[0]; if (df) { var res = await checkedFile(df, {}); if (res.error) return res.error + " Nothing was signed."; doc = res.item; }
+      if (rejecting) await onReject(note, { doc: doc }); else await onSigned(note, { mark: sU.checked && mark ? mark : { kind: "generated" }, doc: doc });
       return "";
     });
 }
@@ -2965,9 +3000,9 @@ async function lpaFinish(id){ var u = me(), cur = clone(S.records[id]); if (!isL
   if (cur.stepIndex === 1 && cur.steps.length > 2 && !cur.steps[1].sign) { cur.steps[1].doneBy = u.id; cur.steps[1].doneAt = Date.now(); cur.stepIndex = 2; }
   sysMsg(cur, "Finished the audit: " + c.pass + " pass, " + c.fail + " fail, " + c.na + " not applicable. Result " + (fails.length ? "NOK" : "OK") + "."); saveRecord(cur); await audit("LPA finished", id + ": " + c.pass + " pass, " + c.fail + " fail, " + c.na + " not applicable"); }
 async function lpaClose(id){ var u = me(), r = S.records[id]; if (!isLpa(r) || r.closed || !lpaDone(r) || stepBlock(r, u)) return; var st = curStep(r);
-  async function done(sig){ var cur = clone(S.records[id]), s2 = cur.steps[cur.stepIndex]; s2.doneBy = u.id; s2.doneAt = Date.now(); if (sig) s2.sig = sig; cur.stepIndex++; if (cur.stepIndex >= cur.steps.length) { cur.stepIndex = cur.steps.length - 1; cur.closed = true; } cur.due = cur.closed ? 0 : Date.now() + WEEK;
+  async function done(sig, x){ var cur = clone(S.records[id]), s2 = cur.steps[cur.stepIndex]; s2.doneBy = u.id; s2.doneAt = Date.now(); if (sig) s2.sig = sig; if (sig && x && x.mark) s2.mark = x.mark; if (x && x.doc) cur.files = (cur.files || []).concat([Object.assign({}, x.doc, { signed: s2.name })]); cur.stepIndex++; if (cur.stepIndex >= cur.steps.length) { cur.stepIndex = cur.steps.length - 1; cur.closed = true; } cur.due = cur.closed ? 0 : Date.now() + WEEK;
     sysMsg(cur, (sig ? "Signed and completed the step “" : "Completed the step “") + s2.name + "”." + (cur.closed ? " The record is closed." : "")); saveRecord(cur); await audit(sig ? "Step signed" : "Step completed", id + ": " + s2.name + (sig ? " (" + sig.slice(0, 12) + ")" : "")); if (cur.closed) await audit("Record closed", id); toast(cur.closed ? "Signed. The audit is closed." : "Step completed."); render(); }
-  if (st.sign) { var fp = await recFingerprint(r); signModal("Sign: " + st.name, fp, function(){ return done(fp); }, null); } else done(null); }
+  if (st.sign) { var fp = await recFingerprint(r); signModal("Sign: " + st.name, fp, function(note, x){ return done(fp, x); }, null); } else done(null); }
 async function lpaRaise(id, i){ var u = me(), r = S.records[id], q = lpaAnswers(r)[i], def = procs().CAPA; if (!q || q.a !== "fail" || q.car || !def || !can(u, "create") || isExternal(u)) return;
   if (!q.note.trim()) { toast("Add a note to the Fail first."); return; }
   var s = settings(), n = (s.counters.CAPA || 0) + 1; s.counters.CAPA = n; put("meta", "settings", s); var cid = "CAPA-" + ("0000" + n).slice(-4), station = (r.fields || {}).workstation_type || "station";
