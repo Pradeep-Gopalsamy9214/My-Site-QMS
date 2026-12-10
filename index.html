@@ -118,6 +118,14 @@ th:last-child,td:last-child{padding-right:24px}
 .msg{display:flex;gap:12px}
 .msg p{font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg.internal{padding:12px;border-radius:12px;background:var(--warn-bg)}
+.sysline{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:6px 12px;border-left:3px solid var(--border);font-size:13px}
+.sysgroup{border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.sysgroup summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
+.sysgroup[open] summary{margin-bottom:8px}
+.sysgroup .sysline{margin-top:4px}
+.drop.sm{padding:14px 16px;border-radius:12px;gap:10px;font-size:14px}
+.filerow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.filerow:first-child{border-top:0}
 .msg.internal .muted{color:var(--warn)}
 .struck{text-decoration:line-through;color:var(--muted)}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -609,7 +617,7 @@ function overdue(r){ return !!r && !r.closed && !!r.due && Date.now() > r.due; }
 function day(t){ try { return new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } }
 function ackKey(d, uid){ return d.id + "__" + d.rev + "__" + uid; }
 function hasAck(d, uid){ return !!S.acks[ackKey(d, uid)]; }
-function mustAck(d, uid){ var x = S.users[uid]; return !!x && d.status === "Effective" && x.active !== false && !isExternal(x) && can(x, "library") && d.author !== uid && !(d.signatures || []).some(function(g){ return g.by === uid; }); }
+function mustAck(d, uid){ var x = S.users[uid]; return !!x && d.status === "Effective" && !d.retired && x.active !== false && !isExternal(x) && can(x, "library") && d.author !== uid && !(d.signatures || []).some(function(g){ return g.by === uid; }); }
 function mySeen(uid){ return (S.seen[uid] && S.seen[uid].msgs) || {}; }
 function mentionsIn(text, r, internal){
   var low = String(text).toLowerCase(), ids = [];
@@ -626,7 +634,7 @@ function fmt(t){ try { return new Date(t).toLocaleString(undefined, { day: "nume
 function pad(n){ return ("00000000" + n).slice(-8); }
 function recordsVisible(u){
   if (!can(u, "records")) return [];
-  return Object.keys(S.records).map(function(k){ return S.records[k]; }).filter(function(r){ return r && Array.isArray(r.steps) && (!isExternal(u) || (r.external || []).indexOf(u.id) >= 0) && recOpenTo(r, u); })
+  return Object.keys(S.records).map(function(k){ return S.records[k]; }).filter(function(r){ return r && Array.isArray(r.steps) && !r.removed && (!isExternal(u) || (r.external || []).indexOf(u.id) >= 0) && recOpenTo(r, u); })
     .sort(function(a, b){ return (b.created || 0) - (a.created || 0); });
 }
 function curStep(r){ return r.closed ? null : r.steps[r.stepIndex]; }
@@ -1040,27 +1048,105 @@ function chainCard(tail, full){
     h("div", null, h("button", { class: "btn", type: "button", onclick: async function(ev){ ev.target.disabled = true; ui.chain = await verifyChain(); await audit("Audit chain verified", ui.chain.ok ? "All entries intact" : "Broken at entry " + ui.chain.at); render(); } }, "Verify chain now")));
 }
 function viewRecords(u){
-  var all = recordsVisible(u), shown = all.filter(function(r){ return ui.recFilter === "All" || (ui.recFilter === "Open" ? !r.closed : ui.recFilter === "Closed" ? r.closed : r.owner === u.id); }).filter(function(r){ return ui.recProc === "all" || r.type === ui.recProc; });
+  var all = recordsVisible(u), stars = myStars(u.id), shown = all.filter(function(r){ return ui.recFilter === "Starred" ? !!stars[r.id] : ui.recFilter === "All" || (ui.recFilter === "Open" ? !r.closed : ui.recFilter === "Closed" ? r.closed : r.owner === u.id); }).filter(function(r){ return ui.recProc === "all" || r.type === ui.recProc; });
   return h("div", { class: "page" },
     h("div", { class: "row between g12" }, h("div", { class: "col g4" }, h("h1", null, "Records"), h("p", { class: "muted" }, isExternal(u) ? "Records you were invited to." : "Every process in one list. Filter by process or status.")),
       h("div", { class: "row g8" }, isAdmin(u) && all.some(overdue) && settings().mailOn && mcp ? h("button", { class: "btn", type: "button", onclick: async function(){ var late = all.filter(overdue), n = 0;
           late.forEach(function(r){ n += notify([r.owner], "Overdue step in " + r.id, [r.id + ", " + r.title + ".", "The step \u201c" + curStep(r).name + "\u201d was due " + day(r.due) + " and is still open."]); });
           await audit("Overdue reminders emailed", late.length + " overdue records, " + n + " emails"); toast(n ? n + (n === 1 ? " reminder was" : " reminders were") + " sent." : "No reminders sent. The owners have no email, or you own these records."); } }, "Email overdue reminders") : null,
         can(u, "create") ? h("button", { class: "btn primary", type: "button", onclick: newRecordModal }, "New record") : null)),
-    h("div", { class: "row g12" }, isExternal(u) ? null : procFilterSelect(), h("div", { class: "chips" }, ["Open", "Mine", "Closed", "All"].map(function(n){ return h("button", { class: "chip", type: "button", "aria-pressed": String(ui.recFilter === n), onclick: function(){ ui.recFilter = n; render(); } }, n); })), h("span", { class: "muted" }, shown.length + (shown.length === 1 ? " record" : " records"))),
+    h("div", { class: "row g12" }, isExternal(u) ? null : procFilterSelect(), h("div", { class: "chips" }, ["Open", "Mine", "Starred", "Closed", "All"].map(function(n){ return h("button", { class: "chip", type: "button", "aria-pressed": String(ui.recFilter === n), onclick: function(){ ui.recFilter = n; render(); } }, n); })), h("span", { class: "muted" }, shown.length + (shown.length === 1 ? " record" : " records"))),
     h("section", { class: "card list" }, shown.length ? shown.map(function(r){
       return h("a", { href: "#rec-" + r.id, style: "border-top:0;border-bottom:1px solid var(--line)" }, h("span", { class: "kind" }, r.id), h("span", { class: "grow col" }, h("b", null, r.title), h("span", { class: "muted small" }, procName(r.type) + ", " + plantLabel(r.plant) + ", owner " + uname(r.owner))),
+        stars[r.id] ? h("span", { title: "Starred", "aria-label": "Starred", style: "color:var(--primary)" }, "\u2605") : null, priorityBadge(r),
         overdue(r) ? h("span", { class: "badge warn" }, "Overdue") : null, r.closed ? h("span", { class: "badge ok" }, "Closed") : h("span", { class: "badge" }, curStep(r).name)); })
-      : h("p", { class: "pad muted" }, isExternal(u) ? "You have not been invited to any record yet." : "No records match this filter. Select New record to open one.")));
+      : h("p", { class: "pad muted" }, isExternal(u) ? "You have not been invited to any record yet." : ui.recFilter === "Starred" ? "You have not starred any record. Open a record and select Star." : "No records match this filter. Select New record to open one.")),
+    u.role === "superadmin" && recordsRemoved().length ? h("section", { class: "card pad col g12" }, h("h2", null, "Removed Records"), h("p", { class: "muted small" }, "Only Super admins see this list."),
+      recordsRemoved().map(function(r){ return h("div", { class: "filerow" }, h("span", { class: "kind" }, r.id), h("span", { class: "grow col", style: "flex:1 1 200px" }, h("b", null, r.title), h("span", { class: "muted small" }, "Removed by " + uname(r.removed.by) + ", " + fmt(r.removed.at) + ". Reason: " + r.removed.reason)),
+        h("button", { class: "btn sm", type: "button", onclick: function(){ restoreRecord(r.id); } }, "Restore")); })) : null);
+}
+/* ---------- record extras: automatic updates in the conversation, priority, stars, attachments, removal ---------- */
+function sysMsg(cur, text){ var w = me(); cur.messages = cur.messages || []; cur.messages.push({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), by: w ? w.id : "", at: Date.now(), text: text, sys: true, internal: false, mentions: [] }); }
+var PRIORITIES = ["Low", "Normal", "High", "Urgent"];
+function recPriority(r){ return PRIORITIES.indexOf(r.priority) >= 0 ? r.priority : "Normal"; }
+function priorityBadge(r){ var p = recPriority(r); return p === "Normal" ? null : h("span", { class: "badge " + (p === "Low" ? "plain" : p === "Urgent" ? "err" : "warn") }, p + " priority"); }
+function myStars(uid){ return (S.seen[uid] && S.seen[uid].stars) || {}; }
+function toggleStar(uid, id){ var st = Object.assign({}, myStars(uid)); if (st[id]) delete st[id]; else st[id] = 1; put("seen", uid, Object.assign({}, S.seen[uid] || {}, { stars: st })); dataChanged(); render(); }
+function recordsRemoved(){ return Object.keys(S.records).map(function(k){ return S.records[k]; }).filter(function(r){ return r && Array.isArray(r.steps) && r.removed; }).sort(function(a, b){ return String(a.id).localeCompare(String(b.id)); }); }
+function removeRecordModal(id){
+  var r = S.records[id], u = me(); if (!r || !u || u.role !== "superadmin") return;
+  var why = h("input", { class: "input", maxlength: "200" });
+  openModal("Remove " + r.id, h("div", { class: "col g12" },
+    h("p", { class: "muted" }, r.title + ". The record leaves every list, inbox, report and search for everyone. Its audit trail entries and signatures are kept, and a Super admin can restore it."),
+    r.closed ? null : h("div", { class: "note warn" }, "This record is still open. Removing it stops the work on it."),
+    field("Reason for removing", why)), "Remove record", async function(){
+      if (!me() || me().role !== "superadmin") return "Only a Super admin can remove records."; if (!why.value.trim()) return "Give a reason.";
+      var cur = clone(S.records[id]); cur.removed = { by: u.id, at: Date.now(), reason: why.value.trim() }; saveRecord(cur);
+      await audit("Record removed", id + ": " + why.value.trim()); toast(id + " removed."); if (route() === "rec-" + id) go("records"); return ""; });
+}
+function restoreRecord(id){ var u = me(); if (!u || u.role !== "superadmin" || !S.records[id]) return; var cur = clone(S.records[id]); cur.removed = null; sysMsg(cur, "Restored the record."); saveRecord(cur); audit("Record restored", id).then(render); toast(id + " restored."); }
+var REC_INLINE_MAX = 200 * 1024;
+async function addRecFile(f, id, u){
+  var name = String(f.name || "Untitled").replace(/[‪-‮⁦-⁩]/g, ""), ext = extOf(name);
+  if (f.size > MAX_FILE) return name + ": not attached. Files can be up to 20 MB.";
+  if (!f.size) return name + ": not attached. The file is empty.";
+  var problem = scanName(name);
+  if (!problem && !TEXT_EXT[ext] && ext !== "docx" && !FILE_EXT[ext]) return name + ": not attached. Use a text, Markdown, CSV, Word (.docx), PDF or image file.";
+  var bytes = problem ? null : new Uint8Array(await f.arrayBuffer());
+  if (!problem) problem = await scanBytes(ext, bytes);
+  if (!problem && TEXT_EXT[ext]) problem = scanText(new TextDecoder("utf-8").decode(bytes), ext === "csv");
+  if (problem) { await audit("File blocked by security check", name.replace(/[^\w .()-]/g, "_").slice(0, 120) + ": " + problem); return name + ": blocked. The security check found " + problem + "."; }
+  var type = FILE_EXT[ext] || (ext === "docx" ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : ext === "csv" ? "text/csv" : "text/plain");
+  var item = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), name: name.slice(0, 200), type: type, size: f.size, sha256: await sha256bytes(bytes), by: u.id, at: Date.now() };
+  if (assets && FILE_EXT[ext]) { try { var up = await assets.upload(new Blob([bytes], { type: type })); item.blob = String(up.id); } catch (e) { return name + ": not attached. The file could not be stored."; } }
+  else { if (f.size > REC_INLINE_MAX) return name + ": not attached. " + (FILE_EXT[ext] ? "File storage is not available to you here, so attachments" : "Text and Word attachments") + " can be up to 200 KB.";
+    var bin = ""; for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); item.data = btoa(bin); }
+  if (!S.records[id] || S.records[id].closed) return name + ": not attached. The record is closed.";
+  var cur = clone(S.records[id]); cur.files = (cur.files || []).concat([item]); sysMsg(cur, "Attached the file " + item.name + " (" + fileSize(item.size) + "). Security check passed: Safe."); saveRecord(cur);
+  await audit("File attached to record", id + ": " + item.name + " (security check passed)"); return "";
+}
+function openRecFile(x){
+  if (x.blob) { window.open("/_blob/" + x.blob, "_blank", "noopener"); return; }
+  var bin = atob(x.data || ""), bytes = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  var blob = new Blob([bytes], { type: x.type || "application/octet-stream" });
+  if (downloads) { downloads.save({ filename: x.name, data: blob }).catch(function(){ toast("Download cancelled."); }); return; }
+  var url = URL.createObjectURL(blob), a = h("a", { href: url, download: x.name, hidden: true }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+}
+function recFilesCard(r, u, ext){
+  var files = r.files || [], canAdd = !ext && !r.closed && u.role !== "readonly", canDrop = !ext && !r.closed && (r.owner === u.id || isAdmin(u));
+  if (!canAdd && !files.length) return null;
+  async function take(list){ list = Array.prototype.slice.call(list || []); if (!list.length || ui.recBusy) return; ui.recBusy = "Checking " + (list.length === 1 ? list[0].name : list.length + " files") + "…"; render();
+    var notes = []; for (var i = 0; i < list.length; i++) { var m; try { m = await addRecFile(list[i], r.id, u); } catch (e) { m = String(list[i].name) + ": not attached. The file could not be read."; } if (m) notes.push(m); }
+    ui.recBusy = ""; ui.recNotes = notes; if (!notes.length) toast(list.length === 1 ? "File attached. Security check passed: Safe." : list.length + " files attached. Security check passed: Safe."); render(); }
+  var zone = null;
+  if (canAdd) { var pick = h("input", { type: "file", multiple: true, hidden: true, accept: ".txt,.md,.markdown,.csv,.docx,.pdf,.png,.jpg,.jpeg,.webp,.gif", onchange: function(ev){ take(ev.target.files); } });
+    zone = h("div", { class: "drop sm" }, h("span", { class: "grow", style: "flex:1 1 140px" }, ui.recBusy || "Drag files here to attach them"), pick, h("button", { class: "btn sm", type: "button", disabled: !!ui.recBusy, onclick: function(){ pick.click(); } }, "Choose files"));
+    zone.addEventListener("dragover", function(ev){ ev.preventDefault(); zone.classList.add("over"); });
+    zone.addEventListener("dragleave", function(){ zone.classList.remove("over"); });
+    zone.addEventListener("drop", function(ev){ ev.preventDefault(); zone.classList.remove("over"); take(ev.dataTransfer && ev.dataTransfer.files); }); }
+  function drop(x){ var why = h("input", { class: "input", maxlength: "200" });
+    openModal("Remove Attachment", h("div", { class: "col g12" }, h("p", { class: "muted" }, x.name + ". The file leaves the record. The conversation and the audit trail keep the entry that it was attached and removed."), field("Reason", why)), "Remove attachment", async function(){
+      if (!why.value.trim()) return "Give a reason."; var cur = clone(S.records[r.id]); cur.files = (cur.files || []).filter(function(y){ return y.id !== x.id; });
+      sysMsg(cur, "Removed the attachment " + x.name + ". Reason: " + why.value.trim()); saveRecord(cur); await audit("Attachment removed from record", r.id + ": " + x.name + ". " + why.value.trim()); return ""; }); }
+  var notes = ui.recNotes || []; ui.recNotes = null;
+  return h("section", { class: "card pad col g12" }, h("h3", null, "Attachments"),
+    files.length ? h("div", null, files.map(function(x){ return h("div", { class: "filerow" },
+      h("span", { class: "grow col", style: "flex:1 1 150px;min-width:0" }, h("b", { style: "overflow-wrap:anywhere" }, x.name), h("span", { class: "small muted" }, fileSize(x.size) + ", " + uname(x.by) + ", " + fmt(x.at))),
+      h("span", { class: "badge ok", title: "Passed the security check when it was attached" }, "Safe"),
+      h("button", { class: "btn sm", type: "button", onclick: function(){ openRecFile(x); } }, x.blob ? "Open" : "Download"),
+      canDrop ? h("button", { class: "btn sm", type: "button", onclick: function(){ drop(x); } }, "Remove") : null); })) : h("p", { class: "muted small" }, "No files attached yet."),
+    zone, canAdd ? h("span", { class: "small muted" }, "Every file is security-checked before it is attached. Text, Markdown, CSV, Word, PDF and image files.") : null,
+    notes.length ? h("div", { class: "note warn", role: "alert" }, notes.map(function(t){ return h("div", null, t); })) : null);
 }
 function viewRecord(u, id){
   var r = S.records[id];
-  if (!r || !Array.isArray(r.steps) || (isExternal(u) && (r.external || []).indexOf(u.id) < 0) || !recOpenTo(r, u)) return h("div", { class: "page" }, h("h1", null, "Record Not Found"), h("p", { class: "muted" }, "It does not exist or you do not have access to it."), h("div", null, h("a", { href: "#records" }, "Back to records")));
+  if (!r || !Array.isArray(r.steps) || r.removed || (isExternal(u) && (r.external || []).indexOf(u.id) < 0) || !recOpenTo(r, u)) return h("div", { class: "page" }, h("h1", null, "Record Not Found"), h("p", { class: "muted" }, "It does not exist or you do not have access to it."), h("div", null, h("a", { href: "#records" }, "Back to records")));
   var ext = isExternal(u), block = stepBlock(r, u), st = curStep(r);
   async function complete(sig){
     var cur = clone(S.records[id]), s2 = cur.steps[cur.stepIndex]; s2.doneBy = u.id; s2.doneAt = Date.now(); if (sig) s2.sig = sig;
     cur.stepIndex++; if (cur.stepIndex >= cur.steps.length) { cur.stepIndex = cur.steps.length - 1; cur.closed = true; }
     cur.due = cur.closed ? 0 : Date.now() + WEEK;
+    sysMsg(cur, (sig ? "Signed and completed the step \u201c" : "Completed the step \u201c") + s2.name + "\u201d." + (cur.closed ? " The record is closed." : " Next step: " + cur.steps[cur.stepIndex].name + "."));
     saveRecord(cur); await audit(sig ? "Step signed" : "Step completed", id + ": " + s2.name + (sig ? " (" + sig.slice(0, 12) + ")" : "")); if (cur.closed) await audit("Record closed", id);
     if (cur.closed) notify([cur.owner, cur.creator], "Record closed: " + id, [id + ", " + cur.title + ", was closed by " + u.name + "."]);
     else { var nx = cur.steps[cur.stepIndex]; notify(nx.other ? Object.keys(S.users).filter(function(k){ return canApprove(S.users[k]) && !isExternal(S.users[k]) && k !== cur.creator; }) : [cur.owner], "Next step in " + id + ": " + nx.name, [id + ", " + cur.title + ".", "The step \u201c" + s2.name + "\u201d was completed by " + u.name + ". Next: " + nx.name + (nx.sign ? " (needs a signature)." : "."), "Due " + day(cur.due) + "."]); }
@@ -1091,6 +1177,7 @@ function viewRecord(u, id){
       saveRecord(cur); await audit("Message struck through", id + ": " + why.value.trim()); return ""; }); }
   var msgs = (r.messages || []).filter(function(m){ return !(ext && m.internal); });
   var thread = msgs.map(function(m){
+    if (m.sys) return h("div", { class: "sysline" }, h("span", null, m.text), h("span", { class: "muted" }, (m.by ? uname(m.by) + ", " : "") + fmt(m.at)));
     return h("div", { class: "msg" + (m.internal ? " internal" : "") }, h("span", { class: "avatar soft", "aria-hidden": "true" }, initials(uname(m.by))),
       h("div", { class: "grow col g4" },
         h("div", { class: "row g8" }, h("b", null, (m.internal ? "Internal note from " : "") + uname(m.by)), isExternal(S.users[m.by]) ? h("span", { class: "badge plain" }, "External supplier") : null, h("span", { class: "small muted" }, fmt(m.at)),
@@ -1099,24 +1186,31 @@ function viewRecord(u, id){
         m.struck ? h("span", { class: "small muted" }, "Struck through by " + uname(m.struck.by) + ". Reason: " + m.struck.reason) : null,
         (m.mentions || []).length ? h("span", { class: "small muted" }, "Mentioned: " + m.mentions.map(uname).join(", ")) : null));
   });
+  thread = (function(){ var out = [], run = []; function flush(){ if (run.length > 3) { out.push(h("details", { class: "sysgroup" }, h("summary", null, (run.length - 1) + " earlier automatic updates"), run.slice(0, -1))); out.push(run[run.length - 1]); } else out = out.concat(run); run = []; }
+    msgs.forEach(function(m, i){ if (m.sys) run.push(thread[i]); else { flush(); out.push(thread[i]); } }); flush(); return out; })();
   var externals = Object.keys(S.users).filter(function(k){ return isExternal(S.users[k]) && S.users[k].active !== false && (r.external || []).indexOf(k) < 0; });
   var unseen = msgs.filter(function(m){ return (m.mentions || []).indexOf(u.id) >= 0 && !mySeen(u.id)[m.id]; });
   if (unseen.length) setTimeout(function(){ var mine = Object.assign({}, mySeen(u.id)); unseen.forEach(function(m){ mine[m.id] = 1; }); put("seen", u.id, Object.assign({}, S.seen[u.id] || {}, { msgs: mine })); dataChanged(); }, 0);
   var manage = !ext && !r.closed && (r.owner === u.id || isAdmin(u));
   function dueModal(){ var inp = h("input", { class: "input", type: "date" }); if (r.due) { var dd = new Date(r.due); inp.value = dd.getFullYear() + "-" + ("0" + (dd.getMonth() + 1)).slice(-2) + "-" + ("0" + dd.getDate()).slice(-2); }
     openModal("Change Due Date", field("Due date for the current step", inp), "Save due date", async function(){ var t = new Date(inp.value + "T23:59:59").getTime(); if (!inp.value || isNaN(t)) return "Choose a date.";
-      var cur = clone(S.records[id]); cur.due = t; saveRecord(cur); await audit("Due date changed", id + ": " + day(t)); return ""; }); }
+      var cur = clone(S.records[id]); cur.due = t; sysMsg(cur, "Changed the due date to " + day(t) + "."); saveRecord(cur); await audit("Due date changed", id + ": " + day(t)); return ""; }); }
+  function priorityModal(){ var sel = h("select", { class: "input" }, PRIORITIES.map(function(p){ return h("option", { value: p }, p); })); sel.value = recPriority(r);
+    openModal("Change Priority", field("Priority", sel, "Shown on the record and in the records list."), "Save priority", async function(){
+      if (sel.value === recPriority(S.records[id])) return ""; var cur = clone(S.records[id]); cur.priority = sel.value; sysMsg(cur, "Changed the priority to " + sel.value + "."); saveRecord(cur); await audit("Record priority changed", id + ": " + sel.value); return ""; }); }
+  var starred = !!myStars(u.id)[r.id];
   function ownerModal(){ var people = Object.keys(S.users).sort().filter(function(k){ var x = S.users[k]; return x.active !== false && !isExternal(x) && can(x, "records"); });
     var sel = h("select", { class: "input" }, people.map(function(k){ return h("option", { value: k }, uname(k)); })); sel.value = r.owner;
     openModal("Change Owner", field("Record owner", sel, "The owner completes the steps that do not need a second person."), "Save owner", async function(){
-      var cur = clone(S.records[id]); cur.owner = sel.value; saveRecord(cur); await audit("Record owner changed", id + ": " + uname(sel.value)); notify([sel.value], "You now own " + id, [u.name + " made you the owner of " + id + ", " + cur.title + "."]); return ""; }); }
+      var cur = clone(S.records[id]); cur.owner = sel.value; sysMsg(cur, "Changed the owner to " + uname(sel.value) + "."); saveRecord(cur); await audit("Record owner changed", id + ": " + uname(sel.value)); notify([sel.value], "You now own " + id, [u.name + " made you the owner of " + id + ", " + cur.title + "."]); return ""; }); }
   function invite(){ var sel = h("select", { class: "input" }, externals.map(function(k){ return h("option", { value: k }, uname(k)); }));
     openModal("Invite a Supplier", h("div", { class: "col g12" }, h("p", { class: "muted" }, "The supplier sees this record and its conversation, but never internal notes."), field("Supplier account", sel)), "Invite", async function(){
-      var cur = clone(S.records[id]); cur.external = (cur.external || []).concat([sel.value]); saveRecord(cur); await audit("Supplier invited", id + ": " + uname(sel.value)); notify([sel.value], "You were invited to " + id, [u.name + " invited you to the record " + id + ", " + cur.title + ". Sign in to the supplier portal to read and reply."]); return ""; }); }
+      var cur = clone(S.records[id]); cur.external = (cur.external || []).concat([sel.value]); sysMsg(cur, "Invited the supplier " + uname(sel.value) + "."); saveRecord(cur); await audit("Supplier invited", id + ": " + uname(sel.value)); notify([sel.value], "You were invited to " + id, [u.name + " invited you to the record " + id + ", " + cur.title + ". Sign in to the supplier portal to read and reply."]); return ""; }); }
   return h("div", { class: "page" },
     h("div", { class: "col g8" }, h("div", { class: "small muted" }, h("a", { href: "#records" }, "Records"), " / " + r.id),
-      h("div", { class: "row g12" }, h("h1", null, r.title), r.closed ? h("span", { class: "badge ok" }, "Closed") : h("span", { class: "badge" }, st.name), overdue(r) ? h("span", { class: "badge warn" }, "Overdue since " + day(r.due)) : null),
-      h("div", { class: "muted small" }, procName(r.type) + ". " + plantLabel(r.plant) + ". Owner " + uname(r.owner) + ". Opened " + fmt(r.created) + " by " + uname(r.creator) + ".")),
+      h("div", { class: "row g12" }, h("h1", null, r.title), h("button", { class: "btn sm", type: "button", "aria-pressed": String(starred), title: starred ? "Remove from your starred records" : "Add to your starred records", onclick: function(){ toggleStar(u.id, r.id); } }, starred ? "\u2605 Starred" : "\u2606 Star"),
+        r.closed ? h("span", { class: "badge ok" }, "Closed") : h("span", { class: "badge" }, st.name), priorityBadge(r), overdue(r) ? h("span", { class: "badge warn" }, "Overdue since " + day(r.due)) : null),
+      h("div", { class: "muted small" }, procName(r.type) + ". " + plantLabel(r.plant) + ". Owner " + uname(r.owner) + ". Opened " + fmt(r.created) + " by " + uname(r.creator) + ". " + recPriority(r) + " priority.")),
     h("div", { class: "split" },
       h("section", { class: "card wide", "aria-label": "Conversation" },
         h("h2", { class: "pad", style: "border-bottom:1px solid var(--line)" }, "Conversation"),
@@ -1131,6 +1225,7 @@ function viewRecord(u, id){
               h("p", { class: "muted" }, (st.sign ? "Requires a signature" : "No signature needed") + (st.other ? " from someone other than the person who opened the record." : "."))),
             h("div", { class: "row g12" }, h("span", { class: overdue(r) ? "" : "muted", style: overdue(r) ? "color:var(--warn);font-weight:600" : "" }, r.due ? (overdue(r) ? "Was due " : "Due ") + day(r.due) : "No due date set"), manage ? h("button", { class: "btn sm", type: "button", onclick: dueModal }, "Change due date") : null),
             block ? h("div", { class: "note" }, block) : h("button", { class: "btn primary", type: "button", onclick: act }, st.sign ? "Sign and complete" : "Complete step")),
+        recFilesCard(r, u, ext),
         checklistCard(r, u, ext),
         h("section", { class: "card pad col g12" }, h("h3", null, "Steps"), h("ol", { class: "steps" }, r.steps.map(function(x, i){
           var done = !!x.doneAt, now = !r.closed && i === r.stepIndex;
@@ -1139,9 +1234,34 @@ function viewRecord(u, id){
         ext ? null : h("section", { class: "card pad col g12" }, h("h3", null, "People"),
           h("div", { class: "col g4" }, h("span", null, uname(r.owner) + ", owner"), r.creator !== r.owner ? h("span", null, uname(r.creator) + ", opened the record") : null,
             (r.external || []).map(function(k){ return h("span", null, uname(k) + ", external supplier"); })),
-          h("div", { class: "row g8" }, manage ? h("button", { class: "btn sm", type: "button", onclick: ownerModal }, "Change owner") : null, externals.length && !r.closed ? h("button", { class: "btn sm", type: "button", onclick: invite }, "Invite a supplier") : null)))));
+          h("div", { class: "row g8" }, manage ? h("button", { class: "btn sm", type: "button", onclick: ownerModal }, "Change owner") : null, manage ? h("button", { class: "btn sm", type: "button", onclick: priorityModal }, "Change priority") : null, u.role === "superadmin" ? h("button", { class: "btn sm", type: "button", onclick: function(){ removeRecordModal(r.id); } }, "Remove record") : null, externals.length && !r.closed ? h("button", { class: "btn sm", type: "button", onclick: invite }, "Invite a supplier") : null)))));
 }
-function docBadge(d){ if (d.flag) return h("span", { class: "badge err" }, "Failed security check"); return h("span", { class: "badge" + (d.status === "Effective" ? " ok" : d.status === "In review" ? " warn" : " plain") }, d.status === "Effective" ? "Approved" : d.status === "In review" ? "Waiting for approval" : "Draft"); }
+var MONTH = 30.44 * 86400000, REVIEW_CHOICES = [6, 12, 24, 36];
+function reviewLate(d){ return !!d && d.status === "Effective" && !d.retired && !!d.reviewDue && Date.now() > d.reviewDue; }
+function reviewBadge(d){ return reviewLate(d) ? h("span", { class: "badge warn" }, "Review overdue") : null; }
+function reviewModal(id){
+  var d = S.documents[id], u = me(); if (!d || !u || d.status !== "Effective" || d.retired || !(isAdmin(u) || d.author === u.id)) return;
+  var every = h("select", { class: "input" }, REVIEW_CHOICES.map(function(m){ return h("option", { value: m }, "Every " + m + " months"); })); every.value = String(REVIEW_CHOICES.indexOf(d.reviewMonths) >= 0 ? d.reviewMonths : 12);
+  var note = h("input", { class: "input", maxlength: "200", placeholder: "For example: still correct, no change needed" });
+  openModal("Record Review of " + d.id, h("div", { class: "col g12" },
+    h("p", { class: "muted" }, d.title + ", revision " + d.rev + ". " + (d.reviewDue ? "Review was due " + day(d.reviewDue) + "." : "No review date is set yet.") + " Recording a review confirms the document was read and is still correct. If it needs changes, start a new version instead."),
+    field("Review again", every), field("Review note", note)), "Record review", async function(){
+      var cur = clone(S.documents[id]), m = parseInt(every.value, 10) || 12; if (!note.value.trim()) return "Add a short review note.";
+      cur.reviewMonths = m; cur.reviewed = { by: u.id, at: Date.now(), note: note.value.trim() }; cur.reviewDue = Date.now() + m * MONTH; put("documents", id, cur);
+      await audit("Document reviewed", id + " revision " + cur.rev + ": " + note.value.trim() + ". Next review " + day(cur.reviewDue)); toast(id + " reviewed. Next review " + day(cur.reviewDue) + "."); return ""; });
+}
+function retireDocModal(id){
+  var d = S.documents[id], u = me(); if (!d || !isAdmin(u) || d.status !== "Effective" || d.retired) return;
+  var why = h("input", { class: "input", maxlength: "200" });
+  openModal("Retire " + d.id, h("div", { class: "col g12" },
+    h("p", { class: "muted" }, d.title + ", revision " + d.rev + ". The document stays in the library marked Obsolete, so its history can still be read. It no longer asks anyone to read and acknowledge it, and it is no longer reviewed."),
+    field("Reason for retiring", why)), "Retire document", async function(){
+      if (!isAdmin(me())) return "Only administrators can retire documents."; if (!why.value.trim()) return "Give a reason.";
+      var cur = clone(S.documents[id]); cur.retired = { by: u.id, at: Date.now(), reason: why.value.trim() }; put("documents", id, cur);
+      await audit("Document retired", id + " revision " + cur.rev + ": " + why.value.trim()); toast(id + " is now obsolete."); return ""; });
+}
+function reinstateDoc(id){ var u = me(); if (!isAdmin(u) || !S.documents[id]) return; var cur = clone(S.documents[id]); cur.retired = null; put("documents", id, cur); audit("Document reinstated", id + " revision " + cur.rev).then(render); toast(id + " reinstated."); }
+function docBadge(d){ if (d.flag) return h("span", { class: "badge err" }, "Failed security check"); if (d.retired) return h("span", { class: "badge plain" }, "Obsolete"); return h("span", { class: "badge" + (d.status === "Effective" ? " ok" : d.status === "In review" ? " warn" : " plain") }, d.status === "Effective" ? "Approved" : d.status === "In review" ? "Waiting for approval" : "Draft"); }
 function canSend(d, u){ return !d.flag && d.status !== "Effective" && !isExternal(u) && (d.author === u.id || isAdmin(u) || can(u, "create")); }
 function sendForApproval(id){
   var d = S.documents[id], u = me(); if (!d || !u || !canSend(d, u)) return;
@@ -1173,7 +1293,7 @@ function viewLibrary(u){
     h("section", { class: "card list" }, docs.length ? docs.map(function(d){
       return h("div", { class: "row docrow", style: "border-bottom:1px solid var(--line)" },
         h("a", { href: "#doc-" + d.id, style: "border:0;flex:1 1 300px;width:auto" }, h("span", { class: "kind" }, d.id), h("span", { class: "grow col" }, h("b", null, d.title), h("span", { class: "muted small" }, "Version " + docVer(d) + ", revision " + d.rev + ", author " + uname(d.author) + (d.status === "In review" && d.approver ? ", sent to " + uname(d.approver) : ""))),
-          h("span", { class: "badge" + (isClassified(d) ? " plain" : " warn"), style: "white-space:normal" }, classText(d)), docBadge(d), d.scan && !d.flag ? h("span", { class: "badge ok", title: "Security check passed on " + fmt(d.scan.at) }, "Safe") : null),
+          h("span", { class: "badge" + (isClassified(d) ? " plain" : " warn"), style: "white-space:normal" }, classText(d)), docBadge(d), reviewBadge(d), d.scan && !d.flag ? h("span", { class: "badge ok", title: "Security check passed on " + fmt(d.scan.at) }, "Safe") : null),
         canSend(d, u) || canRemoveDoc(d, u) || d.file || d.body ? h("div", { class: "row g8", style: "margin:8px 24px" }, dlButton(d, null, true), canSend(d, u) ? h("button", { class: "btn sm", type: "button", onclick: function(){ sendForApproval(d.id); } }, "Send for approval") : null,
           canRemoveDoc(d, u) ? h("button", { class: "btn sm", type: "button", "aria-label": "Remove " + d.id, onclick: function(){ removeDocModal(d.id); } }, "Remove") : null) : null,
         (d.past || []).filter(function(p){ return p.ver; }).slice().reverse().map(function(p){ return h("div", { class: "oldrow row g12" }, h("span", { class: "kind" }, d.id), h("span", { class: "grow col" }, h("b", null, "Version " + p.ver + " of " + (p.title || d.title)), h("span", { class: "small" }, "Revision " + p.rev + ". Replaced on " + fmt(p.replaced) + " by version " + (p.ver + 1) + ".")),
@@ -1641,7 +1761,7 @@ function viewDoc(u, id){
   var block = docBlock(d, u), check = h("div", { hidden: true });
   function save(patch, action){ var cur = Object.assign(clone(S.documents[id]), patch); put("documents", id, cur); return audit(action, id + " revision " + cur.rev).then(render); }
   async function sign(){ var fp = await docFingerprint(d); signModal("Approve " + d.id + " Revision " + d.rev, fp, function(){
-    return save({ status: "Effective", effective: Date.now(), signatures: (d.signatures || []).concat([{ by: u.id, at: Date.now(), hash: fp }]) }, "Document signed and made effective").then(function(){ notify([d.author, d.sentBy], "Document approved: " + d.id, [d.id + " revision " + d.rev + ", " + d.title + ", was signed and approved by " + u.name + ". It is now in effect."]); }); }, function(comment){ return save({ status: "Draft", approver: "", rejected: { by: u.id, at: Date.now(), comment: comment } }, "Document rejected").then(function(){ notify([d.author, d.sentBy], "Document rejected: " + d.id, [d.id + " revision " + d.rev + ", " + d.title + ", was rejected by " + u.name + ".", "Comment: " + comment]); }); }); }
+    return save({ status: "Effective", effective: Date.now(), retired: null, reviewDue: Date.now() + (REVIEW_CHOICES.indexOf(d.reviewMonths) >= 0 ? d.reviewMonths : 12) * MONTH, signatures: (d.signatures || []).concat([{ by: u.id, at: Date.now(), hash: fp }]) }, "Document signed and made effective").then(function(){ notify([d.author, d.sentBy], "Document approved: " + d.id, [d.id + " revision " + d.rev + ", " + d.title + ", was signed and approved by " + u.name + ". It is now in effect."]); }); }, function(comment){ return save({ status: "Draft", approver: "", rejected: { by: u.id, at: Date.now(), comment: comment } }, "Document rejected").then(function(){ notify([d.author, d.sentBy], "Document rejected: " + d.id, [d.id + " revision " + d.rev + ", " + d.title + ", was rejected by " + u.name + ".", "Comment: " + comment]); }); }); }
   function edit(){ var body = h("textarea", { class: "input", maxlength: "20000", style: "min-height:200px" }); body.value = d.body;
     openModal("Edit Draft", field("Content", body), "Save draft", async function(){ if (!body.value.trim() && !d.file) return "The content cannot be empty.";
       var risky = scanText(body.value); if (risky) { await audit("Document text blocked by security check", id + ": " + risky); return "Not saved. The security check found " + risky + " in the text. Remove it and try again."; }
@@ -1652,9 +1772,12 @@ function viewDoc(u, id){
   return h("div", { class: "page" },
     h("div", { class: "col g8" }, h("div", { class: "small muted" }, h("a", { href: "#library" }, "Library"), " / " + d.id),
       h("div", { class: "row g12" }, h("h1", null, d.title), docBadge(d), !d.removed && canSend(d, u) ? h("button", { class: "btn primary", type: "button", onclick: function(){ sendForApproval(id); } }, "Send for approval") : null,
+        reviewBadge(d), d.status === "Effective" && !d.retired && (isAdmin(u) || d.author === u.id) ? h("button", { class: "btn", type: "button", onclick: function(){ reviewModal(id); } }, "Record review") : null,
+        d.status === "Effective" && !d.retired && isAdmin(u) ? h("button", { class: "btn", type: "button", onclick: function(){ retireDocModal(id); } }, "Retire document") : null,
         canRemoveDoc(d, u) && !d.removed ? h("button", { class: "btn", type: "button", onclick: function(){ removeDocModal(id); } }, "Remove document") : null),
+      d.retired ? h("div", { class: "note warn row between g12" }, h("span", null, "Obsolete. Retired by " + uname(d.retired.by) + " on " + fmt(d.retired.at) + ". Reason: " + d.retired.reason), isAdmin(u) ? h("button", { class: "btn sm", type: "button", onclick: function(){ reinstateDoc(id); } }, "Reinstate document") : null) : null,
       d.removed ? h("div", { class: "note warn row between g12" }, h("span", null, "Removed by " + uname(d.removed.by) + " on " + fmt(d.removed.at) + ". Reason: " + d.removed.reason), h("button", { class: "btn sm", type: "button", onclick: function(){ restoreDoc(id); } }, "Restore document")) : null,
-      h("div", { class: "muted small" }, "Document number " + d.id + ". Version " + docVer(d) + ", revision " + d.rev + ". Author " + uname(d.author) + (d.effective && d.status === "Effective" ? ". Effective from " + fmt(d.effective) + "." : ".")),
+      h("div", { class: "muted small" }, "Document number " + d.id + ". Version " + docVer(d) + ", revision " + d.rev + ". Author " + uname(d.author) + (d.effective && d.status === "Effective" ? ". Effective from " + fmt(d.effective) + "." : ".") + (d.status === "Effective" && !d.retired && d.reviewDue ? " Next review " + day(d.reviewDue) + "." : "") + (d.reviewed ? " Last reviewed " + day(d.reviewed.at) + " by " + uname(d.reviewed.by) + "." : "")),
       h("div", { class: "row g12" }, h("span", { class: "badge" + (isClassified(d) ? "" : " warn"), style: "white-space:normal" }, classText(d)), isAdmin(u) || (d.author === u.id && d.status === "Draft") ? h("button", { class: "btn sm", type: "button", onclick: function(){ classifyModal(id); } }, isClassified(d) ? "Change plant or category" : "Set plant and category") : null)),
     d.rejected && d.status === "Draft" ? h("div", { class: "note warn" }, "Rejected by " + uname(d.rejected.by) + " on " + fmt(d.rejected.at) + ". Comment: " + d.rejected.comment) : null,
     d.flag ? h("div", { class: "note err" }, "Security check failed on " + fmt(d.flag.at) + ": found " + d.flag.reason + ". It cannot be sent for approval or approved. An administrator can remove it.") : d.scan ? h("div", { class: "small" }, h("b", { style: "color:var(--ok)" }, "Safe"), h("span", { class: "muted" }, ". Security check passed on " + fmt(d.scan.at) + "." + (d.spell ? (d.spell.fixed ? " Spelling corrected in " + d.spell.fixed + (d.spell.fixed === 1 ? " place" : " places") + " when it was added." : " Spelling checked when it was added.") : ""))) : null,
@@ -1726,7 +1849,7 @@ function viewSuperAdmin(u){
   var ids = Object.keys(S.users).sort(), users = ids.map(function(k){ return S.users[k]; }), now = Date.now();
   var active = users.filter(function(x){ return x.active !== false; }), locked = ids.filter(function(k){ return S.users[k].lockedUntil && now < S.users[k].lockedUntil; });
   var noMail = ids.filter(function(k){ return S.users[k].active !== false && !S.users[k].email; }), admins = ids.filter(function(k){ return isAdmin(S.users[k]); });
-  var recs = Object.keys(S.records).map(function(k){ return S.records[k]; }).filter(function(r){ return r && Array.isArray(r.steps); }), openRecs = recs.filter(function(r){ return !r.closed; });
+  var recs = Object.keys(S.records).map(function(k){ return S.records[k]; }).filter(function(r){ return r && Array.isArray(r.steps) && !r.removed; }), openRecs = recs.filter(function(r){ return !r.closed; });
   var docs = docsList(), waiting = docs.filter(function(d){ return d.status === "In review"; }), flagged = docs.filter(function(d){ return d.flag; });
   var events = auditList().filter(function(e){ return /Sign-in failed|Account locked|refused|Password reset|blocked|settings changed|User added|User access changed|deactivated|activated|removed|restored/i.test(e.action); }).slice(-8).reverse();
   function tile(n, label, warn){ return h("div", { class: "tile" }, h("b", { style: warn && n ? "color:var(--warn)" : "" }, n), label); }
@@ -1735,6 +1858,7 @@ function viewSuperAdmin(u){
   if (locked.length) attention.push("Locked accounts: " + locked.map(uname).join(", ") + ".");
   var noName = ids.filter(function(k){ return S.users[k].active !== false && !S.users[k].username; }); if (noName.length) attention.push("No username: " + noName.map(uname).join(", ") + ".");
   if (vacatedManagers().length) attention.push("Teams waiting for a new manager: " + vacatedManagers().map(function(k){ return P(k).title || P(k).name; }).join(", ") + ".");
+  var lateRev = docs.filter(reviewLate); if (lateRev.length) attention.push("Documents overdue for review: " + lateRev.map(function(d){ return d.id; }).join(", ") + ".");
   var loose = docs.filter(function(d){ return !isClassified(d); }); if (loose.length) attention.push("Documents with no plant or category: " + loose.map(function(d){ return d.id; }).join(", ") + ".");
   if (flagged.length) attention.push("Documents that failed the security check: " + flagged.map(function(d){ return d.id; }).join(", ") + ".");
   if (admins.filter(function(k){ return S.users[k].role === "superadmin" && S.users[k].active !== false; }).length < 2) attention.push("There is only one active Super admin. Add a second so the workspace is never locked out.");
@@ -1846,7 +1970,7 @@ function adminUsers(u){
   function deleteUserModal(id){
     var x = S.users[id]; if (!x || id === u.id || !canManage(u, x)) return;
     var why = h("input", { class: "input", maxlength: "200" }), team = reportsOf(id);
-    var owned = Object.keys(S.records).map(function(k){ return S.records[k]; }).filter(function(r){ return r && !r.closed && r.owner === id; });
+    var owned = Object.keys(S.records).map(function(k){ return S.records[k]; }).filter(function(r){ return r && !r.closed && !r.removed && r.owner === id; });
     openModal("Delete " + x.name, h("div", { class: "col g12" },
       h("p", { class: "muted" }, "The account is removed and can no longer sign in. The name stays on past signatures, messages and audit entries, marked as deleted. This cannot be undone."),
       owned.length ? h("div", { class: "note warn" }, "Owns " + owned.length + (owned.length === 1 ? " open record: " : " open records: ") + owned.map(function(r){ return r.id; }).join(", ") + ". Change the owner of each one afterwards.") : null,
@@ -2006,14 +2130,16 @@ function newRecordModal(pre){
   var type = h("select", { class: "input" }, ids.map(function(k){ return h("option", { value: k }, P[k].name + " (" + k + ")"); }));
   if (typeof pre === "string" && P[pre]) type.value = pre;
   var ps = plantSelect(null, ["", "Choose a plant"]), title = h("input", { class: "input", maxlength: "140" }), desc = h("textarea", { class: "input", maxlength: "4000" });
-  openModal("New Record", h("div", { class: "col g12" }, field("Process", type), field("Plant", ps), field("Title", title), field("Description", desc)), "Create record", async function(){
+  var prio = h("select", { class: "input" }, PRIORITIES.map(function(x){ return h("option", { value: x }, x); })); prio.value = "Normal";
+  openModal("New Record", h("div", { class: "col g12" }, field("Process", type), field("Plant", ps), field("Title", title), field("Priority", prio), field("Description", desc)), "Create record", async function(){
     var u = me(); if (!u || isExternal(u) || !can(u, "create")) return "You do not have access to create records.";
     var t = type.value, def = procs()[t], p = parseInt(ps.value, 10); if (!def) return "Choose a process.";
     if (ps.value === "" || isNaN(p) || (p > 0 && !plantOf(p))) return "Choose a plant."; if (!title.value.trim()) return "Enter a title.";
     var s = settings(), n = (s.counters[t] || 0) + 1; s.counters[t] = n; put("meta", "settings", s);
     var id = t + "-" + ("0000" + n).slice(-4);
     var r = { id: id, type: t, title: title.value.trim(), description: desc.value.trim(), plant: p, fields: {}, participants: [], creator: u.id, owner: def.owner && S.users[def.owner] && S.users[def.owner].active !== false ? def.owner : u.id,
-      created: Date.now(), due: Date.now() + (def.dueDays || 7) * 86400000, stepIndex: 0, closed: false, external: [], messages: [], steps: def.steps.map(function(x){ return { name: x.name, sign: !!x.sign, other: !!x.other }; }) };
+      created: Date.now(), due: Date.now() + (def.dueDays || 7) * 86400000, priority: prio.value, stepIndex: 0, closed: false, external: [], messages: [], steps: def.steps.map(function(x){ return { name: x.name, sign: !!x.sign, other: !!x.other }; }) };
+    sysMsg(r, "Opened the record. Owner: " + uname(r.owner) + ". First step: " + r.steps[0].name + ".");
     saveRecord(r); await audit("Record opened", id + " " + r.title + " (" + def.name + ", " + plantLabel(p) + ")");
     var g = def.notifyGroup && S.groups[def.notifyGroup]; notify((g ? g.members || [] : []).concat(r.owner !== u.id ? [r.owner] : []), "New " + def.name + ": " + id, [u.name + " opened " + id + ", " + r.title + ", for " + plantLabel(p) + "."]);
     go("rec-" + id); return "";
@@ -2042,7 +2168,8 @@ function checklistCard(r, u, ext){
       if (f.type === "number") v = v === "" ? "" : parseFloat(v); else if (f.type === "plant") v = v === "" ? "" : parseInt(v, 10); else if ((f.type === "text" || f.type === "longtext") && scanText(v)) bad = f.label;
       if (typeof v === "number" && isNaN(v)) v = ""; out[f.id] = v; });
     if (bad) { toast("Not saved. “" + bad + "” cannot contain script or HTML code."); return; }
-    cur.fields = out; saveRecord(cur); await audit("Checklist updated", r.id); toast("Checklist saved."); render();
+    var before = cur.fields || {}, changed = fs.filter(function(f){ return inputs[f.id] && String(before[f.id] == null ? "" : before[f.id]) !== String(out[f.id] == null ? "" : out[f.id]); }).map(function(f){ return f.label; });
+    cur.fields = out; if (changed.length) sysMsg(cur, "Updated the checklist: " + changed.slice(0, 6).join(", ") + (changed.length > 6 ? " and " + (changed.length - 6) + " more" : "") + "."); saveRecord(cur); await audit("Checklist updated", r.id + (changed.length ? ": " + changed.slice(0, 6).join(", ") : "")); toast("Checklist saved."); render();
   }
   return h("section", { class: "card pad col g12" }, h("h3", null, "Checklist"), rows, canEdit ? h("div", null, h("button", { class: "btn primary", type: "button", onclick: save }, "Save checklist")) : null);
 }
@@ -2571,7 +2698,7 @@ async function loadSampleDocs(){
     for (var v = 1; v < vers; v++) { var pr = String.fromCharCode(64 + v), pd = { id: id, rev: pr, title: x[0], body: text(v) }, at = created + v * 12 * DAY;
       past.push({ rev: pr, ver: v, title: x[0], body: pd.body, file: null, signatures: [{ by: signer, at: at, hash: await docFingerprint(pd) }], effective: at, status: "Effective", author: author, replaced: at + 20 * DAY }); }
     var d = { id: id, title: x[0], body: text(vers), plant: slots[x[2]], category: cats.indexOf(x[1]) >= 0 ? x[1] : cats[0] || x[1], rev: String.fromCharCode(64 + vers), ver: vers, status: x[3] === "E" ? "Effective" : x[3] === "R" ? "In review" : "Draft", author: author, created: created, signatures: [], past: past, scan: { at: now }, sample: true };
-    if (x[3] === "E") { d.effective = now - (60 - i * 2) * DAY; d.signatures = [{ by: signer, at: d.effective, hash: await docFingerprint(d) }]; }
+    if (x[3] === "E") { d.effective = now - (60 - i * 2) * DAY; d.reviewMonths = 12; d.reviewDue = i === 0 ? now - 5 * DAY : d.effective + 12 * MONTH; d.signatures = [{ by: signer, at: d.effective, hash: await docFingerprint(d) }]; }
     if (x[3] === "R") { d.approver = signer; d.submitted = now - (i % 5 + 1) * DAY; d.sentBy = author; }
     put("documents", id, d); made++;
   }
