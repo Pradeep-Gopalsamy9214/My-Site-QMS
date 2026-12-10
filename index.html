@@ -123,6 +123,14 @@ th:last-child,td:last-child{padding-right:24px}
 .sysgroup summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
 .sysgroup[open] summary{margin-bottom:8px}
 .sysgroup .sysline{margin-top:4px}
+.kiosk{min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.kbar{background:var(--navy);color:#fff;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;position:sticky;top:0;z-index:5}
+.kbar .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.kdoc{padding:24px 28px;max-width:1000px;margin:0 auto;width:100%;box-sizing:border-box}
+.kdoc .docbody{font-size:19px;line-height:1.6}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.ktile{display:flex;flex-direction:column;gap:8px;text-align:left;padding:22px;border-radius:16px;background:var(--surface);color:var(--text);border:1px solid var(--line);font:inherit;font-size:18px;min-height:128px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.ktile:hover,.ktile:focus-visible{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px var(--tint)}
 .sigimg{max-height:60px;max-width:240px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px;display:block}
 .sigbox{min-height:44px;display:flex;align-items:center}
 .field[hidden],.small[hidden],.input[hidden]{display:none!important}
@@ -2090,8 +2098,8 @@ function adminPlants(){
         Object.keys(usedCats).length ? Object.keys(usedCats).sort().map(function(c){ return h("div", { class: "row between g12" }, h("span", null, c), h("b", null, usedCats[c])); }) : h("p", { class: "muted" }, "No documents are classified yet."))));
 }
 function viewAdmin(u){
-  var tabs = [["users", "Users and Roles"], ["plants", "Plants and Categories"], ["routes", "Approval Routes"], ["security", "Security"], ["audit", "Audit Trail"]];
-  var body = ui.adminTab === "routes" ? adminRoutes() : ui.adminTab === "plants" ? adminPlants() : ui.adminTab === "security" ? adminSecurity() : ui.adminTab === "audit" ? adminAudit() : adminUsers(u);
+  var tabs = [["users", "Users and Roles"], ["plants", "Plants and Categories"], ["routes", "Approval Routes"], ["kiosks", "Kiosks"], ["security", "Security"], ["audit", "Audit Trail"]];
+  var body = ui.adminTab === "kiosks" ? adminKiosks() : ui.adminTab === "routes" ? adminRoutes() : ui.adminTab === "plants" ? adminPlants() : ui.adminTab === "security" ? adminSecurity() : ui.adminTab === "audit" ? adminAudit() : adminUsers(u);
   return h("div", { class: "page" }, h("div", { class: "col g4" }, h("h1", null, "Admin"), h("p", { class: "muted" }, "Accounts, sign-in rules and the audit trail.")),
     h("div", { class: "chips" }, tabs.map(function(t){ return h("button", { class: "chip", type: "button", "aria-pressed": String(ui.adminTab === t[0]), onclick: function(){ ui.adminTab = t[0]; render(); } }, t[1]); })), body);
 }
@@ -2919,6 +2927,7 @@ function sampleCars(ids){ var types = Object.keys(CAR_TYPES); (ids || []).forEac
   r.carType = type; r.fields = Object.assign({}, r.fields, { car_type: type }); r.reqs = {};
   steps.forEach(function(st, j){ if (j < idx || r.closed) { st.doneBy = r.owner; st.doneAt = r.created + (j + 1) * 86400000; (st.needs || []).forEach(function(n){ r.reqs[n.k] = n.t === "evidence" ? { na: { reason: "Sample record: the evidence is kept on paper.", by: r.owner, at: st.doneAt, ok: { by: r.creator, at: st.doneAt } } } : { text: "Sample entry.", by: r.owner, at: st.doneAt }; }); } });
   r.steps = steps; r.stepIndex = idx; put("records", id, r); }); }
+function seedSampleKiosk(boss){ if (kiosks().length) return; var d = docsList().filter(function(x){ return x.sample && x.status === "Effective" && x.plant > 0; })[0]; if (!d) return; var s = settings(); s.kiosks = [{ id: "KS1", name: "Line 1 kiosk", plant: d.plant, categories: [], idle: 60, active: true, created: Date.now(), by: boss || "", sample: true }]; put("meta", "settings", s); }
 function seedSampleRoute(boss){
   if (Object.keys(routes()).length) return; var ap = internalUsers().filter(function(k){ return S.users[k].sample && S.users[k].approver && S.users[k].active !== false; });
   if (!ap.length || !boss || !S.users[boss]) return; var s = settings(); s.routes = { "default": [{ name: "Quality review", user: ap[0] }, { name: "Final approval", user: boss }] }; s.sampleRoute = true; put("meta", "settings", s);
@@ -2938,13 +2947,13 @@ async function loadSample(u, quiet){
         due: closed ? 0 : now + (Math.random() < 0.3 ? -Math.floor(Math.random() * 20 + 1) : Math.floor(Math.random() * 14 + 1)) * DAY, stepIndex: idx, closed: closed, external: [], messages: [], steps: steps, sample: true });
       made[t].push(id); total++; } });
   sampleCars(made.CAPA);
-  put("meta", "settings", s); seedSampleRoute(u && u.id); seedSampleLpa(u && u.id); var nd = await loadSampleDocs(); await writeChain; await audit("Sample data loaded", total + " sample records and " + nd + " sample documents", u && u.id); ui.sampleBusy = false; if (!quiet) { toast(total + " sample records and " + nd + " sample documents loaded."); render(); }
+  put("meta", "settings", s); seedSampleRoute(u && u.id); seedSampleLpa(u && u.id); var nd = await loadSampleDocs(); seedSampleKiosk(u && u.id); await writeChain; await audit("Sample data loaded", total + " sample records and " + nd + " sample documents", u && u.id); ui.sampleBusy = false; if (!quiet) { toast(total + " sample records and " + nd + " sample documents loaded."); render(); }
 }
 async function removeSample(){
   if (ui.sampleBusy) return; ui.sampleBusy = true; render(); var ids = Object.keys(S.records).filter(function(k){ return S.records[k] && S.records[k].sample; });
   ids.forEach(function(k){ del("records", k); }); var dids = Object.keys(S.documents).filter(function(k){ return S.documents[k] && S.documents[k].sample; }); dids.forEach(function(k){ del("documents", k); });
   var uids = Object.keys(S.users).filter(function(k){ return S.users[k] && S.users[k].sample; }); uids.forEach(function(k){ del("users", k); });
-  var st = settings(); if (st.sampleRoute) { st.routes = {}; st.sampleRoute = false; } st.lpaPlans = lpaPlans().filter(function(x){ return !x.sample; }); put("meta", "settings", st);
+  var st = settings(); if (st.sampleRoute) { st.routes = {}; st.sampleRoute = false; } st.lpaPlans = lpaPlans().filter(function(x){ return !x.sample; }); st.kiosks = kiosks().filter(function(x){ return !x.sample; }); put("meta", "settings", st);
   await writeChain; await audit("Sample data removed", ids.length + " sample records, " + dids.length + " sample documents and " + uids.length + " sample people"); ui.sampleBusy = false; toast("Sample data removed."); render();
 }
 
@@ -2957,6 +2966,67 @@ document.addEventListener("pointermove", function(ev){
   ptr.x = Math.max(-1, Math.min(1, (ev.clientX / Math.max(1, window.innerWidth)) * 2 - 1)); ptr.y = Math.max(-1, Math.min(1, (ev.clientY / Math.max(1, window.innerHeight)) * 2 - 1));
   if (!ptr.raf) ptr.raf = requestAnimationFrame(function(){ ptr.raf = 0; var el = document.querySelector("#app > .login"); if (el) { el.style.setProperty("--mx", ptr.x.toFixed(3)); el.style.setProperty("--my", ptr.y.toFixed(3)); } });
 }, { passive: true });
+/* ---------- kiosk: a view-only screen of the current approved documents for one workstation ---------- */
+var KIOSK_KEY = "mysite-qms-kiosk", kioskMem = "", kioskAt = Date.now(), KIOSK_IDLE = [30, 60, 120, 300];
+function kioskOn(){ try { var v = localStorage.getItem(KIOSK_KEY); if (v) return v; } catch (e) {} return kioskMem; }
+function kioskSet(id){ kioskMem = id || ""; try { if (id) localStorage.setItem(KIOSK_KEY, id); else localStorage.removeItem(KIOSK_KEY); } catch (e) {} }
+function kiosks(){ var k = settings().kiosks; return Array.isArray(k) ? k : []; }
+function kioskById(id){ return kiosks().filter(function(x){ return x.id === id; })[0] || null; }
+function kioskDocs(k){ var cats = k.categories || []; return docsList().filter(function(d){ return d.status === "Effective" && !d.retired && !d.flag && (d.plant === k.plant || d.plant === 0) && (!cats.length || cats.indexOf(d.category) >= 0); }).sort(function(a, b){ return String(a.title).localeCompare(String(b.title)); }); }
+function kioskSave(list, action, detail){ var s = settings(); s.kiosks = list; put("meta", "settings", s); return audit(action, detail).then(render); }
+["pointerdown", "keydown", "wheel", "touchstart"].forEach(function(ev){ window.addEventListener(ev, function(){ kioskAt = Date.now(); }, { passive: true }); });
+setInterval(function(){ if (me() || !kioskOn()) return; var k = kioskById(kioskOn()); if (!k) return; if ((ui.kioskDoc || ui.kioskQ) && Date.now() - kioskAt > (k.idle || 60) * 1000 && !document.querySelector(".dialog")) { ui.kioskDoc = ""; ui.kioskQ = ""; ui.kioskPdf = false; render(); } }, 5000);
+function kioskExit(){ var k = kioskById(kioskOn()), nm = h("input", { class: "input", autocomplete: "username" }), pw = h("input", { class: "input", type: "password", autocomplete: "current-password" });
+  openModal("Exit Kiosk", h("div", { class: "col g12" }, h("p", { class: "muted" }, "Only an administrator can take this device out of kiosk mode."), field("Administrator username or email", nm), field("Password", pw)), "Exit kiosk", async function(){
+    var id = findLogin(nm.value.trim()), x = id && S.users[id]; if (!x || x.active === false || !isAdmin(x) || !(await checkPassword(x, pw.value))) { await audit("Kiosk exit refused", (k ? k.name : "Kiosk") + ": wrong administrator sign-in", "-"); return "That is not an active administrator’s username and password."; }
+    await audit("Kiosk stopped", (k ? k.name : "Kiosk") + " on this device", id); kioskSet(""); ui.kioskDoc = ""; ui.kioskQ = ""; go("signin"); return ""; }); }
+function viewKiosk(){
+  var k = kioskById(kioskOn()); if (!k) { kioskSet(""); return null; }
+  var bar = h("header", { class: "kbar" }, h("div", { class: "col" }, h("b", { style: "font-size:20px" }, k.name), h("span", { class: "small", style: "color:#d4e6f5" }, plantLabel(k.plant) + ". Current approved documents. View only.")),
+    h("button", { class: "btn sm", type: "button", onclick: kioskExit }, "Exit kiosk"));
+  if (!k.active) return h("div", { class: "kiosk" }, bar, h("div", { class: "kdoc" }, h("div", { class: "note warn" }, "This kiosk was switched off by an administrator. No documents are shown.")));
+  var docs = kioskDocs(k), d = ui.kioskDoc && docs.filter(function(x){ return x.id === ui.kioskDoc; })[0];
+  if (ui.kioskDoc && !d) ui.kioskDoc = "";
+  if (d) { var img = d.file && /^image\//.test(d.file.type) && /^[A-Za-z0-9_-]+$/.test(String(d.file.id)), pdf = d.file && d.file.type === "application/pdf" && /^[A-Za-z0-9_-]+$/.test(String(d.file.id));
+    return h("div", { class: "kiosk" }, bar, h("div", { class: "kdoc col g16" },
+      h("div", null, h("button", { class: "btn big", type: "button", onclick: function(){ ui.kioskDoc = ""; ui.kioskPdf = false; render(); } }, "← Back to the list")),
+      h("div", { class: "col g4" }, h("h1", null, d.title), h("span", { class: "muted" }, d.id + ". Version " + docVer(d) + ", revision " + d.rev + ". Approved" + (d.effective ? " on " + day(d.effective) : "") + ". " + classText(d) + ".")),
+      h("section", { class: "card pad col g16" }, img ? h("img", { src: "/_blob/" + d.file.id, alt: d.title, style: "max-width:100%;border-radius:8px" }) : null,
+        pdf ? (ui.kioskPdf ? h("iframe", { src: "/_blob/" + d.file.id, title: d.title, style: "width:100%;height:75vh;border:1px solid var(--line);border-radius:8px" }) : h("div", null, h("button", { class: "btn primary big", type: "button", onclick: function(){ ui.kioskPdf = true; render(); } }, "Show the PDF"))) : null,
+        d.body ? h("div", { class: "docbody" }, d.body) : !img && !pdf ? h("p", { class: "muted" }, "This document has no text to show here.") : null,
+        h("footer", { class: "docfoot" }, h("span", null, h("b", null, footerLine(d))), h("span", null, "Controlled copy on screen. Do not print."))))); }
+  var q = String(ui.kioskQ || "").trim().toLowerCase(), shown = docs.filter(function(x){ return !q || (x.title + " " + x.id + " " + (x.category || "")).toLowerCase().indexOf(q) >= 0; });
+  var search = h("input", { class: "input", type: "search", placeholder: "Search by name or number", "aria-label": "Search documents", style: "max-width:520px;min-height:52px;font-size:18px", value: ui.kioskQ || "", oninput: function(e){ ui.kioskQ = e.target.value; var pos = e.target.selectionStart; render(); var el = document.querySelector(".kiosk input[type=search]"); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (x) {} } } });
+  return h("div", { class: "kiosk" }, bar, h("div", { class: "kdoc col g16", style: "max-width:1400px" }, h("div", { class: "row between g12" }, search, h("span", { class: "muted" }, shown.length + (shown.length === 1 ? " document" : " documents"))),
+    shown.length ? h("div", { class: "kgrid" }, shown.map(function(x){ return h("button", { class: "ktile", type: "button", onclick: function(){ ui.kioskDoc = x.id; ui.kioskPdf = false; kioskAt = Date.now(); audit("Kiosk document opened", k.name + ": " + x.id + " revision " + x.rev + ", " + x.title, "-"); render(); window.scrollTo(0, 0); } },
+      h("b", null, x.title), h("span", { class: "small muted" }, x.id + " · Version " + docVer(x) + " · " + (x.category || "")), h("span", { class: "small muted" }, x.plant === 0 ? "All plants" : plantLabel(x.plant))); }))
+      : h("div", { class: "note" }, docs.length ? "No document matches that search." : "No approved documents are available for this kiosk yet.")));
+}
+function kioskModal(){ if (!isAdmin(me())) return; var nm = h("input", { class: "input", maxlength: "60", placeholder: "For example: Paint line 1 kiosk" }), ps = plantSelect(null, ["", "Choose a plant"]), idle = h("select", { class: "input" }, KIOSK_IDLE.map(function(n){ return h("option", { value: n }, n < 120 ? n + " seconds" : (n / 60) + " minutes"); })); idle.value = "60";
+  var cats = (settings().categories || []).map(function(c){ var cb = h("input", { type: "checkbox", checked: /work instruction/i.test(c) }); return [c, cb]; });
+  openModal("Add a Kiosk", h("div", { class: "col g12" }, field("Kiosk name", nm), field("Plant", ps, "The kiosk shows approved documents for this plant and for all plants."),
+    h("div", { class: "col g8" }, h("b", { class: "small" }, "Document categories to show"), h("div", { class: "row g16", style: "flex-wrap:wrap" }, cats.map(function(c){ return h("label", { class: "row g8 small" }, c[1], c[0]); })), h("span", { class: "small muted" }, "Tick none to show every category.")),
+    field("Return to the list after", idle, "When nobody touches the screen.")), "Add kiosk", async function(){
+    var p = parseInt(ps.value, 10); if (!nm.value.trim()) return "Give the kiosk a name."; if (scanText(nm.value)) return "The name cannot contain script or HTML code."; if (ps.value === "" || isNaN(p)) return "Choose a plant."; if (kiosks().length >= 100) return "Up to 100 kiosks.";
+    var item = { id: "K" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: nm.value.trim(), plant: p, categories: cats.filter(function(c){ return c[1].checked; }).map(function(c){ return c[0]; }), idle: parseInt(idle.value, 10) || 60, active: true, created: Date.now(), by: me().id };
+    await kioskSave(kiosks().concat([item]), "Kiosk added", item.name + ", " + plantLabel(p)); return ""; }); }
+function kioskStart(k){ openModal("Start Kiosk on This Device", h("div", { class: "col g12" }, h("p", null, "This device will show only “" + k.name + "”: the current approved documents for " + plantLabel(k.plant) + ", view only."), h("div", { class: "note warn" }, "You will be signed out. To leave kiosk mode, press Exit kiosk and sign in as an administrator.")), "Start kiosk", async function(){
+    if (!isAdmin(me())) return "Only administrators can start a kiosk."; await audit("Kiosk started", k.name + " on this device"); kioskSet(k.id); ui.kioskDoc = ""; ui.kioskQ = ""; session.id = null; session.sso = false; saveSession(); go("signin"); return ""; }); }
+function adminKiosks(){
+  var list = kiosks(), log = auditList().filter(function(e){ return /^Kiosk/.test(e.action); }).slice(-12).reverse();
+  return h("div", { class: "col g16" },
+    h("section", { class: "card pad col g12" }, h("div", { class: "row between g12" }, h("h2", null, "Kiosks"), h("button", { class: "btn primary", type: "button", onclick: kioskModal }, "Add kiosk")),
+      h("p", { class: "muted" }, "A kiosk turns a shop-floor tablet into a view-only screen of the current approved documents for one plant. It shows no drafts, no older versions, no obsolete documents and no menus. To set one up, sign in on the tablet and select Start on this device."),
+      list.length ? list.map(function(k){ return h("div", { class: "filerow" }, h("span", { class: "grow col", style: "flex:1 1 260px" }, h("b", null, k.name), h("span", { class: "small muted" }, plantLabel(k.plant) + ". " + ((k.categories || []).length ? k.categories.join(", ") : "Every category") + ". " + kioskDocs(k).length + " documents shown. Returns to the list after " + (k.idle || 60) + " seconds.")),
+        k.active ? h("span", { class: "badge ok" }, "On") : h("span", { class: "badge plain" }, "Switched off"),
+        k.active ? h("button", { class: "btn sm primary", type: "button", onclick: function(){ kioskStart(k); } }, "Start on this device") : null,
+        h("button", { class: "btn sm", type: "button", onclick: function(){ kioskSave(kiosks().map(function(x){ return x.id === k.id ? Object.assign({}, x, { active: !x.active }) : x; }), k.active ? "Kiosk switched off" : "Kiosk switched on", k.name); } }, k.active ? "Switch off" : "Switch on"),
+        h("button", { class: "btn sm", type: "button", onclick: function(){ openModal("Remove Kiosk", h("p", { class: "muted" }, k.name + ". A device still showing it goes back to the sign-in page."), "Remove kiosk", async function(){ await kioskSave(kiosks().filter(function(x){ return x.id !== k.id; }), "Kiosk removed", k.name); return ""; }); } }, "Remove")); })
+        : h("p", { class: "muted" }, "No kiosks yet."),
+      h("p", { class: "small muted" }, "Switching a kiosk off blanks it on every device that shares this workspace. A browser-only site cannot tie a kiosk to one approved device or lock the tablet itself; use the tablet’s own kiosk or pinned-app mode for that.")),
+    h("section", { class: "card pad col g12" }, h("h2", null, "Kiosk Log"), log.length ? h("div", { class: "tablewrap" }, h("table", { style: "min-width:520px" }, h("tbody", null, log.map(function(e){ return h("tr", null, h("td", { class: "small", style: "white-space:nowrap" }, fmt(e.at)), h("td", null, h("b", null, e.action), h("div", { class: "small muted" }, e.detail)), h("td", { class: "small" }, e.actor === "-" ? "Kiosk" : uname(e.actor))); }))))
+      : h("p", { class: "muted" }, "Nothing has been opened on a kiosk yet."), h("p", { class: "small muted" }, "Every document opened on a kiosk is written to the audit trail.")));
+}
 /* ---------- layered process audits: question sets, schedule, shop-floor mode, completion ---------- */
 var LPA_DAY = 86400000, LPA_TARGET = 95, LPA_EVERY = { day: "Every working day", week: "Every week", month: "Every month" };
 var LPA_DEFAULT_SETS = [
@@ -3142,7 +3212,7 @@ function render(){
   if (!allLoaded()) { app.textContent = ""; app.appendChild(h("div", { class: "center muted" }, storeNote || "Loading the workspace…")); return; }
   var u = me(); if (session.id && (!u || u.active === false)) { session.id = null; saveSession(); u = null; }
   if (!Object.keys(S.users).length) view = viewSetup();
-  else if (!u) view = viewLogin();
+  else if (!u) view = (kioskOn() && viewKiosk()) || viewLogin();
   else {
     var r = route(), ext = isExternal(u), page, cur;
     if (!r || r === "signin") r = homeFor(u);
