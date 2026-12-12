@@ -32,7 +32,7 @@
       <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
     </div>
   </nav>
-  <main class="main acc-dashboards"><div class="page">
+  <main class="main acc-dashboards" data-get="1"><div class="page"><nav class="backbar" aria-label="Back"><a class="btn sm backlink" href="dashboards.html" data-back><span aria-hidden="true">&larr;</span> <span class="backtext">Back to Dashboards</span></a></nav>
 <div class="row between g12"><div class="col g4"><h1>Reports</h1><p class="muted">System reports are protected: nobody can change or delete them. Personal reports belong to the person who made them.</p></div>
   <div class="row g8"><a class="btn linkish" href="dashboards.html">Dashboards</a><a class="btn primary linkish" href="reports~new.html">New report</a></div><div class="kstrip"><h2 class="sr">At a glance</h2>
   <ul class="ktiles"><li><a class="ktile t-" href="reports__owner-all.html"><b>53</b><span>Reports you can open</span></a></li><li><a class="ktile t-info" href="reports__owner-system.html"><b>53</b><span>System reports, protected</span></a></li><li><a class="ktile t-violet" href="not-in-preview.html"><b>0</b><span>Your own reports</span></a></li><li><a class="ktile t-ok" href="dashboards.html"><b>53</b><span>On a dashboard</span></a></li></ul>
@@ -319,5 +319,6 @@
 </section>
 </div></main>
 </div>
+<script src="static/back.js" defer></script>
 </body>
 </html>

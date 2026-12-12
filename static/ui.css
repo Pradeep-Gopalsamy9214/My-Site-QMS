@@ -23,22 +23,22 @@
 .ni-certificates,.acc-certificates{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z M8.6 14L7 22l5-3 5 3-1.6-8'/%3E%3C/svg%3E")}
 .ni-base,.acc-base{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 8v8 M8 12h8'/%3E%3C/svg%3E")}
 .acc-home,.ni-home{--acc:var(--c1);--acc-hi:var(--h1)}
-.acc-inbox,.ni-inbox{--acc:var(--c3);--acc-hi:var(--h3)}
-.acc-notifications,.ni-notifications{--acc:var(--c4);--acc-hi:var(--h4)}
+.acc-inbox,.ni-inbox{--acc:var(--c1);--acc-hi:var(--h1)}
+.acc-notifications,.ni-notifications{--acc:var(--c1);--acc-hi:var(--h1)}
 .acc-records,.ni-records{--acc:var(--c1);--acc-hi:var(--h1)}
-.acc-lpa,.ni-lpa{--acc:var(--c3);--acc-hi:var(--h3)}
-.acc-audits,.ni-audits{--acc:var(--c7);--acc-hi:var(--h7)}
-.acc-dashboards,.ni-dashboards{--acc:var(--c5);--acc-hi:var(--h5)}
-.acc-library,.ni-library{--acc:var(--c6);--acc-hi:var(--h6)}
-.acc-templates,.ni-templates{--acc:var(--c2);--acc-hi:var(--h2)}
-.acc-contacts,.ni-contacts{--acc:var(--c7);--acc-hi:var(--h7)}
-.acc-messages,.ni-messages{--acc:var(--c3);--acc-hi:var(--h3)}
-.acc-admin,.ni-admin{--acc:var(--c8);--acc-hi:var(--h8)}
-.acc-audit,.ni-audit{--acc:var(--c8);--acc-hi:var(--h8)}
-.acc-help,.ni-help{--acc:var(--c6);--acc-hi:var(--h6)}
+.acc-lpa,.ni-lpa{--acc:var(--c1);--acc-hi:var(--h1)}
+.acc-audits,.ni-audits{--acc:var(--c1);--acc-hi:var(--h1)}
+.acc-dashboards,.ni-dashboards{--acc:var(--c1);--acc-hi:var(--h1)}
+.acc-library,.ni-library{--acc:var(--c1);--acc-hi:var(--h1)}
+.acc-templates,.ni-templates{--acc:var(--c1);--acc-hi:var(--h1)}
+.acc-contacts,.ni-contacts{--acc:var(--c1);--acc-hi:var(--h1)}
+.acc-messages,.ni-messages{--acc:var(--c1);--acc-hi:var(--h1)}
+.acc-admin,.ni-admin{--acc:var(--c1);--acc-hi:var(--h1)}
+.acc-audit,.ni-audit{--acc:var(--c1);--acc-hi:var(--h1)}
+.acc-help,.ni-help{--acc:var(--c1);--acc-hi:var(--h1)}
 .acc-account,.ni-account{--acc:var(--c1);--acc-hi:var(--h1)}
-.acc-equipment,.ni-equipment{--acc:var(--c2);--acc-hi:var(--h2)}
-.acc-certificates,.ni-certificates{--acc:var(--c4);--acc-hi:var(--h4)}
+.acc-equipment,.ni-equipment{--acc:var(--c1);--acc-hi:var(--h1)}
+.acc-certificates,.ni-certificates{--acc:var(--c1);--acc-hi:var(--h1)}
 .acc-base,.ni-base{--acc:var(--c1);--acc-hi:var(--h1)}
 
 /* ---------- side navigation ---------- */
@@ -48,24 +48,24 @@
 .navbadge{margin-left:auto}
 
 /* ---------- module banner: the page's first block when it holds the h1 ---------- */
-.page > :first-child:not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1),.pagehead{
+.page > :is(:first-child,.backbar + *):not(.backbar):not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1),.pagehead{
   position:relative;isolation:isolate;overflow:hidden;padding:24px 28px 24px 96px;border-radius:22px;color:#fff;
   background:radial-gradient(55% 140% at 0% 0%,color-mix(in srgb,var(--acc-hi) 30%,transparent),transparent 72%),radial-gradient(45% 110% at 100% 0%,rgba(91,155,213,.30),transparent 70%),var(--banner);
   box-shadow:var(--shadow-2),inset 0 0 0 1px rgba(255,255,255,.08)}
-.page > :first-child:not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1)::before,.pagehead::before{content:"";position:absolute;left:26px;top:24px;width:50px;height:50px;border-radius:15px;z-index:-1;
+.page > :is(:first-child,.backbar + *):not(.backbar):not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1)::before,.pagehead::before{content:"";position:absolute;left:26px;top:24px;width:50px;height:50px;border-radius:15px;z-index:-1;
   background:linear-gradient(145deg,var(--acc-hi),color-mix(in srgb,var(--acc-hi) 55%,#0b1a2c));box-shadow:0 10px 24px -10px var(--acc-hi),inset 0 0 0 1px rgba(255,255,255,.25)}
-.page > :first-child:not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1)::after,.pagehead::after{content:"";position:absolute;left:39px;top:37px;width:24px;height:24px;background:#0b1a2c;
+.page > :is(:first-child,.backbar + *):not(.backbar):not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1)::after,.pagehead::after{content:"";position:absolute;left:39px;top:37px;width:24px;height:24px;background:#0b1a2c;
   -webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
-.page > :first-child:not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1) :is(h1,h2,h3,b),.pagehead :is(h1,h2,h3,b){color:#fff}
-.page > :first-child:not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1) .muted,.pagehead .muted{color:#c6dbee}
-.page > :first-child:not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1) a:not(.btn):not(.ktile),.pagehead a:not(.btn):not(.ktile){color:#cfe4ff}
-.page > :first-child:not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1) .badge.plain,.pagehead .badge.plain{color:#d4e6f5;border-color:rgba(255,255,255,.45)}
-.page > :first-child:not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1) .latetext,.pagehead .latetext{color:#ffd98a}
-.page > :first-child:not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1) h1,.pagehead h1{letter-spacing:-0.015em}
+.page > :is(:first-child,.backbar + *):not(.backbar):not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1) :is(h1,h2,h3,b),.pagehead :is(h1,h2,h3,b){color:#fff}
+.page > :is(:first-child,.backbar + *):not(.backbar):not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1) .muted,.pagehead .muted{color:#c6dbee}
+.page > :is(:first-child,.backbar + *):not(.backbar):not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1) a:not(.btn):not(.ktile),.pagehead a:not(.btn):not(.ktile){color:#cfe4ff}
+.page > :is(:first-child,.backbar + *):not(.backbar):not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1) .badge.plain,.pagehead .badge.plain{color:#d4e6f5;border-color:rgba(255,255,255,.45)}
+.page > :is(:first-child,.backbar + *):not(.backbar):not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1) .latetext,.pagehead .latetext{color:#ffd98a}
+.page > :is(:first-child,.backbar + *):not(.backbar):not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1) h1,.pagehead h1{letter-spacing:-0.015em}
 @media (max-width:640px){
-  .page > :first-child:not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1),.pagehead{padding:76px 18px 20px}
-  .page > :first-child:not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1)::before,.pagehead::before{left:18px;top:18px;width:44px;height:44px}
-  .page > :first-child:not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1)::after,.pagehead::after{left:28px;top:28px}
+  .page > :is(:first-child,.backbar + *):not(.backbar):not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1),.pagehead{padding:76px 18px 20px}
+  .page > :is(:first-child,.backbar + *):not(.backbar):not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1)::before,.pagehead::before{left:18px;top:18px;width:44px;height:44px}
+  .page > :is(:first-child,.backbar + *):not(.backbar):not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1)::after,.pagehead::after{left:28px;top:28px}
 }
 
 /* ---------- KPI strip (inside the banner) ---------- */
@@ -225,24 +225,21 @@ tbody tr:hover{background:color-mix(in srgb,var(--tint) 35%,var(--surface))}
    Text contrast: white sits only on accents mixed toward black (--acc-deep), never on the
    bright --acc-hi; tinted backgrounds stay under 16% accent so body text keeps 4.5:1. */
 .main{--acc-deep:color-mix(in srgb,var(--acc,var(--c1)) 72%,#000);--acc-soft:color-mix(in srgb,var(--acc,var(--c1)) 10%,var(--surface));--acc-wash:color-mix(in srgb,var(--acc,var(--c1)) 7%,var(--bg));
-  background:radial-gradient(900px 460px at 88% -140px,color-mix(in srgb,var(--acc,var(--c1)) 22%,transparent),transparent 70%),
-    radial-gradient(700px 380px at 0% 0%,color-mix(in srgb,var(--c7) 10%,transparent),transparent 70%),
-    radial-gradient(800px 500px at 100% 100%,color-mix(in srgb,var(--c3) 9%,transparent),transparent 70%),var(--bg)}
+  background:radial-gradient(900px 460px at 88% -140px,color-mix(in srgb,var(--acc,var(--c1)) 12%,transparent),transparent 70%),
+    var(--bg)}
 @media (prefers-color-scheme: dark){.main{--acc-deep:color-mix(in srgb,var(--acc,var(--c1)) 48%,#000);--acc-soft:color-mix(in srgb,var(--acc,var(--c1)) 14%,var(--surface))}}
 /* banner: module color into navy, with a second glow so each page reads in its own color */
-.main{--banner:linear-gradient(125deg,color-mix(in srgb,var(--acc,var(--c1)) 30%,#0b1a2c) 0%,color-mix(in srgb,var(--acc,var(--c1)) 55%,#0b1a2c) 55%,color-mix(in srgb,var(--acc,var(--c1)) 68%,#0b1a2c) 100%)}
-.page > :first-child:not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1),.pagehead{
+.main{--banner:linear-gradient(125deg,#0b1a2c 0%,color-mix(in srgb,var(--acc,var(--c1)) 30%,#0b1a2c) 60%,color-mix(in srgb,var(--acc,var(--c1)) 45%,#0b1a2c) 100%)}
+.page > :is(:first-child,.backbar + *):not(.backbar):not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1),.pagehead{
   background:radial-gradient(55% 140% at 0% 0%,color-mix(in srgb,var(--acc-hi) 34%,transparent),transparent 72%),
-    radial-gradient(40% 120% at 100% 0%,color-mix(in srgb,var(--h7) 30%,transparent),transparent 70%),
-    radial-gradient(35% 90% at 80% 100%,color-mix(in srgb,var(--h3) 22%,transparent),transparent 70%),var(--banner)}
+    radial-gradient(40% 120% at 100% 0%,rgba(91,155,213,.22),transparent 70%),var(--banner)}
 /* side navigation: each item glows in its own module color */
 .nav a:hover{background:color-mix(in srgb,var(--acc-hi,#5aa9ff) 14%,transparent)}
 .nav a[aria-current="page"]{background:linear-gradient(90deg,color-mix(in srgb,var(--acc-hi,#5aa9ff) 30%,transparent),color-mix(in srgb,var(--acc-hi,#5aa9ff) 8%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc-hi,#5aa9ff) 35%,transparent),0 10px 24px -14px var(--acc-hi,#5aa9ff)}
 .nav a[aria-current="page"]::before{background:var(--acc-hi,#5aa9ff);box-shadow:0 0 10px var(--acc-hi,#5aa9ff)}
-.side{background:radial-gradient(130% 50% at 0% 0%,rgba(46,117,182,.55),transparent 62%),radial-gradient(90% 40% at 100% 55%,rgba(103,65,217,.28),transparent 65%),radial-gradient(110% 45% at 0% 100%,rgba(0,184,148,.24),transparent 60%),#0b1a2c}
+.side{background:radial-gradient(130% 50% at 0% 0%,rgba(46,117,182,.45),transparent 62%),#0b1a2c}
 /* cards: an accent cap and a soft tint behind headings */
 .page .card{border-top:3px solid var(--acc,var(--c1))}
-.page .card:nth-of-type(4n+2){border-top-color:var(--c3)} .page .card:nth-of-type(4n+3){border-top-color:var(--c7)} .page .card:nth-of-type(4n+4){border-top-color:var(--c2)}
 .card > h2.pad.lineb{background:linear-gradient(90deg,var(--acc-soft),var(--surface) 70%);border-radius:var(--radius) var(--radius) 0 0}
 /* tables: tinted header, banded rows */
 th{background:var(--acc-soft,var(--tint));color:var(--text)}
@@ -257,12 +254,10 @@ tbody tr:hover{background:color-mix(in srgb,var(--acc,var(--c1)) 11%,var(--surfa
 .main .card a:not(.btn):not(.ktile):hover{color:var(--acc-deep)}
 /* headings in content get a small color marker */
 .page > section > h2:first-child,.page > .row > h2:first-child{display:flex;align-items:center;gap:10px}
-.page > section > h2:first-child::before,.page > .row > h2:first-child::before{content:"";width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--acc,var(--c1)),var(--c7))}
-/* nav item colors */
-.nav a:has(.ni-home){--acc-hi:var(--h1)}.nav a:has(.ni-inbox){--acc-hi:var(--h3)}.nav a:has(.ni-notifications){--acc-hi:var(--h4)}.nav a:has(.ni-records){--acc-hi:var(--h1)}.nav a:has(.ni-lpa){--acc-hi:var(--h3)}.nav a:has(.ni-audits){--acc-hi:var(--h7)}.nav a:has(.ni-dashboards){--acc-hi:var(--h5)}.nav a:has(.ni-library){--acc-hi:var(--h6)}.nav a:has(.ni-templates){--acc-hi:var(--h2)}.nav a:has(.ni-contacts){--acc-hi:var(--h7)}.nav a:has(.ni-messages){--acc-hi:var(--h3)}.nav a:has(.ni-admin){--acc-hi:var(--h8)}.nav a:has(.ni-audit){--acc-hi:var(--h8)}.nav a:has(.ni-help){--acc-hi:var(--h6)}.nav a:has(.ni-account){--acc-hi:var(--h1)}.nav a:has(.ni-equipment){--acc-hi:var(--h2)}.nav a:has(.ni-certificates){--acc-hi:var(--h4)}.nav a:has(.ni-base){--acc-hi:var(--h1)}
+.page > section > h2:first-child::before,.page > .row > h2:first-child::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--acc,var(--c1))}
 /* the main button on a colored banner is bright with dark text, so it stands out */
-.page > :first-child:has(> h1, > div > h1, > .row > h1) .btn.primary,.pagehead .btn.primary{background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--acc-hi) 35%,#fff));border-color:transparent;color:#0b1a2c;box-shadow:0 10px 24px -12px var(--acc-hi)}
-.page > :first-child:has(> h1, > div > h1, > .row > h1) .btn.primary:hover,.pagehead .btn.primary:hover{background:#fff}
+.page > :is(:first-child,.backbar + *):not(.backbar):has(> h1, > div > h1, > .row > h1) .btn.primary,.pagehead .btn.primary{background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--acc-hi) 35%,#fff));border-color:transparent;color:#0b1a2c;box-shadow:0 10px 24px -12px var(--acc-hi)}
+.page > :is(:first-child,.backbar + *):not(.backbar):has(> h1, > div > h1, > .row > h1) .btn.primary:hover,.pagehead .btn.primary:hover{background:#fff}
 /* library rows: give the title and details room before the badges */
 .docmain > .grow{flex:1 1 340px;min-width:0}
 /* chosen tab colors (Account > Tab colors, Admin > Appearance): palette numbers only */
@@ -281,3 +276,47 @@ tbody tr:hover{background:color-mix(in srgb,var(--acc,var(--c1)) 11%,var(--surfa
 .palkey{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;margin:0;padding:0}
 .palkey li{display:inline-flex;align-items:center;gap:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Back link at the top of every page */
+.backbar{display:flex;margin-bottom:-8px}
+.backlink{display:inline-flex;align-items:center;gap:6px;min-height:36px;text-decoration:none;color:var(--text);background:var(--surface);border-color:var(--line)}
+.backlink:hover{border-color:var(--acc,var(--c1));background:var(--acc-soft,var(--tint))}
+/* the side menu scrolls on its own when it is taller than the window */
+@media (min-width:820px){
+  .shell{flex-wrap:nowrap}
+  .side{position:sticky;top:0;height:100vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+  .side::-webkit-scrollbar{width:8px} .side::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:8px}
+}
+/* audit trail chain actions sit side by side at their natural width */
+.chainacts{align-items:center;flex-wrap:wrap}
+.chainacts .btn{width:auto}
+/* glossy buttons: soft vertical gradient, a light sheen on top, rounded, soft shadow.
+   Text sits on the darker middle of the gradient, so contrast stays above 4.5:1. */
+.btn{border-radius:12px;background:linear-gradient(180deg,#ffffff 0%,#f3f6fa 55%,#e7edf4 100%);border-color:rgba(18,38,61,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(8,24,44,.10),0 4px 10px -6px rgba(8,24,44,.25)}
+.main .btn:not(.primary):hover,.btn:hover{background:linear-gradient(180deg,#ffffff 0%,#eef3f9 55%,#e1e9f2 100%);border-color:var(--acc,var(--c1));box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(8,24,44,.12),0 8px 16px -8px rgba(8,24,44,.3)}
+.btn:active{transform:translateY(0);box-shadow:inset 0 2px 4px rgba(8,24,44,.18)}
+.btn.primary,.main .btn.primary{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--acc-deep,#22497a) 80%,#000);color:#fff;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--acc-deep,#22497a) 70%,#fff) 0%,var(--acc-deep,#22497a) 52%,color-mix(in srgb,var(--acc-deep,#22497a) 82%,#000) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.2),0 6px 14px -6px color-mix(in srgb,var(--acc,var(--c1)) 70%,transparent)}
+.btn.primary::after{content:"";position:absolute;left:1px;right:1px;top:1px;height:48%;border-radius:11px 11px 40% 40%/11px 11px 10px 10px;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.06));pointer-events:none}
+.btn.primary:hover,.main .btn.primary:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--acc-deep,#22497a) 62%,#fff) 0%,color-mix(in srgb,var(--acc-deep,#22497a) 92%,#fff) 52%,color-mix(in srgb,var(--acc-deep,#22497a) 78%,#000) 100%)}
+.btn.sm{border-radius:10px} .btn.sm.primary::after{border-radius:9px 9px 40% 40%/9px 9px 8px 8px}
+@media (prefers-color-scheme: dark){
+  .btn{background:linear-gradient(180deg,#26344a 0%,#1c283a 55%,#162131 100%);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 2px rgba(0,0,0,.4)}
+  .main .btn:not(.primary):hover,.btn:hover{background:linear-gradient(180deg,#2d3e57 0%,#22314a 55%,#1b283b 100%)}
+}
+/* buttons on dark panels (audit chain, banners) keep a dark glass look with white text */
+.chain .btn,.main .chain .btn:not(.primary):hover{color:#fff;border-color:rgba(255,255,255,.35);
+  background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.04) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 10px -6px rgba(0,0,0,.5)}
+.main .chain .btn:not(.primary):hover{background:linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,.12) 50%,rgba(255,255,255,.06) 100%)}
+/* glossy side menu: every item is a soft glass pill; hover and the current page shine more, all in the site color */
+.nav a{border:1px solid transparent;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01))}
+.nav a:hover{border-color:rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.06) 50%,rgba(255,255,255,.03) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.nav a[aria-current="page"]{border-color:color-mix(in srgb,var(--acc-hi,#5aa9ff) 45%,transparent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--acc-hi,#5aa9ff) 42%,transparent) 0%,color-mix(in srgb,var(--acc-hi,#5aa9ff) 22%,transparent) 50%,color-mix(in srgb,var(--acc-hi,#5aa9ff) 12%,transparent) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -12px var(--acc-hi,#5aa9ff)}
+/* tabs and chips get the same gloss as buttons */
+.chip{background:linear-gradient(180deg,#fff 0%,#f1f5f9 100%);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(8,24,44,.1)}
+.main .chip[aria-pressed="true"],.main .chip[aria-current="true"]{background:linear-gradient(180deg,color-mix(in srgb,var(--acc-deep,#22497a) 70%,#fff) 0%,var(--acc-deep,#22497a) 52%,color-mix(in srgb,var(--acc-deep,#22497a) 82%,#000) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 10px -6px var(--acc,var(--c1))}
+@media (prefers-color-scheme: dark){.chip{background:linear-gradient(180deg,#26344a,#1a2638);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}}
+.pvbtn{margin-left:8px;vertical-align:middle;min-height:32px}
