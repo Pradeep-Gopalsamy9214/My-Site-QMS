@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="static/launch.css">
 <link rel="stylesheet" href="static/sso.css">
 <link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/strips_c.css">
 <link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
 <body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
 <div class="shell">
@@ -33,7 +34,11 @@
   </nav>
   <main class="main acc-library"><div class="page">
 <div class="col g4"><div class="small muted"><a href="library.html">Library</a> / <a href="library~doc~DOC-0019.html">DOC-0019</a></div><h1>Assign Acknowledgement or Training</h1>
-  <p class="muted">DOC-0019 revision A, PFMEA Template.</p></div>
+  <p class="muted">DOC-0019 revision A, PFMEA Template.</p><div class="kstrip"><h2 class="sr">At a glance</h2>
+  <ul class="ktiles"><li><div class="ktile t-info"><b>0</b><span>Assignments for this document</span></div></li><li><div class="ktile t-"><b>0</b><span>People assigned</span></div></li><li><div class="ktile t-ok"><b>0</b><span>People done</span></div></li><li><div class="ktile t-ok"><b>0</b><span>People overdue</span></div></li></ul>
+  <div class="kviz"><figure class="kfig"><figcaption>By status</figcaption><div class="kdonut"><svg viewBox="0 0 88 88" width="88" height="88" role="img" aria-label="People assigned by status: none yet."><circle cx="44" cy="44" r="34" fill="none" stroke-width="12" class="ktrack"/><text x="44" y="46" text-anchor="middle" class="knum">0</text><text x="44" y="60" text-anchor="middle" class="ksub">people</text></svg><ul class="klegend"><li><i class="kc6" aria-hidden="true"></i><span>Done</span><b>0</b></li><li><i class="kc1" aria-hidden="true"></i><span>Open</span><b>0</b></li><li><i class="kc8" aria-hidden="true"></i><span>Overdue</span><b>0</b></li></ul></div></figure><figure class="kfig"><figcaption>Done</figcaption><div class="kring"><svg viewBox="0 0 88 88" width="88" height="88" role="img" aria-label="People done: no data yet"><circle cx="44" cy="44" r="34" fill="none" stroke-width="10" class="ktrack"/><text x="44" y="48" text-anchor="middle" class="knum">—</text></svg><p class="ksubp">0 people done</p></div></figure><figure class="kfig"><figcaption>By kind</figcaption><ul class="kbars" aria-label="People assigned by kind"><li class="kempty">None yet</li></ul></figure></div>
+  
+</div></div>
 <form class="card pad col g12 narrowpage" method="post" action="not-in-preview.html">
   <fieldset class="col g8 accessbox"><legend class="small">What they must do</legend>
     <label class="row g8"><input type="radio" name="kind" value="ack" checked> <span><b>Acknowledgement</b>. Read the document and confirm it in the library.</span></label>

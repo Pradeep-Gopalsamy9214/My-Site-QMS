@@ -1,0 +1,13 @@
+/* KPI strip on a light page (the printable systems audit report). The banner
+   strip in ui.css is drawn for a dark banner; here text and tracks follow the page. */
+.klight .kstrip{margin:4px 0 8px}
+.klight .ktile{background:var(--surface);border-color:var(--border);color:var(--text);-webkit-backdrop-filter:none;backdrop-filter:none}
+.klight .ktile b,.klight .ktile.t-warn b,.klight .ktile.t-err b,.klight .klegend b,.klight .kbars b{color:var(--text)}
+.klight .ktile span,.klight .kfig figcaption,.klight .klegend li,.klight .klegend a,.klight .kbars li,.klight .kbars a,.klight .ksubp,.klight .kempty{color:var(--muted)}
+.klight .knum{fill:var(--text)} .klight .ksub{fill:var(--muted)}
+.klight .kfig{background:var(--surface);border-color:var(--border)}
+.klight .ktrack{stroke:var(--line)} .klight .ktrackf{fill:var(--line)} .klight .ktick{stroke:var(--text)}
+.klight .kc1{--k:var(--c1)} .klight .kc2{--k:var(--c2)} .klight .kc3{--k:var(--c3)} .klight .kc4{--k:var(--c4)}
+.klight .kc5{--k:var(--c5)} .klight .kc6{--k:var(--c6)} .klight .kc7{--k:var(--c7)} .klight .kc8{--k:var(--c8)}
+.klight .kcn{--k:var(--muted)} .klight .kc-good{--k:var(--c3)} .klight .kc-low{--k:var(--c4)}
+@media print{.klight .kfig,.klight .ktile{break-inside:avoid;background:#fff}}

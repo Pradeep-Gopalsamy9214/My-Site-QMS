@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="static/launch.css">
 <link rel="stylesheet" href="static/sso.css">
 <link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/strips_c.css">
 <link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
 <body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
 <div class="shell">
@@ -32,7 +33,11 @@
     </div>
   </nav>
   <main class="main acc-admin"><div class="page">
-<div class="col g4"><h1>Admin</h1><p class="muted">Accounts, plants, approval routes, processes, security and the audit trail.</p></div>
+<div class="col g4"><h1>Admin</h1><p class="muted">Accounts, plants, approval routes, processes, security and the audit trail.</p><div class="kstrip"><h2 class="sr">At a glance</h2>
+  <ul class="ktiles"><li><div class="ktile t-violet"><b>0</b><span>Access from role packages</span></div></li><li><div class="ktile t-info"><b>5</b><span>Access from role only</span></div></li><li><div class="ktile t-"><b>0</b><span>Deactivated</span></div></li></ul>
+  <div class="kviz"><figure class="kfig"><figcaption>Where access comes from</figcaption><div class="kdonut"><svg viewBox="0 0 88 88" width="88" height="88" role="img" aria-label="Active accounts by source of access: Role packages 0, Role and switches only 5."><circle cx="44" cy="44" r="34" fill="none" stroke-width="12" class="ktrack"/><circle cx="44" cy="44" r="34" fill="none" stroke-width="12" class="karc kcn" stroke-dasharray="213.63 0.00" stroke-dashoffset="-0.00" transform="rotate(-90 44 44)"/><text x="44" y="46" text-anchor="middle" class="knum">5</text><text x="44" y="60" text-anchor="middle" class="ksub">active</text></svg><ul class="klegend"><li><i class="kc7" aria-hidden="true"></i><span>Role packages</span><b>0</b></li><li><i class="kcn" aria-hidden="true"></i><span>Role and switches only</span><b>5</b></li></ul></div></figure><figure class="kfig"><figcaption>Active people per package</figcaption><ul class="kbars" aria-label="Active people per package"><li class="kempty">None yet</li></ul></figure><figure class="kfig"><figcaption>Active accounts by role</figcaption><div class="kdonut"><svg viewBox="0 0 88 88" width="88" height="88" role="img" aria-label="Active accounts by role: Super admin 1, Admin 0, Member 4, Read only 0, External supplier 0."><circle cx="44" cy="44" r="34" fill="none" stroke-width="12" class="ktrack"/><circle cx="44" cy="44" r="34" fill="none" stroke-width="12" class="karc kc7" stroke-dasharray="41.23 172.40" stroke-dashoffset="-0.00" transform="rotate(-90 44 44)"/><circle cx="44" cy="44" r="34" fill="none" stroke-width="12" class="karc kc6" stroke-dasharray="169.40 44.23" stroke-dashoffset="-42.73" transform="rotate(-90 44 44)"/><text x="44" y="46" text-anchor="middle" class="knum">5</text><text x="44" y="60" text-anchor="middle" class="ksub">active</text></svg><ul class="klegend"><li><i class="kc7" aria-hidden="true"></i><span>Super admin</span><b>1</b></li><li><i class="kc1" aria-hidden="true"></i><span>Admin</span><b>0</b></li><li><i class="kc6" aria-hidden="true"></i><span>Member</span><b>4</b></li><li><i class="kc4" aria-hidden="true"></i><span>Read only</span><b>0</b></li><li><i class="kc5" aria-hidden="true"></i><span>External supplier</span><b>0</b></li></ul></div></figure></div>
+  
+</div></div>
 <nav class="row g8 admintabs" aria-label="Admin sections">
   <a class="btn sm linkish" href="admin~users.html">Users and Roles</a>
   <a class="btn sm linkish" href="admin~plants.html">Plants and Categories</a>
@@ -48,6 +53,7 @@
   <a class="btn sm linkish" href="not-in-preview.html">Kiosks</a>
   <a class="btn sm linkish" href="admin~delegations.html">Delegations</a>
   <a class="btn sm linkish" href="admin~reminders.html">Reminders</a>
+  <a class="btn sm linkish" href="admin~appearance.html">Appearance</a>
   <a class="btn sm linkish" href="admin~review-intervals.html">Review Intervals</a>
   <a class="btn sm linkish" href="lpa~admin.html">LPA</a>
   <a class="btn sm linkish" href="admin~audit.html">Audit Trail</a>

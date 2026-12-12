@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="static/launch.css">
 <link rel="stylesheet" href="static/sso.css">
 <link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/strips_c.css">
 <link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
 <body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
 <div class="shell">
@@ -33,7 +34,11 @@
   </nav>
   <main class="main acc-dashboards"><div class="page">
 <div class="col g4"><div class="small muted"><a href="dashboards.html">Dashboards</a> / Report</div><h1>Cost of Poor Quality</h1>
-  <p class="muted">Nonconformance reports with costs, by the month they were opened and by plant. Total $2,561.75. Only reports you can open are counted.</p></div>
+  <p class="muted">Nonconformance reports with costs, by the month they were opened and by plant. Total $2,561.75. Only reports you can open are counted.</p><div class="kstrip"><h2 class="sr">At a glance</h2>
+  <ul class="ktiles"><li><div class="ktile t-warn"><b>$2,561.75</b><span>Total cost of poor quality</span></div></li><li><div class="ktile t-info"><b>4</b><span>Nonconformance reports with costs</span></div></li><li><div class="ktile t-violet"><b>$640.43</b><span>Average per report</span></div></li><li><div class="ktile t-"><b>3</b><span>Plants with costs</span></div></li></ul>
+  <div class="kviz"><figure class="kfig"><figcaption>Cost by plant</figcaption><ul class="kbars" aria-label="Cost of poor quality by plant"><li><span class="kbl">S8, Sample site 8</span><b>$1,349.75</b><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" rx="3" class="ktrackf"/><rect width="100.0" height="6" rx="3" class="kc8"/></svg></li><li><span class="kbl">S23, Sample site 23</span><b>$634.00</b><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" rx="3" class="ktrackf"/><rect width="47.0" height="6" rx="3" class="kc8"/></svg></li><li><span class="kbl">S11, Sample site 11</span><b>$578.00</b><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" rx="3" class="ktrackf"/><rect width="42.8" height="6" rx="3" class="kc8"/></svg></li></ul></figure><figure class="kfig"><figcaption>Cost by month, latest first</figcaption><ul class="kbars" aria-label="Cost of poor quality by month, the latest six"><li><span class="kbl">2026-10</span><b>$963.00</b><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" rx="3" class="ktrackf"/><rect width="60.2" height="6" rx="3" class="kc4"/></svg></li><li><span class="kbl">2026-07</span><b>$1,598.75</b><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" rx="3" class="ktrackf"/><rect width="100.0" height="6" rx="3" class="kc4"/></svg></li></ul></figure></div>
+  
+</div></div>
 <section class="card">
   
   <div class="row pad"><span class="grow"></span><a class="btn linkish" href="not-in-preview.html" download>Download CSV</a></div>

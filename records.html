@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="static/launch.css">
 <link rel="stylesheet" href="static/sso.css">
 <link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/strips_c.css">
 <link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
 <body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
 <div class="shell">
@@ -41,19 +42,19 @@
 </div></div>
 <form class="row g12 recfilter" method="get" action="not-in-preview.html">
   <input type="hidden" name="sort" value="new">
-  
+  <input type="hidden" name="mine" value="1">
   <select class="input procsel" name="proc" aria-label="Process"><option value="all" selected>Every process</option><option value="APQP">APQP</option><option value="AUD">Audit</option><option value="CAL">Calibration Record</option><option value="CC">Change Control</option><option value="CAPA">Corrective Action Request (CAR)</option><option value="CMP">Customer Complaint</option><option value="CQ">Customer Quote</option><option value="DCR">Document Change Request</option><option value="ENV">Environmental Incident</option><option value="HD">Helpdesk</option><option value="LPA">Layered Process Audit (LPA)</option><option value="AST">Measuring Equipment &#38; Fixtures</option><option value="NCR">Nonconformance Report</option><option value="RFQ">Request for Quote (RFQ)</option><option value="SUP">Supplier</option><option value="SA">Supplier Assessment</option><option value="PPAP">Supplier PPAP</option><option value="TRN">Training</option></select>
   <input class="input searchbox" type="search" name="q" value="" placeholder="Search number, title or text" aria-label="Search records">
   <div class="chips"><button class="chip" type="submit" name="f" value="Open" aria-pressed="false">Open</button><button class="chip" type="submit" name="f" value="Overdue" aria-pressed="false">Overdue</button><button class="chip" type="submit" name="f" value="Week" aria-pressed="true">Due this week</button><button class="chip" type="submit" name="f" value="Mine" aria-pressed="false">Mine</button><button class="chip" type="submit" name="f" value="Starred" aria-pressed="false">Starred</button><button class="chip" type="submit" name="f" value="Closed" aria-pressed="false">Closed</button><button class="chip" type="submit" name="f" value="All" aria-pressed="false">All</button></div>
   <label class="row g8 small"><input type="checkbox" name="cancelled" value="1"> Show cancelled</label>
   <button class="btn sm" type="submit">Apply</button>
-  <span class="muted">22 records</span>
+  <span class="muted">13 records</span>
   <a class="btn sm linkish" href="not-in-preview.html">Reset filters</a>
 </form>
-
-<div class="row between g8"><nav class="row g8 recsort" aria-label="Sort records"><span class="muted small">Sort by</span><a class="chip linkish" href="not-in-preview.html" aria-current="true">Newest</a><a class="chip linkish" href="records__f-Week-.html#38;sort=old">Oldest</a><a class="chip linkish" href="records__f-Week-.html#38;sort=due">Due date</a><a class="chip linkish" href="records__f-Week-.html#38;sort=num">Number</a><a class="chip linkish" href="records__f-Week-.html#38;sort=title">Title</a></nav>
+<p class="note">Showing only records you own. <a href="not-in-preview.html">Show everyone's</a></p>
+<div class="row between g8"><nav class="row g8 recsort" aria-label="Sort records"><span class="muted small">Sort by</span><a class="chip linkish" href="records__f-Week-.html#38;mine=1" aria-current="true">Newest</a><a class="chip linkish" href="records__f-Week-.html#38;mine=1&">Oldest</a><a class="chip linkish" href="records__f-Week-.html#38;mine=1&">Due date</a><a class="chip linkish" href="records__f-Week-.html#38;mine=1&">Number</a><a class="chip linkish" href="records__f-Week-.html#38;mine=1&">Title</a></nav>
   <div class="row g8"><a class="btn sm linkish" href="records~columns.html">Columns</a>
-  <form method="post" action="not-in-preview.html"><input type="hidden" name="kind" value="filter"><input type="hidden" name="ref" value="/records?f=Week"><input type="hidden" name="label" value="Records, due this week"><button class="btn sm" type="submit">Save this filter to my home</button></form></div></div>
+  <form method="post" action="not-in-preview.html"><input type="hidden" name="kind" value="filter"><input type="hidden" name="ref" value="/records?f=Week&#38;mine=1"><input type="hidden" name="label" value="Records, mine, due this week"><button class="btn sm" type="submit">Save this filter to my home</button></form></div></div>
 <section class="card reclist-table">
   
   <div class="tablewrap"><table><thead><tr><th scope="col">Number</th><th scope="col">Title</th><th scope="col">Process</th><th scope="col">Plant</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col">Due date</th><th scope="col">Next action</th></tr></thead>
@@ -66,20 +67,11 @@
     <td>Masking fixture MF-12</td><td>Measuring Equipment &#38; Fixtures</td><td>S23, Sample site 23</td><td>Demo Admin</td><td><span class="badge open">Open</span></td><td>2026-12-19</td><td>New</td></tr><tr><td class="nowrap"><a href="records~AST-0005.html">AST-0005</a></td>
     <td>Paint mixing scale SC-3</td><td>Measuring Equipment &#38; Fixtures</td><td>S5, Sample site 5</td><td>Demo Admin</td><td><span class="badge open">Open</span></td><td>2026-12-19</td><td>New</td></tr><tr><td class="nowrap"><a href="records~AST-0004.html">AST-0004</a></td>
     <td>Oven temperature recorder TR-7</td><td>Measuring Equipment &#38; Fixtures</td><td>S1005, Sample site 1005</td><td>Demo Admin</td><td><span class="badge open">Open</span></td><td>2026-12-19</td><td>New</td></tr><tr><td class="nowrap"><a href="records~AST-0003.html">AST-0003</a></td>
-    <td>Film thickness gauge FT-101</td><td>Measuring Equipment &#38; Fixtures</td><td>S5, Sample site 5</td><td>Demo Admin</td><td><span class="badge open">Open</span></td><td>2026-12-19</td><td>New</td></tr><tr><td class="nowrap"><a href="records~CAPA-0008.html">CAPA-0008</a></td>
-    <td>Wrong rack label at packing</td><td>Corrective Action Request (CAR)</td><td>S1005, Sample site 1005</td><td>Daniel Okoye</td><td><span class="badge open">Open</span></td><td>2026-12-15</td><td>Correct it</td></tr><tr><td class="nowrap"><a href="records~AST-0002.html">AST-0002</a></td>
-    <td>Cure oven 2 temperature recorder</td><td>Measuring Equipment &#38; Fixtures</td><td>S11, Sample site 11</td><td>Tom Becker</td><td><span class="badge open">Open</span></td><td>2026-12-16</td><td>In service</td></tr><tr><td class="nowrap"><a href="records~CAPA-0006.html">CAPA-0006</a></td>
-    <td>Low film thickness on brackets</td><td>Corrective Action Request (CAR)</td><td>S23, Sample site 23</td><td>Demo Admin</td><td><span class="badge open">Open</span></td><td>2026-12-18</td><td>Root cause</td></tr><tr><td class="nowrap"><a href="records~CAPA-0002.html">CAPA-0002</a></td>
-    <td>Chipped coating on delivery</td><td>Corrective Action Request (CAR)</td><td>S1005, Sample site 1005</td><td>Priya Raman</td><td><span class="badge open">Open</span></td><td>2026-12-13</td><td>D4 Root cause analysis</td></tr><tr><td class="nowrap"><a href="records~CMP-0002.html">CMP-0002</a></td>
-    <td>Late certificate of analysis</td><td>Customer Complaint</td><td>S40, Sample site 40</td><td>Priya Raman</td><td><span class="badge open">Open</span></td><td>2026-12-13</td><td>Reply to the customer</td></tr><tr><td class="nowrap"><a href="records~CC-0001.html">CC-0001</a></td>
+    <td>Film thickness gauge FT-101</td><td>Measuring Equipment &#38; Fixtures</td><td>S5, Sample site 5</td><td>Demo Admin</td><td><span class="badge open">Open</span></td><td>2026-12-19</td><td>New</td></tr><tr><td class="nowrap"><a href="records~CAPA-0006.html">CAPA-0006</a></td>
+    <td>Low film thickness on brackets</td><td>Corrective Action Request (CAR)</td><td>S23, Sample site 23</td><td>Demo Admin</td><td><span class="badge open">Open</span></td><td>2026-12-18</td><td>Root cause</td></tr><tr><td class="nowrap"><a href="records~CC-0001.html">CC-0001</a></td>
     <td>Switch to a low-cure powder</td><td>Change Control</td><td>S11, Sample site 11</td><td>Demo Admin</td><td><span class="badge open">Open</span></td><td>2026-12-18</td><td>Change approved</td></tr><tr><td class="nowrap"><a href="records~CAPA-0001.html">CAPA-0001</a></td>
     <td>Adhesion failure after cure</td><td>Corrective Action Request (CAR)</td><td>S5, Sample site 5</td><td>Demo Admin</td><td><span class="badge open">Open</span></td><td>2026-12-16</td><td>D6 Implement and validate the actions</td></tr><tr><td class="nowrap"><a href="records~CMP-0001.html">CMP-0001</a></td>
-    <td>Chipped coating on delivery</td><td>Customer Complaint</td><td>S11, Sample site 11</td><td>Demo Admin</td><td><span class="badge open">Open</span></td><td>2026-12-16</td><td>Investigate</td></tr><tr><td class="nowrap"><a href="records~NCR-0002.html">NCR-0002</a></td>
-    <td>Contamination in clear coat</td><td>Nonconformance Report</td><td>S23, Sample site 23</td><td>Daniel Okoye</td><td><span class="badge open">Open</span></td><td>2026-12-18</td><td>Close the report</td></tr><tr><td class="nowrap"><a href="records~DCR-0002.html">DCR-0002</a></td>
-    <td>Revise inspection form</td><td>Document Change Request</td><td>S11, Sample site 11</td><td>Tom Becker</td><td><span class="badge open">Open</span></td><td>2026-12-13</td><td>Describe the change</td></tr><tr><td class="nowrap"><a href="records~DCR-0001.html">DCR-0001</a></td>
-    <td>Update cure schedule</td><td>Document Change Request</td><td>S11, Sample site 11</td><td>Daniel Okoye</td><td><span class="badge open">Open</span></td><td>2026-12-14</td><td>Implement the change</td></tr><tr><td class="nowrap"><a href="records~NCR-0003.html">NCR-0003</a></td>
-    <td>Color mismatch</td><td>Nonconformance Report</td><td>S11, Sample site 11</td><td>Priya Raman</td><td><span class="badge open">Open</span></td><td>2026-12-18</td><td>Describe the nonconformance</td></tr><tr><td class="nowrap"><a href="records~NCR-0004.html">NCR-0004</a></td>
-    <td>Adhesion test failure on lot 4471</td><td>Nonconformance Report</td><td>S8, Sample site 8</td><td>Tom Becker</td><td><span class="badge open">Open</span></td><td>2026-12-19</td><td>Propose a disposition</td></tr></tbody></table></div>
+    <td>Chipped coating on delivery</td><td>Customer Complaint</td><td>S11, Sample site 11</td><td>Demo Admin</td><td><span class="badge open">Open</span></td><td>2026-12-16</td><td>Investigate</td></tr></tbody></table></div>
 </section>
 
 

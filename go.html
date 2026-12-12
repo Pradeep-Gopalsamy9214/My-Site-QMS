@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="static/launch.css">
 <link rel="stylesheet" href="static/sso.css">
 <link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/strips_c.css">
 <link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
 <body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
 <div class="shell">
@@ -32,7 +33,11 @@
     </div>
   </nav>
   <main class="main acc-base"><div class="page">
-<div class="col g4"><h1>Search or Start Anything</h1><p class="muted">Search pages, records, documents and reports, or start a process. Press Ctrl+K on any page that has a search box to come here.</p></div>
+<div class="col g4"><h1>Search or Start Anything</h1><p class="muted">Search pages, records, documents and reports, or start a process. Press Ctrl+K on any page that has a search box to come here.</p><div class="kstrip"><h2 class="sr">At a glance</h2>
+  <ul class="ktiles"><li><div class="ktile t-"><b>17</b><span>Pages you can open</span></div></li><li><div class="ktile t-info"><b>19</b><span>Things you can start</span></div></li></ul>
+  <div class="kviz"><figure class="kfig"><figcaption>What you can do here</figcaption><ul class="kbars" aria-label="What you can do here"><li><span class="kbl">Start</span><b>19</b><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" rx="3" class="ktrackf"/><rect width="100.0" height="6" rx="3" class="kc3"/></svg></li><li><span class="kbl">Go to</span><b>17</b><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" rx="3" class="ktrackf"/><rect width="89.5" height="6" rx="3" class="kc3"/></svg></li></ul></figure></div>
+  
+</div></div>
 <section class="pal pal-page" aria-label="Search or start anything">
   <form method="get" action="not-in-preview.html" role="search"><input id="pal-in" class="pal-in" type="search" name="q" value="" maxlength="100" placeholder="Search pages, records, documents and reports, or start a process" aria-label="Search or start anything" autocomplete="off" spellcheck="false" autofocus></form>
   <div class="pal-list" id="pal-list" aria-label="Results">

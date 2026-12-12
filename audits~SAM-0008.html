@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="static/launch.css">
 <link rel="stylesheet" href="static/sso.css">
 <link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/strips_c.css">
 <link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
 <body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
 <div class="shell">
@@ -34,7 +35,12 @@
   <main class="main acc-audits"><div class="page">
 <div class="col g4"><div class="small muted"><a href="audits.html">Systems audits</a></div>
   <h1>SAM-0008 IATF 16949 re-registration audit</h1>
-  <div class="row g8"><span class="badge plain">Planned</span><span class="sam-stage sam-st-rr">Re-registration</span></div></div>
+  <div class="row g8"><span class="badge plain">Planned</span><span class="sam-stage sam-st-rr">Re-registration</span></div>
+  <div class="kstrip"><h2 class="sr">At a glance</h2>
+  <ul class="ktiles"><li><div class="ktile t-info"><b>1 of 4</b><span>Stage of the audit</span></div></li><li><div class="ktile t-ok"><b>419</b><span>Days until it starts</span></div></li><li><div class="ktile t-ok"><b>0</b><span>Open CARs</span></div></li><li><div class="ktile t-violet"><b>0</b><span>Findings</span></div></li></ul>
+  <div class="kviz"><figure class="kfig"><figcaption>Progress</figcaption><div class="kring"><svg viewBox="0 0 88 88" width="88" height="88" role="img" aria-label="Audit progress: 25%, 1 of 4 stages"><circle cx="44" cy="44" r="34" fill="none" stroke-width="10" class="ktrack"/><circle cx="44" cy="44" r="34" fill="none" stroke-width="10" stroke-linecap="round" class="karc kc1" stroke-dasharray="53.41 160.22" transform="rotate(-90 44 44)"/><text x="44" y="48" text-anchor="middle" class="knum">25%</text></svg><p class="ksubp">1 of 4 stages</p></div></figure><figure class="kfig"><figcaption>Linked CARs</figcaption><div class="kdonut"><svg viewBox="0 0 88 88" width="88" height="88" role="img" aria-label="Linked CARs: none yet."><circle cx="44" cy="44" r="34" fill="none" stroke-width="12" class="ktrack"/><text x="44" y="46" text-anchor="middle" class="knum">0</text><text x="44" y="60" text-anchor="middle" class="ksub">CARs</text></svg><ul class="klegend"><li><i class="kc4" aria-hidden="true"></i><span>Open</span><b>0</b></li><li><i class="kc6" aria-hidden="true"></i><span>Closed</span><b>0</b></li></ul></div></figure><figure class="kfig"><figcaption>Findings and files</figcaption><ul class="kbars" aria-label="Findings and files"><li><span class="kbl">Minor findings</span><b>0</b><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" rx="3" class="ktrackf"/><rect width="0.0" height="6" rx="3" class="kc4"/></svg></li><li><span class="kbl">Major findings</span><b>0</b><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" rx="3" class="ktrackf"/><rect width="0.0" height="6" rx="3" class="kc8"/></svg></li><li><span class="kbl">Files attached</span><b>0</b><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" rx="3" class="ktrackf"/><rect width="0.0" height="6" rx="3" class="kc3"/></svg></li></ul></figure></div>
+  
+</div></div>
 
 
 
@@ -56,7 +62,7 @@
       <div class="field"><label for="cr">Reason</label><input class="input" id="cr" name="reason" maxlength="300" required></div><div><button class="btn sm primary" type="submit">Cancel the audit</button></div></form></details>
   
 </section>
-<section class="card pad col g12"><h2>Corrective Actions (CARs)</h2>
+<section class="card pad col g12"><h2 id="cars">Corrective Actions (CARs)</h2>
   <p class="muted">No CARs yet.</p>
   <form class="col g8 accessbox" method="post" action="not-in-preview.html"><h3>Create a CAR From This Audit</h3>
     <div class="field"><label for="ct">Finding</label><input class="input" id="ct" name="title" maxlength="120" required></div>

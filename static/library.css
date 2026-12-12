@@ -21,7 +21,7 @@
 .verrow.cur{border-color:var(--primary);background:var(--tint);color:var(--tint-text)}
 .verrow.cur .muted{color:inherit}
 .verrow.old{background:var(--bg);color:var(--muted);filter:grayscale(1)}
-.verrow.old > b,.verrow.old > span{opacity:.65}
+/* Older versions read as greyed out through the muted color; no extra fading, so the text keeps enough contrast. */
 .verrow .btn,.verrow .badge{margin-left:auto}
 .oldbody{max-height:320px;overflow:auto;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .diff{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:12px;line-height:1.5}

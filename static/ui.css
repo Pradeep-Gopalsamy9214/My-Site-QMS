@@ -127,6 +127,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--tint) 35%,var(--surface))}
 .badge.draft{background:var(--b-draft-bg);color:var(--b-draft)}
 .badge.plain{background:transparent;border-color:var(--border);color:var(--muted)}
 .badge.plain::before{display:none}
+.chain .badge.plain{color:#d4e6f5;border-color:rgba(255,255,255,.45)}
 .note{border-radius:12px;border-left:4px solid currentColor}
 .chip[aria-pressed="true"],.chip[aria-current="true"]{background:linear-gradient(135deg,var(--navy3),var(--primary))}
 
@@ -264,3 +265,19 @@ tbody tr:hover{background:color-mix(in srgb,var(--acc,var(--c1)) 11%,var(--surfa
 .page > :first-child:has(> h1, > div > h1, > .row > h1) .btn.primary:hover,.pagehead .btn.primary:hover{background:#fff}
 /* library rows: give the title and details room before the badges */
 .docmain > .grow{flex:1 1 340px;min-width:0}
+/* chosen tab colors (Account > Tab colors, Admin > Appearance): palette numbers only */
+.main.pal-1,.nav a.pal-1,.nav a.pal-1 .ni,.palsw.pal-1{--acc:var(--c1);--acc-hi:var(--h1)}
+.main.pal-2,.nav a.pal-2,.nav a.pal-2 .ni,.palsw.pal-2{--acc:var(--c2);--acc-hi:var(--h2)}
+.main.pal-3,.nav a.pal-3,.nav a.pal-3 .ni,.palsw.pal-3{--acc:var(--c3);--acc-hi:var(--h3)}
+.main.pal-4,.nav a.pal-4,.nav a.pal-4 .ni,.palsw.pal-4{--acc:var(--c4);--acc-hi:var(--h4)}
+.main.pal-5,.nav a.pal-5,.nav a.pal-5 .ni,.palsw.pal-5{--acc:var(--c5);--acc-hi:var(--h5)}
+.main.pal-6,.nav a.pal-6,.nav a.pal-6 .ni,.palsw.pal-6{--acc:var(--c6);--acc-hi:var(--h6)}
+.main.pal-7,.nav a.pal-7,.nav a.pal-7 .ni,.palsw.pal-7{--acc:var(--c7);--acc-hi:var(--h7)}
+.main.pal-8,.nav a.pal-8,.nav a.pal-8 .ni,.palsw.pal-8{--acc:var(--c8);--acc-hi:var(--h8)}
+/* the tab colors form */
+.paltable td{vertical-align:middle}
+.palsw{display:inline-block;width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--acc-hi),var(--acc));box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.palsw.pal-0{background:repeating-linear-gradient(45deg,var(--line) 0 4px,var(--surface) 4px 8px)}
+.palkey{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;margin:0;padding:0}
+.palkey li{display:inline-flex;align-items:center;gap:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
