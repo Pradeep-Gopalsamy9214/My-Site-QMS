@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html" aria-current="page"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-lpa"><div class="page">
+<div class="col g4"><h1>Layered Process Audits</h1><p class="muted">Who may audit, by plant and layer. Schedule lines assigned to a role go to the people listed here.</p></div>
+<nav class="chips lpa-tabs" aria-label="LPA sections"><a class="chip lpa-chip" href="lpa.html">My Audits</a><a class="chip lpa-chip" href="lpa__tab-results.html">Results</a><a class="chip lpa-chip" href="lpa~history.html">History</a><a class="chip lpa-chip" href="lpa~analytics.html">Analytics</a><a class="chip lpa-chip" href="not-in-preview.html">Schedule</a><a class="chip lpa-chip" href="not-in-preview.html">Questions</a><a class="chip lpa-chip" href="lpa~auditors.html" aria-current="page">Auditors</a><a class="chip lpa-chip" href="lpa~devices.html">Devices</a></nav>
+
+
+<form class="card pad row g12 lpa-addrow" method="post" action="not-in-preview.html">
+  <div class="field grow"><label for="au">Person</label><select class="input" id="au" name="user"><option value="">Choose a person</option><option value="S-1002">Daniel Okoye</option><option value="1001">Demo Admin</option><option value="S-1003">Meera Nair</option><option value="S-1001">Priya Raman</option><option value="S-1004">Tom Becker</option></select></div>
+  <div class="field grow"><label for="ap">Plant</label><select class="input" id="ap" name="plant"><option value="">Choose a plant</option><option value="0">All plants</option><option value="999">HQ, Head office</option><option value="5">S5, Sample site 5</option><option value="1005">S1005, Sample site 1005</option><option value="23">S23, Sample site 23</option><option value="40">S40, Sample site 40</option><option value="8">S8, Sample site 8</option><option value="1008">S1008, Sample site 1008</option><option value="9">S9, Sample site 9</option><option value="11">S11, Sample site 11</option><option value="12">S12, Sample site 12</option><option value="16">S16, Sample site 16</option><option value="18">S18, Sample site 18</option><option value="19">S19, Sample site 19</option><option value="20">S20, Sample site 20</option><option value="21">S21, Sample site 21</option><option value="24">S24, Sample site 24</option><option value="26">S26, Sample site 26</option><option value="29">S29, Sample site 29</option><option value="1029">S1029, Sample site 1029</option><option value="32">S32, Sample site 32</option><option value="36">S36, Sample site 36</option><option value="41">S41, Sample site 41</option><option value="90">S90, Sample site 90</option><option value="14">S14, Sample site 14</option><option value="17">S17, Sample site 17</option><option value="31">S31, Sample site 31</option><option value="34">S34, Sample site 34</option><option value="35">S35, Sample site 35</option><option value="39">S39, Sample site 39</option><option value="30">S30, Sample site 30</option></select></div>
+  <div class="field grow"><label for="al">Layer</label><select class="input" id="al" name="layer"><option value="Team lead">Team lead</option><option value="Supervisor">Supervisor</option><option value="Plant manager">Plant manager</option></select></div>
+  <button class="btn primary" type="submit">Add to the list</button>
+</form>
+<section class="card col">
+  
+  <div class="tablewrap"><table><caption class="sr-only">Auditor list</caption><thead><tr><th scope="col">Person</th><th scope="col">Plant</th><th scope="col">Layer</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead>
+  <tbody><tr><td>Demo Admin</td><td>All plants</td><td>Plant manager</td>
+    <td><form method="post" action="not-in-preview.html"><input type="hidden" name="user" value="1001"><input type="hidden" name="plant" value="0"><input type="hidden" name="layer" value="Plant manager">
+      <button class="btn sm" type="submit" aria-label="Remove Demo Admin, Plant manager, All plants">Remove</button></form></td></tr><tr><td>Daniel Okoye</td><td>S5, Sample site 5</td><td>Supervisor</td>
+    <td><form method="post" action="not-in-preview.html"><input type="hidden" name="user" value="S-1002"><input type="hidden" name="plant" value="5"><input type="hidden" name="layer" value="Supervisor">
+      <button class="btn sm" type="submit" aria-label="Remove Daniel Okoye, Supervisor, S5, Sample site 5">Remove</button></form></td></tr><tr><td>Meera Nair</td><td>S5, Sample site 5</td><td>Team lead</td>
+    <td><form method="post" action="not-in-preview.html"><input type="hidden" name="user" value="S-1003"><input type="hidden" name="plant" value="5"><input type="hidden" name="layer" value="Team lead">
+      <button class="btn sm" type="submit" aria-label="Remove Meera Nair, Team lead, S5, Sample site 5">Remove</button></form></td></tr><tr><td>Tom Becker</td><td>S5, Sample site 5</td><td>Team lead</td>
+    <td><form method="post" action="not-in-preview.html"><input type="hidden" name="user" value="S-1004"><input type="hidden" name="plant" value="5"><input type="hidden" name="layer" value="Team lead">
+      <button class="btn sm" type="submit" aria-label="Remove Tom Becker, Team lead, S5, Sample site 5">Remove</button></form></td></tr></tbody></table></div>
+</section>
+</div></main>
+</div>
+</body>
+</html>

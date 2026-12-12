@@ -1,0 +1,7 @@
+/* Owners and Approvers, role packages */
+.wrap{flex-wrap:wrap}
+.ownperson{padding:4px 0}
+.ownacct{align-items:center;flex-wrap:wrap}
+.pkgset{border:1px solid var(--border);border-radius:8px;padding:12px}
+.pkgset legend{padding:0 6px}
+.dirlevels{margin:0;padding-left:20px}

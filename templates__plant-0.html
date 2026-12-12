@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Templates · QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html" aria-current="page"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-templates"><div class="page">
+<div class="row between g12"><div class="col g4"><h1>Templates</h1><p class="muted">The current approved templates, plant by plant. Each plant has its own work instructions, PFMEAs, control plans and process flows for its jobs; company-wide templates are shown under every plant. Each download is the approved revision and is recorded.</p></div>
+<a class="btn primary linkish" href="library~new__plant-0-cat-Template.html">Add a template</a></div>
+
+<form class="card pad row g16 libfilter" method="get" action="not-in-preview.html" role="search" aria-label="Templates">
+  <div class="field libgrow"><label for="tplant">Plant</label><select class="input" id="tplant" name="plant"><option value="0" selected>Company-wide (all plants) (4)</option><option value="999">HQ, Head office (0)</option><option value="5">S5, Sample site 5 (4)</option><option value="1005">S1005, Sample site 1005 (0)</option><option value="23">S23, Sample site 23 (0)</option><option value="40">S40, Sample site 40 (0)</option><option value="8">S8, Sample site 8 (0)</option><option value="1008">S1008, Sample site 1008 (0)</option><option value="9">S9, Sample site 9 (0)</option><option value="11">S11, Sample site 11 (0)</option><option value="12">S12, Sample site 12 (0)</option><option value="16">S16, Sample site 16 (3)</option><option value="18">S18, Sample site 18 (0)</option><option value="19">S19, Sample site 19 (0)</option><option value="20">S20, Sample site 20 (0)</option><option value="21">S21, Sample site 21 (0)</option><option value="24">S24, Sample site 24 (0)</option><option value="26">S26, Sample site 26 (0)</option><option value="29">S29, Sample site 29 (0)</option><option value="1029">S1029, Sample site 1029 (0)</option><option value="32">S32, Sample site 32 (0)</option><option value="36">S36, Sample site 36 (3)</option><option value="41">S41, Sample site 41 (0)</option><option value="90">S90, Sample site 90 (0)</option><option value="17">S17, Sample site 17 (0)</option><option value="31">S31, Sample site 31 (0)</option><option value="34">S34, Sample site 34 (0)</option><option value="35">S35, Sample site 35 (0)</option><option value="39">S39, Sample site 39 (0)</option><option value="30">S30, Sample site 30 (0)</option></select></div>
+  <div class="field libgrow"><label for="tq">Search templates</label><input class="input" id="tq" type="search" name="q" value="" maxlength="100" placeholder="Number, name, type or job"></div>
+  <div class="row g8"><button class="btn sm" type="submit">Show</button></div>
+</form>
+<div class="split">
+<nav class="narrow card pad col g8 tplplants" aria-label="Plants">
+  <h2 class="small">Plants</h2>
+  <p class="small muted">Number of templates filed under each plant.</p>
+  <ul class="col g4 tpllist"><li><a class="row between g8 tplplant" href="templates__plant-0.html" aria-current="page"><span>Company-wide (all plants)</span><span class="badge plain">4</span></a></li><li><a class="row between g8 tplplant" href="templates__plant-5.html"><span>S5, Sample site 5</span><span class="badge plain">4</span></a></li><li><a class="row between g8 tplplant" href="not-in-preview.html"><span>S16, Sample site 16</span><span class="badge plain">3</span></a></li><li><a class="row between g8 tplplant" href="not-in-preview.html"><span>S36, Sample site 36</span><span class="badge plain">3</span></a></li></ul>
+</nav>
+<div class="wide col g16">
+<div class="col g4"><h2>Company-wide (all plants)</h2><p class="muted small">4 company-wide templates. They apply at every plant.</p></div>
+
+<section class="card" aria-labelledby="k1">
+  <h3 class="pad lineb" id="k1">Work instruction <span class="muted small">(1)</span></h3>
+  <div class="tablewrap"><table><thead><tr><th scope="col">Number</th><th scope="col">Template</th><th scope="col">Revision</th><th scope="col">In effect since</th><th scope="col">File</th><th scope="col"><span class="sr">Download and language</span></th></tr></thead>
+    <tbody><tr><th class="tpljob" colspan="6" scope="colgroup">General (no job or process set)</th></tr>
+    <tr><td class="nowrap"><a href="library~doc~DOC-0022.html">DOC-0022</a></td><td>Work Instruction Template <span class="badge plain">Company-wide</span></td><td>A</td><td class="nowrap">2026-11-15</td><td class="small">Controlled PDF</td>
+      <td><div class="row g8 nowrap"><a class="btn sm primary linkish" href="not-in-preview.html" aria-label="Download Work Instruction Template">Download</a><details class="langmenu"><summary class="btn sm">Language: English<span class="sr">, DOC-0022</span></summary>
+<div class="card pad col g8 langpop">
+  <ul class="langitems">
+    <li class="langitem cur">
+      <div class="row between g8"><span><b>English</b> <span class="small muted">(showing)</span></span><span class="badge ok">Approved</span></div>
+      <div class="row g8"><a class="btn sm linkish" href="library~doc~DOC-0022__lang-en.html" aria-label="Read in English">Read</a><a class="btn sm linkish" href="library~doc~DOC-0022__lang-en.html#preview" aria-label="Preview in English">Preview</a><a class="btn sm linkish" href="not-in-preview.html" aria-label="Download in English">Download</a></div>
+      
+      
+    </li>
+    <li class="langitem">
+      <div class="row between g8"><span><b>French</b> <span class="muted" lang="fr">Français</span></span><span class="badge plain">Not available yet</span></div>
+      <div class="row g8"><a class="btn sm linkish" href="library~doc~DOC-0022__lang-fr.html#langnote" aria-label="Request a translation into French">Request a translation</a></div>
+      
+      
+    </li>
+    <li class="langitem">
+      <div class="row between g8"><span><b>Spanish</b> <span class="muted" lang="es">Español</span></span><span class="badge plain">Not available yet</span></div>
+      <div class="row g8"><a class="btn sm linkish" href="not-in-preview.html#langnote" aria-label="Request a translation into Spanish">Request a translation</a></div>
+      
+      
+    </li>
+    <li class="langitem">
+      <div class="row between g8"><span><b>Thai</b> <span class="muted" lang="th">ไทย</span></span><span class="badge plain">Not available yet</span></div>
+      <div class="row g8"><a class="btn sm linkish" href="not-in-preview.html#langnote" aria-label="Request a translation into Thai">Request a translation</a></div>
+      
+      
+    </li>
+  </ul>
+  
+</div>
+</details></div></td></tr></tbody></table></div>
+</section><section class="card" aria-labelledby="k2">
+  <h3 class="pad lineb" id="k2">PFMEA <span class="muted small">(1)</span></h3>
+  <div class="tablewrap"><table><thead><tr><th scope="col">Number</th><th scope="col">Template</th><th scope="col">Revision</th><th scope="col">In effect since</th><th scope="col">File</th><th scope="col"><span class="sr">Download and language</span></th></tr></thead>
+    <tbody><tr><th class="tpljob" colspan="6" scope="colgroup">General (no job or process set)</th></tr>
+    <tr><td class="nowrap"><a href="library~doc~DOC-0019.html">DOC-0019</a></td><td>PFMEA Template <span class="badge plain">Company-wide</span></td><td>A</td><td class="nowrap">2026-11-12</td><td class="small">Controlled PDF</td>
+      <td><div class="row g8 nowrap"><a class="btn sm primary linkish" href="not-in-preview.html" aria-label="Download PFMEA Template">Download</a><details class="langmenu"><summary class="btn sm">Language: English<span class="sr">, DOC-0019</span></summary>
+<div class="card pad col g8 langpop">
+  <ul class="langitems">
+    <li class="langitem cur">
+      <div class="row between g8"><span><b>English</b> <span class="small muted">(showing)</span></span><span class="badge ok">Approved</span></div>
+      <div class="row g8"><a class="btn sm linkish" href="library~doc~DOC-0019__lang-en.html" aria-label="Read in English">Read</a><a class="btn sm linkish" href="library~doc~DOC-0019__lang-en.html#preview" aria-label="Preview in English">Preview</a><a class="btn sm linkish" href="not-in-preview.html" aria-label="Download in English">Download</a></div>
+      
+      
+    </li>
+    <li class="langitem">
+      <div class="row between g8"><span><b>French</b> <span class="muted" lang="fr">Français</span></span><span class="badge plain">Not available yet</span></div>
+      <div class="row g8"><a class="btn sm linkish" href="library~doc~DOC-0019__lang-fr.html#langnote" aria-label="Request a translation into French">Request a translation</a></div>
+      
+      
+    </li>
+    <li class="langitem">
+      <div class="row between g8"><span><b>Spanish</b> <span class="muted" lang="es">Español</span></span><span class="badge plain">Not available yet</span></div>
+      <div class="row g8"><a class="btn sm linkish" href="not-in-preview.html#langnote" aria-label="Request a translation into Spanish">Request a translation</a></div>
+      
+      
+    </li>
+    <li class="langitem">
+      <div class="row between g8"><span><b>Thai</b> <span class="muted" lang="th">ไทย</span></span><span class="badge plain">Not available yet</span></div>
+      <div class="row g8"><a class="btn sm linkish" href="not-in-preview.html#langnote" aria-label="Request a translation into Thai">Request a translation</a></div>
+      
+      
+    </li>
+  </ul>
+  
+</div>
+</details></div></td></tr></tbody></table></div>
+</section><section class="card" aria-labelledby="k3">
+  <h3 class="pad lineb" id="k3">Control plan <span class="muted small">(1)</span></h3>
+  <div class="tablewrap"><table><thead><tr><th scope="col">Number</th><th scope="col">Template</th><th scope="col">Revision</th><th scope="col">In effect since</th><th scope="col">File</th><th scope="col"><span class="sr">Download and language</span></th></tr></thead>
+    <tbody><tr><th class="tpljob" colspan="6" scope="colgroup">General (no job or process set)</th></tr>
+    <tr><td class="nowrap"><a href="library~doc~DOC-0020.html">DOC-0020</a></td><td>Control Plan Template <span class="badge plain">Company-wide</span></td><td>A</td><td class="nowrap">2026-11-13</td><td class="small">Controlled PDF</td>
+      <td><div class="row g8 nowrap"><a class="btn sm primary linkish" href="not-in-preview.html" aria-label="Download Control Plan Template">Download</a><details class="langmenu"><summary class="btn sm">Language: English<span class="sr">, DOC-0020</span></summary>
+<div class="card pad col g8 langpop">
+  <ul class="langitems">
+    <li class="langitem cur">
+      <div class="row between g8"><span><b>English</b> <span class="small muted">(showing)</span></span><span class="badge ok">Approved</span></div>
+      <div class="row g8"><a class="btn sm linkish" href="library~doc~DOC-0020__lang-en.html" aria-label="Read in English">Read</a><a class="btn sm linkish" href="library~doc~DOC-0020__lang-en.html#preview" aria-label="Preview in English">Preview</a><a class="btn sm linkish" href="not-in-preview.html" aria-label="Download in English">Download</a></div>
+      
+      
+    </li>
+    <li class="langitem">
+      <div class="row between g8"><span><b>French</b> <span class="muted" lang="fr">Français</span></span><span class="badge plain">Not available yet</span></div>
+      <div class="row g8"><a class="btn sm linkish" href="library~doc~DOC-0020__lang-fr.html#langnote" aria-label="Request a translation into French">Request a translation</a></div>
+      
+      
+    </li>
+    <li class="langitem">
+      <div class="row between g8"><span><b>Spanish</b> <span class="muted" lang="es">Español</span></span><span class="badge plain">Not available yet</span></div>
+      <div class="row g8"><a class="btn sm linkish" href="not-in-preview.html#langnote" aria-label="Request a translation into Spanish">Request a translation</a></div>
+      
+      
+    </li>
+    <li class="langitem">
+      <div class="row between g8"><span><b>Thai</b> <span class="muted" lang="th">ไทย</span></span><span class="badge plain">Not available yet</span></div>
+      <div class="row g8"><a class="btn sm linkish" href="not-in-preview.html#langnote" aria-label="Request a translation into Thai">Request a translation</a></div>
+      
+      
+    </li>
+  </ul>
+  
+</div>
+</details></div></td></tr></tbody></table></div>
+</section><section class="card" aria-labelledby="k4">
+  <h3 class="pad lineb" id="k4">Process flow <span class="muted small">(1)</span></h3>
+  <div class="tablewrap"><table><thead><tr><th scope="col">Number</th><th scope="col">Template</th><th scope="col">Revision</th><th scope="col">In effect since</th><th scope="col">File</th><th scope="col"><span class="sr">Download and language</span></th></tr></thead>
+    <tbody><tr><th class="tpljob" colspan="6" scope="colgroup">General (no job or process set)</th></tr>
+    <tr><td class="nowrap"><a href="library~doc~DOC-0021.html">DOC-0021</a></td><td>Process Flow Template <span class="badge plain">Company-wide</span></td><td>A</td><td class="nowrap">2026-11-14</td><td class="small">Controlled PDF</td>
+      <td><div class="row g8 nowrap"><a class="btn sm primary linkish" href="not-in-preview.html" aria-label="Download Process Flow Template">Download</a><details class="langmenu"><summary class="btn sm">Language: English<span class="sr">, DOC-0021</span></summary>
+<div class="card pad col g8 langpop">
+  <ul class="langitems">
+    <li class="langitem cur">
+      <div class="row between g8"><span><b>English</b> <span class="small muted">(showing)</span></span><span class="badge ok">Approved</span></div>
+      <div class="row g8"><a class="btn sm linkish" href="library~doc~DOC-0021__lang-en.html" aria-label="Read in English">Read</a><a class="btn sm linkish" href="library~doc~DOC-0021__lang-en.html#preview" aria-label="Preview in English">Preview</a><a class="btn sm linkish" href="not-in-preview.html" aria-label="Download in English">Download</a></div>
+      
+      
+    </li>
+    <li class="langitem">
+      <div class="row between g8"><span><b>French</b> <span class="muted" lang="fr">Français</span></span><span class="badge plain">Not available yet</span></div>
+      <div class="row g8"><a class="btn sm linkish" href="library~doc~DOC-0021__lang-fr.html#langnote" aria-label="Request a translation into French">Request a translation</a></div>
+      
+      
+    </li>
+    <li class="langitem">
+      <div class="row between g8"><span><b>Spanish</b> <span class="muted" lang="es">Español</span></span><span class="badge plain">Not available yet</span></div>
+      <div class="row g8"><a class="btn sm linkish" href="not-in-preview.html#langnote" aria-label="Request a translation into Spanish">Request a translation</a></div>
+      
+      
+    </li>
+    <li class="langitem">
+      <div class="row between g8"><span><b>Thai</b> <span class="muted" lang="th">ไทย</span></span><span class="badge plain">Not available yet</span></div>
+      <div class="row g8"><a class="btn sm linkish" href="not-in-preview.html#langnote" aria-label="Request a translation into Thai">Request a translation</a></div>
+      
+      
+    </li>
+  </ul>
+  
+</div>
+</details></div></td></tr></tbody></table></div>
+</section>
+</div>
+</div>
+<p class="small muted">Templates can only be changed through a new revision in the library. Quality Systems sets the template type; the plant and job or process are set on the document.</p>
+</div></main>
+</div>
+</body>
+</html>

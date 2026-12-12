@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html" aria-current="page"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-admin"><div class="page">
+<div class="row between g12"><div class="col g4"><h1>Admin</h1><p class="muted">Accounts, plants, approval routes, processes, security and the audit trail.</p></div><a class="btn linkish" href="admin~super.html">Super admin portal</a></div>
+<nav class="row g8 admintabs" aria-label="Admin sections">
+  <a class="btn sm linkish" href="admin~users.html">Users and Roles</a>
+  <a class="btn sm linkish primary" href="admin~plants.html">Plants and Categories</a>
+  <a class="btn sm linkish" href="admin~packages.html">Role Packages</a>
+  <a class="btn sm linkish" href="admin~owners.html">Owners and Approvers</a>
+  <a class="btn sm linkish" href="admin~routes.html">Approval Routes</a>
+  <a class="btn sm linkish" href="admin~doc-numbers.html">Document Numbers</a>
+  <a class="btn sm linkish" href="admin~jobs.html">Jobs and Processes</a>
+  <a class="btn sm linkish" href="admin~processes.html">Processes</a>
+  <a class="btn sm linkish" href="admin~car.html">CAR Settings</a>
+  <a class="btn sm linkish" href="admin~columns.html">List Columns</a>
+  <a class="btn sm linkish" href="admin~security.html">Security</a>
+  <a class="btn sm linkish" href="not-in-preview.html">Kiosks</a>
+  <a class="btn sm linkish" href="admin~delegations.html">Delegations</a>
+  <a class="btn sm linkish" href="admin~reminders.html">Reminders</a>
+  <a class="btn sm linkish" href="admin~review-intervals.html">Review Intervals</a>
+  <a class="btn sm linkish" href="lpa~admin.html">LPA</a>
+  <a class="btn sm linkish" href="admin~audit.html">Audit Trail</a>
+</nav>
+
+<div class="ppl-split">
+  <section class="card ppl-wide">
+    <div class="pad col g12">
+      <div class="row between g12"><h2>Plants</h2><span class="muted">30 plants</span></div>
+      
+      <form class="row g12 ppl-end" method="post" action="not-in-preview.html">
+        
+        <div class="field ppl-plantno"><label for="n">Plant number</label><input class="input" id="n" name="n" type="number" min="1" max="9999" value="1030" required></div>
+        <div class="field ppl-grow"><label for="pname">Plant name</label><input class="input" id="pname" name="name" maxlength="60" placeholder="Optional, for example the city"></div>
+        <button class="btn primary" type="submit">Add plant</button>
+      </form>
+      
+      <p class="small muted">group plants, their countries and approvers are under <a href="admin~owners.html">Owners and Approvers</a>, which also has the button to load the group plant list into an existing workspace.</p>
+      
+    </div>
+    <div class="tablewrap ppl-scroll"><table>
+      <thead><tr><th scope="col">Plant</th><th scope="col">Name</th><th scope="col">Country</th><th scope="col">Actions</th></tr></thead>
+      <tbody><tr>
+        <td><b>S5</b></td>
+        <td>Sample site 5</td>
+        <td>Canada</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 5">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 5" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 5 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 5">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S8</b></td>
+        <td>Sample site 8</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 8">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 8" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 8 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 8">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S9</b></td>
+        <td>Sample site 9</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 9">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 9" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 9 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 9">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S11</b></td>
+        <td>Sample site 11</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 11">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 11" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 11 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 11">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S12</b></td>
+        <td>Sample site 12</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 12">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 12" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 12 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 12">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S14</b> <span class="badge plain">Not active</span></td>
+        <td>Sample site 14</td>
+        <td>Mexico</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 14">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 14" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 14 active">Mark active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 14">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S16</b></td>
+        <td>Sample site 16</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 16">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 16" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 16 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 16">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S17</b></td>
+        <td>Sample site 17</td>
+        <td>Mexico</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 17">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 17" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 17 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 17">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S18</b></td>
+        <td>Sample site 18</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 18">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 18" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 18 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 18">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S19</b></td>
+        <td>Sample site 19</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 19">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 19" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 19 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 19">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S20</b></td>
+        <td>Sample site 20</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 20">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 20" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 20 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 20">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S21</b></td>
+        <td>Sample site 21</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 21">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 21" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 21 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 21">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S23</b></td>
+        <td>Sample site 23</td>
+        <td>Canada</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 23">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 23" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 23 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 23">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S24</b></td>
+        <td>Sample site 24</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 24">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 24" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 24 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 24">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S26</b></td>
+        <td>Sample site 26</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 26">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 26" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 26 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 26">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S29</b></td>
+        <td>Sample site 29</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 29">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 29" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 29 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 29">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S30</b></td>
+        <td>Sample site 30</td>
+        <td>Sample site</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 30">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 30" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 30 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 30">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S31</b></td>
+        <td>Sample site 31</td>
+        <td>Mexico</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 31">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 31" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 31 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 31">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S32</b></td>
+        <td>Sample site 32</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 32">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 32" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 32 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 32">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S34</b></td>
+        <td>Sample site 34</td>
+        <td>Mexico</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 34">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 34" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 34 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 34">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S35</b></td>
+        <td>Sample site 35</td>
+        <td>Mexico</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 35">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 35" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 35 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 35">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S36</b></td>
+        <td>Sample site 36</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 36">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 36" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 36 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 36">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S39</b></td>
+        <td>Sample site 39</td>
+        <td>Mexico</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 39">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 39" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 39 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 39">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S40</b></td>
+        <td>Sample site 40</td>
+        <td>Canada</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 40">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 40" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 40 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 40">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S41</b></td>
+        <td>Sample site 41</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 41">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 41" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 41 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 41">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S90</b></td>
+        <td>Sample site 90</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 90">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 90" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 90 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 90">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>HQ</b></td>
+        <td>Head office</td>
+        <td>Canada</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 999">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Head office" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 999 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 999">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S1005</b></td>
+        <td>Sample site 1005</td>
+        <td>Canada</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 1005">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 1005" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 1005 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 1005">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S1008</b></td>
+        <td>Sample site 1008</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 1008">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 1008" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 1008 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 1008">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr><tr>
+        <td><b>S1029</b></td>
+        <td>Sample site 1029</td>
+        <td>USA</td>
+        <td><div class="row g8">
+          <details class="ppl-details"><summary class="btn sm" aria-label="Rename plant 1029">Rename</summary>
+            <form class="row g8 ppl-detailsbody" method="post" action="not-in-preview.html"><input class="input" name="name" maxlength="60" value="Sample site 1029" aria-label="Plant name"><button class="btn sm primary" type="submit">Save name</button></form>
+          </details>
+          <form method="post" action="not-in-preview.html"><button class="btn sm" type="submit" aria-label="Mark plant 1029 not active">Mark not active</button></form>
+          <details class="ppl-details"><summary class="btn sm" aria-label="Remove plant 1029">Remove</summary>
+            <form class="col g8 ppl-detailsbody" method="post" action="not-in-preview.html"><p class="small muted">It will no longer be offered when documents are filed. You can add it back later with the same number.</p><div><button class="btn sm primary" type="submit">Remove plant</button></div></form>
+          </details>
+        </div></td>
+      </tr></tbody>
+    </table></div>
+  </section>
+  <div class="ppl-narrow col g24">
+    <form class="card pad col g12" method="post" action="not-in-preview.html">
+      <h2>Document Categories</h2>
+      
+      <div class="field"><label for="categories">Categories</label><textarea class="input ppl-textarea" id="categories" name="categories" maxlength="4000">Policy
+Procedure (SOP)
+Work Instruction
+Form
+Specification
+Safety Data Sheet
+Certificate
+Training Material
+Template</textarea><span class="small muted">One per line. Documents already filed under a removed category keep it until they are reclassified.</span></div>
+      
+      <div><button class="btn primary" type="submit">Save categories</button></div>
+    </form>
+  </div>
+</div>
+</div></main>
+</div>
+</body>
+</html>

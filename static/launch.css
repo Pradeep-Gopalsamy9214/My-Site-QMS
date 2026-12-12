@@ -1,0 +1,41 @@
+/* Home launchpad, customize page, list columns, equipment, certificates and help. */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lp-head{display:flex;flex-direction:column;gap:14px;padding:22px 24px;border-radius:16px;color:#fff;background:radial-gradient(120% 120% at 0% 0%,#22497a 0%,#12263d 55%,#0b1a2c 100%)}
+.lp-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.lp-date{color:#d4e6f5;font-weight:600}
+.lp-find{flex:1;min-width:220px;max-width:460px;margin-left:auto}
+.lp-find .input{min-height:40px;background:#fff;color:#1a1a1a}
+.lp-help{color:#fff;font-weight:600}
+.lp-counts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.lp-count{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.18);min-height:44px}
+.lp-count b{font-size:1.8rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.lp-count span{color:#e7f1fa;font-size:13px}
+.lp-count:hover{background:rgba(255,255,255,.18)}
+.lp-count.lp-warn{border-color:#fcd34d}
+.lp-count.lp-warn b{color:#fde68a}
+.lp-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lp-tile{display:flex;flex-direction:column;gap:4px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.lp-tlink{font-weight:700;font-size:15px;min-height:28px}
+.lp-sub{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.lp-favs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.lp-favs a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none}
+.lp-order{width:5.5em;min-height:36px}
+.lp-stars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lp-addfav{align-items:flex-end}
+.colpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.colpick label{min-height:32px}
+.usedby{display:inline-block;margin:0 6px 4px 0;padding:2px 8px;border-radius:8px;background:var(--tint);color:var(--tint-text);font-size:12.5px}
+.replist-deps{margin:6px 0 0 18px}
+.facets{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.facethead{font-size:14px;margin-bottom:4px}
+.listtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.reclist-table td a{font-weight:600}
+.cellbadge{white-space:nowrap}
+.dl{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:6px 16px;margin:0}
+.dl dt{color:var(--muted);font-weight:600}
+.dl dd{margin:0}
+.help-steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.help-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.help-list a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-weight:600;min-height:44px}
+.libcells{display:flex;flex-wrap:wrap;gap:4px 14px}
+.lp-lead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html" aria-current="page"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-admin"><div class="page">
+<div class="col g4"><h1>Document Numbers</h1><p class="muted">How new documents are numbered, the codes used in coded numbers, and the languages a document can have.</p></div>
+<nav class="row g8 admintabs" aria-label="Admin sections">
+  <a class="btn sm linkish" href="admin~users.html">Users and Roles</a>
+  <a class="btn sm linkish" href="admin~plants.html">Plants and Categories</a>
+  <a class="btn sm linkish" href="admin~packages.html">Role Packages</a>
+  <a class="btn sm linkish" href="admin~owners.html">Owners and Approvers</a>
+  <a class="btn sm linkish" href="admin~routes.html">Approval Routes</a>
+  <a class="btn sm linkish primary" href="admin~doc-numbers.html">Document Numbers</a>
+  <a class="btn sm linkish" href="admin~jobs.html">Jobs and Processes</a>
+  <a class="btn sm linkish" href="admin~processes.html">Processes</a>
+  <a class="btn sm linkish" href="admin~car.html">CAR Settings</a>
+  <a class="btn sm linkish" href="admin~columns.html">List Columns</a>
+  <a class="btn sm linkish" href="admin~security.html">Security</a>
+  <a class="btn sm linkish" href="not-in-preview.html">Kiosks</a>
+  <a class="btn sm linkish" href="admin~delegations.html">Delegations</a>
+  <a class="btn sm linkish" href="admin~reminders.html">Reminders</a>
+  <a class="btn sm linkish" href="admin~review-intervals.html">Review Intervals</a>
+  <a class="btn sm linkish" href="lpa~admin.html">LPA</a>
+  <a class="btn sm linkish" href="admin~audit.html">Audit Trail</a>
+</nav>
+
+
+<form class="col g16" method="post" action="not-in-preview.html">
+  <section class="card pad col g12"><h2>Numbering Pattern</h2>
+    <fieldset class="col g8 accessbox"><legend class="small">Number new documents as</legend>
+      <label class="row g8"><input type="radio" name="pattern" value="plain" checked> DOC-0001: one sequence for every document</label>
+      <label class="row g8"><input type="radio" name="pattern" value="coded"> Coded, for example TOR-QA-WI-0007: plant code, department code, document type code and a sequence for each combination</label>
+    </fieldset>
+    <p class="small muted">Existing documents keep their numbers. With coded numbers, the person adding a document also chooses its department and document type, and sees the number before saving.</p>
+  </section>
+  <section class="card pad col g12"><h2>Plant Codes</h2>
+    <p class="muted small">1 to 6 capital letters or digits, starting with a letter, for example TOR. Each plant needs its own code before coded documents can be added for it.</p>
+    <div class="tablewrap"><table><thead><tr><th scope="col">Plant</th><th scope="col">Code</th></tr></thead>
+      <tbody><tr><td><label for="pc_0">All plants</label></td><td><input class="input ordbox" id="pc_0" name="pc_0" maxlength="6" value="ALL"></td></tr><tr><td><label for="pc_999">HQ, Head office</label></td><td><input class="input ordbox" id="pc_999" name="pc_999" maxlength="6" value=""></td></tr><tr><td><label for="pc_5">S5, Sample site 5</label></td><td><input class="input ordbox" id="pc_5" name="pc_5" maxlength="6" value=""></td></tr><tr><td><label for="pc_1005">S1005, Sample site 1005</label></td><td><input class="input ordbox" id="pc_1005" name="pc_1005" maxlength="6" value=""></td></tr><tr><td><label for="pc_23">S23, Sample site 23</label></td><td><input class="input ordbox" id="pc_23" name="pc_23" maxlength="6" value=""></td></tr><tr><td><label for="pc_40">S40, Sample site 40</label></td><td><input class="input ordbox" id="pc_40" name="pc_40" maxlength="6" value=""></td></tr><tr><td><label for="pc_8">S8, Sample site 8</label></td><td><input class="input ordbox" id="pc_8" name="pc_8" maxlength="6" value=""></td></tr><tr><td><label for="pc_1008">S1008, Sample site 1008</label></td><td><input class="input ordbox" id="pc_1008" name="pc_1008" maxlength="6" value=""></td></tr><tr><td><label for="pc_9">S9, Sample site 9</label></td><td><input class="input ordbox" id="pc_9" name="pc_9" maxlength="6" value=""></td></tr><tr><td><label for="pc_11">S11, Sample site 11</label></td><td><input class="input ordbox" id="pc_11" name="pc_11" maxlength="6" value=""></td></tr><tr><td><label for="pc_12">S12, Sample site 12</label></td><td><input class="input ordbox" id="pc_12" name="pc_12" maxlength="6" value=""></td></tr><tr><td><label for="pc_16">S16, Sample site 16</label></td><td><input class="input ordbox" id="pc_16" name="pc_16" maxlength="6" value=""></td></tr><tr><td><label for="pc_18">S18, Sample site 18</label></td><td><input class="input ordbox" id="pc_18" name="pc_18" maxlength="6" value=""></td></tr><tr><td><label for="pc_19">S19, Sample site 19</label></td><td><input class="input ordbox" id="pc_19" name="pc_19" maxlength="6" value=""></td></tr><tr><td><label for="pc_20">S20, Sample site 20</label></td><td><input class="input ordbox" id="pc_20" name="pc_20" maxlength="6" value=""></td></tr><tr><td><label for="pc_21">S21, Sample site 21</label></td><td><input class="input ordbox" id="pc_21" name="pc_21" maxlength="6" value=""></td></tr><tr><td><label for="pc_24">S24, Sample site 24</label></td><td><input class="input ordbox" id="pc_24" name="pc_24" maxlength="6" value=""></td></tr><tr><td><label for="pc_26">S26, Sample site 26</label></td><td><input class="input ordbox" id="pc_26" name="pc_26" maxlength="6" value=""></td></tr><tr><td><label for="pc_29">S29, Sample site 29</label></td><td><input class="input ordbox" id="pc_29" name="pc_29" maxlength="6" value=""></td></tr><tr><td><label for="pc_1029">S1029, Sample site 1029</label></td><td><input class="input ordbox" id="pc_1029" name="pc_1029" maxlength="6" value=""></td></tr><tr><td><label for="pc_32">S32, Sample site 32</label></td><td><input class="input ordbox" id="pc_32" name="pc_32" maxlength="6" value=""></td></tr><tr><td><label for="pc_36">S36, Sample site 36</label></td><td><input class="input ordbox" id="pc_36" name="pc_36" maxlength="6" value=""></td></tr><tr><td><label for="pc_41">S41, Sample site 41</label></td><td><input class="input ordbox" id="pc_41" name="pc_41" maxlength="6" value=""></td></tr><tr><td><label for="pc_90">S90, Sample site 90</label></td><td><input class="input ordbox" id="pc_90" name="pc_90" maxlength="6" value=""></td></tr><tr><td><label for="pc_14">S14, Sample site 14</label></td><td><input class="input ordbox" id="pc_14" name="pc_14" maxlength="6" value=""></td></tr><tr><td><label for="pc_17">S17, Sample site 17</label></td><td><input class="input ordbox" id="pc_17" name="pc_17" maxlength="6" value=""></td></tr><tr><td><label for="pc_31">S31, Sample site 31</label></td><td><input class="input ordbox" id="pc_31" name="pc_31" maxlength="6" value=""></td></tr><tr><td><label for="pc_34">S34, Sample site 34</label></td><td><input class="input ordbox" id="pc_34" name="pc_34" maxlength="6" value=""></td></tr><tr><td><label for="pc_35">S35, Sample site 35</label></td><td><input class="input ordbox" id="pc_35" name="pc_35" maxlength="6" value=""></td></tr><tr><td><label for="pc_39">S39, Sample site 39</label></td><td><input class="input ordbox" id="pc_39" name="pc_39" maxlength="6" value=""></td></tr><tr><td><label for="pc_30">S30, Sample site 30</label></td><td><input class="input ordbox" id="pc_30" name="pc_30" maxlength="6" value=""></td></tr></tbody></table></div>
+  </section>
+  <section class="card pad col g12"><h2>Departments and Document Types</h2>
+    <p class="muted small">One per line: the code, a space, then the name. For example QA Quality, or WI Work instruction. The order here is the order in the lists.</p>
+    <div class="field"><label for="departments">Departments</label><textarea class="input tall" id="departments" name="departments">QA Quality
+PRD Production
+MNT Maintenance
+ENG Engineering
+EHS Environment, health and safety
+PUR Purchasing</textarea></div>
+    <div class="field"><label for="types">Document types</label><textarea class="input tall" id="types" name="types">WI Work instruction
+SOP Procedure
+FRM Form
+POL Policy
+SPC Specification</textarea></div>
+  </section>
+  <section class="card pad col g12"><h2>Languages</h2>
+    <p class="muted small">One per line: a 2 or 3 letter code, a space, then the name. For example fr French. English (en) is always first: documents are shown in English unless a reader chooses another language. Each language version of a document is approved on its own, with the same number and revision.</p>
+    <div class="field"><label for="languages">Languages</label><textarea class="input tall" id="languages" name="languages">en English
+fr French
+es Spanish
+th Thai</textarea></div>
+  </section>
+  <div><button class="btn primary" type="submit">Save</button></div>
+</form>
+</div></main>
+</div>
+</body>
+</html>

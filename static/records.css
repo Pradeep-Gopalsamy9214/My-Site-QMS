@@ -1,0 +1,73 @@
+/* records module styles, ported from the QMS Workspace artifact */
+.list a{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px 24px;border:0;border-top:1px solid var(--line);background:none;width:100%;text-align:left;text-decoration:none;color:var(--text);min-height:44px;position:relative;transition:background-color .15s,transform .15s}
+.list a:hover{background:var(--bg);transform:translateX(3px)}
+.list a::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--primary);transform:scaleY(0);transition:transform .15s}
+.list a:hover::before,.list a:focus-visible::before{transform:scaleY(1)}
+.reclist a{border-top:0;border-bottom:1px solid var(--line)}
+.kind{flex:none;min-width:92px;padding:4px 8px;border-radius:6px;background:var(--tint);color:var(--tint-text);font-size:12px;font-weight:700;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:500;font-size:13px;cursor:pointer;transition:background-color .15s,transform .15s}
+.chip:hover{transform:translateY(-1px)}
+.chip[aria-pressed="true"],.chip[aria-current="true"]{background:linear-gradient(135deg,var(--navy),var(--navy3));border-color:transparent;color:#fff;box-shadow:0 8px 18px -12px rgba(34,73,122,.9)}
+.recfilter{align-items:center}
+.procsel{max-width:300px;width:auto}
+.searchbox{max-width:280px;width:auto}
+.starmark{color:var(--primary)}
+.split{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.split > .wide{flex:999 1 440px;min-width:0}
+.split > .narrow{flex:1 1 320px;min-width:0}
+.lineb{border-bottom:1px solid var(--line)}
+.linet{border-top:1px solid var(--line)}
+.msg{display:flex;gap:12px}
+.msg p{font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.internal{padding:12px;border-radius:12px;background:var(--warn-bg)}
+.msg.internal .muted{color:var(--warn)}
+.avatar.soft{background:var(--tint);color:var(--tint-text)}
+.msgbox{flex:1 1 220px}
+.sysline{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:6px 12px;border-left:3px solid var(--border);font-size:13px}
+.sysgroup{border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.sysgroup summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
+.sysgroup[open] summary{margin-bottom:8px}
+.sysgroup .sysline{margin-top:4px}
+.docbody{white-space:pre-wrap;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.struck{text-decoration:line-through;color:var(--muted)}
+.prewrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.breakword{overflow-wrap:anywhere}
+.tall{min-height:96px}
+.fieldsection{margin-top:6px;color:var(--link)}
+.nextcard{border-color:var(--primary)}
+.nextlabel{font-weight:600;color:var(--link)}
+.latetext{color:var(--warn);font-weight:600}
+.misslist{margin:4px 0 0;padding-left:18px}
+.stepcap{margin-top:8px}
+.reqtext{flex:1 1 180px;min-width:0}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{display:flex;gap:10px;align-items:flex-start}
+.dot{flex:none;width:24px;height:24px;border-radius:999px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.dot.done{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.dot.now{background:var(--navy);border-color:var(--navy);color:#fff}
+.nowstep{font-weight:600}
+.stok{color:var(--ok);font-weight:600}
+.stwarn{color:var(--warn);font-weight:600}
+.filerow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.filerow:first-child{border-top:0}
+.filerow > .grow{flex:1 1 150px;min-width:0}
+.drop{border:2px dashed var(--border);border-radius:16px;padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:var(--surface)}
+.drop.sm{padding:14px 16px;border-radius:12px;gap:10px;font-size:14px}
+.sigmark{font-family:"Segoe Script","Bradley Hand","Brush Script MT","Snell Roundhand",cursive;font-size:22px;color:var(--text)}
+.sigbox{min-height:44px;display:flex;align-items:center}
+.inlinebox summary{list-style:none;display:inline-flex;align-items:center}
+.inlinebox summary::-webkit-details-marker{display:none}
+.inlinebox[open]{flex-basis:100%}
+.inlinebox[open] form{margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.pushright{margin-left:auto}
+.signform h3{margin-bottom:2px}
+.editrow{padding:8px 0;border-bottom:1px solid var(--line)}
+.ordbox{max-width:90px;width:auto}
+.typesel{flex:0 1 170px;width:auto}
+.codebox{text-transform:uppercase;max-width:160px}
+.newproc{min-width:280px}
+.endrow{justify-content:flex-end}
+/* Audit trail: before and after values, and the override history list. */
+.auditchange{overflow-wrap:anywhere}
+.plainlist{list-style:none;margin:0;padding:0}

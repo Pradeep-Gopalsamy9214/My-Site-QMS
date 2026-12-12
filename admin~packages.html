@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html" aria-current="page"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-admin"><div class="page">
+<div class="col g4"><h1>Admin</h1><p class="muted">Accounts, plants, approval routes, processes, security and the audit trail.</p></div>
+<nav class="row g8 admintabs" aria-label="Admin sections">
+  <a class="btn sm linkish" href="admin~users.html">Users and Roles</a>
+  <a class="btn sm linkish" href="admin~plants.html">Plants and Categories</a>
+  <a class="btn sm linkish primary" href="admin~packages.html">Role Packages</a>
+  <a class="btn sm linkish" href="admin~owners.html">Owners and Approvers</a>
+  <a class="btn sm linkish" href="admin~routes.html">Approval Routes</a>
+  <a class="btn sm linkish" href="admin~doc-numbers.html">Document Numbers</a>
+  <a class="btn sm linkish" href="admin~jobs.html">Jobs and Processes</a>
+  <a class="btn sm linkish" href="admin~processes.html">Processes</a>
+  <a class="btn sm linkish" href="admin~car.html">CAR Settings</a>
+  <a class="btn sm linkish" href="admin~columns.html">List Columns</a>
+  <a class="btn sm linkish" href="admin~security.html">Security</a>
+  <a class="btn sm linkish" href="not-in-preview.html">Kiosks</a>
+  <a class="btn sm linkish" href="admin~delegations.html">Delegations</a>
+  <a class="btn sm linkish" href="admin~reminders.html">Reminders</a>
+  <a class="btn sm linkish" href="admin~review-intervals.html">Review Intervals</a>
+  <a class="btn sm linkish" href="lpa~admin.html">LPA</a>
+  <a class="btn sm linkish" href="admin~audit.html">Audit Trail</a>
+</nav>
+
+
+<section class="card pad col g12">
+  <div class="row between g12"><h2>Role Packages</h2><a class="btn linkish" href="admin~access.html">Everyone's access</a></div>
+  <p class="muted">A role package bundles what a job needs: records by process, the library, LPA, reports and admin areas, for all plants, one country or chosen plants. A person's access is everything their packages give, but never more than their role allows. People without packages keep the access their role and switches give them. New people start with Operator (read-only) only.</p>
+  <div class="filerow"><span class="grow col g4 libgrow"><b>Auditor</b><span class="small muted">Audits and LPAs, raises corrective actions, reads every record and document.</span>
+    <span class="small">Records: All processes (view); Audit (view, create); Corrective Action Request (CAR) (view, create); Layered Process Audit (LPA) (view, create)</span><span class="small">Library: view</span><span class="small">LPA: perform audits</span><span class="small">Reports and dashboards: yes</span><span class="small">Plants: All plants</span>
+    <span class="small muted">0 people. Built in.</span></span>
+    <a class="btn sm linkish" href="admin~packages~auditor.html" aria-label="Edit Auditor">Edit</a></div><div class="filerow"><span class="grow col g4 libgrow"><b>Document controller</b><span class="small muted">Writes and files controlled documents and document change requests.</span>
+    <span class="small">Records: All processes (view); Document Change Request (view, create, approve)</span><span class="small">Library: view, create</span><span class="small">LPA: none</span><span class="small">Reports and dashboards: yes</span><span class="small">Plants: All plants</span>
+    <span class="small muted">0 people. Built in.</span></span>
+    <a class="btn sm linkish" href="admin~packages~document-controller.html" aria-label="Edit Document controller">Edit</a></div><div class="filerow"><span class="grow col g4 libgrow"><b>IT approver</b><span class="small muted">Approves IT documents and helpdesk requests.</span>
+    <span class="small">Records: All processes (view); Helpdesk (view, create, approve)</span><span class="small">Library: view, approve</span><span class="small">LPA: none</span><span class="small">Reports and dashboards: no</span><span class="small">Plants: All plants</span>
+    <span class="small muted">0 people. Built in.</span></span>
+    <a class="btn sm linkish" href="admin~packages~it-approver.html" aria-label="Edit IT approver">Edit</a></div><div class="filerow"><span class="grow col g4 libgrow"><b>Maintenance approver</b><span class="small muted">Approves maintenance documents, assets and calibrations.</span>
+    <span class="small">Records: All processes (view); Measuring Equipment &#38; Fixtures (view, create, approve); Calibration Record (view, create, approve)</span><span class="small">Library: view, approve</span><span class="small">LPA: none</span><span class="small">Reports and dashboards: no</span><span class="small">Plants: All plants</span>
+    <span class="small muted">0 people. Built in.</span></span>
+    <a class="btn sm linkish" href="admin~packages~maintenance-approver.html" aria-label="Edit Maintenance approver">Edit</a></div><div class="filerow"><span class="grow col g4 libgrow"><b>Operator (read-only)</b><span class="small muted">The limited default for new people: reads records and documents, does the work given to them, no management or admin views.</span>
+    <span class="small">Records: All processes (view)</span><span class="small">Library: view</span><span class="small">LPA: perform audits</span><span class="small">Reports and dashboards: no</span><span class="small">Plants: All plants</span>
+    <span class="small muted">0 people. Built in.</span></span>
+    <a class="btn sm linkish" href="admin~packages~operator.html" aria-label="Edit Operator (read-only)">Edit</a></div><div class="filerow"><span class="grow col g4 libgrow"><b>Plant manager</b><span class="small muted">Runs a plant: records with approvals, documents to read and approve, LPA and reports.</span>
+    <span class="small">Records: All processes (view, create, approve)</span><span class="small">Library: view, approve</span><span class="small">LPA: perform audits, manage plans and questions</span><span class="small">Reports and dashboards: yes</span><span class="small">Plants: All plants</span>
+    <span class="small muted">0 people. Built in.</span></span>
+    <a class="btn sm linkish" href="admin~packages~plant-manager.html" aria-label="Edit Plant manager">Edit</a></div><div class="filerow"><span class="grow col g4 libgrow"><b>Plant quality manager</b><span class="small muted">Quality at one or more plants: every record and document, approvals, LPA and reports.</span>
+    <span class="small">Records: All processes (view, create, approve)</span><span class="small">Library: view, create, approve</span><span class="small">LPA: perform audits, manage plans and questions</span><span class="small">Reports and dashboards: yes</span><span class="small">Admin areas (Admin role only): Owners and approvers</span><span class="small">Plants: All plants</span>
+    <span class="small muted">0 people. Built in.</span></span>
+    <a class="btn sm linkish" href="admin~packages~plant-quality-manager.html" aria-label="Edit Plant quality manager">Edit</a></div>
+  <form class="row g8 ppl-end" method="post" action="not-in-preview.html">
+    
+    <div class="field ppl-grow"><label for="pkname">New package name</label><input class="input" id="pkname" name="name" maxlength="60" required placeholder="For example: Shift supervisor"></div>
+    <button class="btn primary" type="submit">Add package</button>
+  </form>
+</section>
+</div></main>
+</div>
+</body>
+</html>

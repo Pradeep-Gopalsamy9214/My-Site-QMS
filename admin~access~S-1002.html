@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html" aria-current="page"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-admin"><div class="page">
+<div class="col g4"><div class="small muted"><a href="admin~access.html">Everyone's access</a></div><h1>Daniel Okoye</h1><p class="muted">Member, employee number S-1002</p></div>
+
+
+<section class="card pad col g12"><h2>Effective Access</h2>
+  <p class="small">No packages: today&#39;s access from the role (Member).</p><p class="small">Records yes, library yes, create yes, approve yes.</p><p class="small">All plants.</p>
+</section>
+<section class="card pad col g12"><h2>Packages</h2>
+  <p class="muted">No packages. This person has the access their role and access switches give them.</p>
+</section>
+
+<form class="card pad col g12" method="post" action="not-in-preview.html">
+  <h2>Give a Package</h2>
+  
+  <div class="field"><label for="pkg">Package</label><select class="input" id="pkg" name="package"><option value="auditor">Auditor</option><option value="document-controller">Document controller</option><option value="it-approver">IT approver</option><option value="maintenance-approver">Maintenance approver</option><option value="operator">Operator (read-only)</option><option value="plant-manager">Plant manager</option><option value="plant-quality-manager">Plant quality manager</option></select></div>
+  <fieldset class="pkgset col g8"><legend><b>Plants for this person</b></legend>
+    <label class="row g8"><input type="radio" name="scope" value="package" checked> The package's plants</label>
+    <label class="row g8"><input type="radio" name="scope" value="all"> All plants</label>
+    <label class="row g8"><input type="radio" name="scope" value="country"> Every plant in one country</label>
+    <div class="field"><label for="ucountry">Country</label><select class="input" id="ucountry" name="country"><option value="Canada">Canada</option><option value="USA">USA</option><option value="Mexico">Mexico</option><option value="Sample site">Sample site</option></select></div>
+    <label class="row g8"><input type="radio" name="scope" value="plants"> These plants</label>
+    <div class="row g12 wrap"><label class="row g8"><input type="checkbox" name="plant_999"> HQ, Head office</label><label class="row g8"><input type="checkbox" name="plant_5"> S5, Sample site 5</label><label class="row g8"><input type="checkbox" name="plant_1005"> S1005, Sample site 1005</label><label class="row g8"><input type="checkbox" name="plant_23"> S23, Sample site 23</label><label class="row g8"><input type="checkbox" name="plant_40"> S40, Sample site 40</label><label class="row g8"><input type="checkbox" name="plant_8"> S8, Sample site 8</label><label class="row g8"><input type="checkbox" name="plant_1008"> S1008, Sample site 1008</label><label class="row g8"><input type="checkbox" name="plant_9"> S9, Sample site 9</label><label class="row g8"><input type="checkbox" name="plant_11"> S11, Sample site 11</label><label class="row g8"><input type="checkbox" name="plant_12"> S12, Sample site 12</label><label class="row g8"><input type="checkbox" name="plant_16"> S16, Sample site 16</label><label class="row g8"><input type="checkbox" name="plant_18"> S18, Sample site 18</label><label class="row g8"><input type="checkbox" name="plant_19"> S19, Sample site 19</label><label class="row g8"><input type="checkbox" name="plant_20"> S20, Sample site 20</label><label class="row g8"><input type="checkbox" name="plant_21"> S21, Sample site 21</label><label class="row g8"><input type="checkbox" name="plant_24"> S24, Sample site 24</label><label class="row g8"><input type="checkbox" name="plant_26"> S26, Sample site 26</label><label class="row g8"><input type="checkbox" name="plant_29"> S29, Sample site 29</label><label class="row g8"><input type="checkbox" name="plant_1029"> S1029, Sample site 1029</label><label class="row g8"><input type="checkbox" name="plant_32"> S32, Sample site 32</label><label class="row g8"><input type="checkbox" name="plant_36"> S36, Sample site 36</label><label class="row g8"><input type="checkbox" name="plant_41"> S41, Sample site 41</label><label class="row g8"><input type="checkbox" name="plant_90"> S90, Sample site 90</label><label class="row g8"><input type="checkbox" name="plant_14"> S14, Sample site 14</label><label class="row g8"><input type="checkbox" name="plant_17"> S17, Sample site 17</label><label class="row g8"><input type="checkbox" name="plant_31"> S31, Sample site 31</label><label class="row g8"><input type="checkbox" name="plant_34"> S34, Sample site 34</label><label class="row g8"><input type="checkbox" name="plant_35"> S35, Sample site 35</label><label class="row g8"><input type="checkbox" name="plant_39"> S39, Sample site 39</label><label class="row g8"><input type="checkbox" name="plant_30"> S30, Sample site 30</label></div>
+  </fieldset>
+  <div><button class="btn primary" type="submit">Give package</button></div>
+</form>
+
+</div></main>
+</div>
+</body>
+</html>

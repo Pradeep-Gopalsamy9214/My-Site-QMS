@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customize home · QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html" aria-current="page"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-home"><div class="page">
+<div class="col g8"><div class="small muted"><a href="index.html">Home</a> / Customize</div><h1>Customize home</h1>
+<p class="muted">Tick what appears on your home page and number it to set the order. Only modules you can open are listed. Your choice is saved for you only.</p></div>
+
+
+<form class="col g16" method="post" action="not-in-preview.html">
+<section class="card"><div class="pad col g4"><h2>Modules</h2><p class="small muted">You are seeing the standard tiles.</p></div>
+  <div class="tablewrap"><table><thead><tr><th scope="col">Show</th><th scope="col">Order</th><th scope="col">Module</th></tr></thead><tbody>
+  <tr><td><input type="checkbox" id="t_1" name="t_documents" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_documents" value="1" aria-label="Order of Documents"></td><td><label for="t_1">Documents</label></td></tr><tr><td><input type="checkbox" id="t_2" name="t_templates" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_templates" value="2" aria-label="Order of Templates and forms"></td><td><label for="t_2">Templates and forms</label></td></tr><tr><td><input type="checkbox" id="t_3" name="t_car" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_car" value="3" aria-label="Order of Corrective actions (CAR)"></td><td><label for="t_3">Corrective actions (CAR)</label></td></tr><tr><td><input type="checkbox" id="t_4" name="t_ncr" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_ncr" value="4" aria-label="Order of Nonconformances (NCR)"></td><td><label for="t_4">Nonconformances (NCR)</label></td></tr><tr><td><input type="checkbox" id="t_5" name="t_lpa" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_lpa" value="5" aria-label="Order of Layered process audits"></td><td><label for="t_5">Layered process audits</label></td></tr><tr><td><input type="checkbox" id="t_6" name="t_audits" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_audits" value="6" aria-label="Order of Audits"></td><td><label for="t_6">Audits</label></td></tr><tr><td><input type="checkbox" id="t_7" name="t_equipment" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_equipment" value="7" aria-label="Order of Measuring Equipment &#38; Fixtures"></td><td><label for="t_7">Measuring Equipment &#38; Fixtures</label></td></tr><tr><td><input type="checkbox" id="t_8" name="t_certificates" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_certificates" value="8" aria-label="Order of Certificates"></td><td><label for="t_8">Certificates</label></td></tr><tr><td><input type="checkbox" id="t_9" name="t_records" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_records" value="9" aria-label="Order of All records"></td><td><label for="t_9">All records</label></td></tr><tr><td><input type="checkbox" id="t_10" name="t_reports" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_reports" value="10" aria-label="Order of Reports"></td><td><label for="t_10">Reports</label></td></tr><tr><td><input type="checkbox" id="t_11" name="t_dashboards" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_dashboards" value="11" aria-label="Order of Dashboards"></td><td><label for="t_11">Dashboards</label></td></tr><tr><td><input type="checkbox" id="t_12" name="t_help" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_help" value="12" aria-label="Order of Help and guides"></td><td><label for="t_12">Help and guides</label></td></tr><tr><td><input type="checkbox" id="t_13" name="t_inbox"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_inbox" value="13" aria-label="Order of Inbox"></td><td><label for="t_13">Inbox</label></td></tr><tr><td><input type="checkbox" id="t_14" name="t_notifications"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_notifications" value="14" aria-label="Order of Notifications"></td><td><label for="t_14">Notifications</label></td></tr><tr><td><input type="checkbox" id="t_15" name="t_contacts"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_contacts" value="15" aria-label="Order of Contacts"></td><td><label for="t_15">Contacts</label></td></tr><tr><td><input type="checkbox" id="t_16" name="t_messages"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_messages" value="16" aria-label="Order of Messages"></td><td><label for="t_16">Messages</label></td></tr><tr><td><input type="checkbox" id="t_17" name="t_admin"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_admin" value="17" aria-label="Order of Administration"></td><td><label for="t_17">Administration</label></td></tr><tr><td><input type="checkbox" id="t_18" name="t_area:Quality"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_area:Quality" value="18" aria-label="Order of Quality records (by process)"></td><td><label for="t_18">Quality records (by process)</label></td></tr><tr><td><input type="checkbox" id="t_19" name="t_area:Change Control"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_area:Change Control" value="19" aria-label="Order of Change Control records (by process)"></td><td><label for="t_19">Change Control records (by process)</label></td></tr><tr><td><input type="checkbox" id="t_20" name="t_area:APQP"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_area:APQP" value="20" aria-label="Order of APQP records (by process)"></td><td><label for="t_20">APQP records (by process)</label></td></tr><tr><td><input type="checkbox" id="t_21" name="t_area:Supplier Management"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_area:Supplier Management" value="21" aria-label="Order of Supplier Management records (by process)"></td><td><label for="t_21">Supplier Management records (by process)</label></td></tr><tr><td><input type="checkbox" id="t_22" name="t_area:Audits"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_area:Audits" value="22" aria-label="Order of Audits records (by process)"></td><td><label for="t_22">Audits records (by process)</label></td></tr><tr><td><input type="checkbox" id="t_23" name="t_area:Calibration &#38; Maintenance"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_area:Calibration &#38; Maintenance" value="23" aria-label="Order of Calibration &#38; Maintenance records (by process)"></td><td><label for="t_23">Calibration &#38; Maintenance records (by process)</label></td></tr><tr><td><input type="checkbox" id="t_24" name="t_area:Training"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_area:Training" value="24" aria-label="Order of Training records (by process)"></td><td><label for="t_24">Training records (by process)</label></td></tr><tr><td><input type="checkbox" id="t_25" name="t_area:Environmental"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_area:Environmental" value="25" aria-label="Order of Environmental records (by process)"></td><td><label for="t_25">Environmental records (by process)</label></td></tr><tr><td><input type="checkbox" id="t_26" name="t_area:Helpdesk"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_area:Helpdesk" value="26" aria-label="Order of Helpdesk records (by process)"></td><td><label for="t_26">Helpdesk records (by process)</label></td></tr>
+  </tbody></table></div></section>
+<section class="card"><div class="pad col g4"><h2>Favorites</h2><p class="small muted">Favorites you can no longer open are not listed.</p></div>
+  <p class="pad muted">No favorites yet. Add one below.</p></section>
+<div class="row g8"><button class="btn primary" type="submit">Save home page</button><button class="btn" type="submit" name="reset" value="1">Back to the standard tiles</button><a class="btn linkish" href="index.html">Cancel</a></div>
+</form>
+<section class="card pad col g12"><h2>Add a favorite</h2>
+  <form class="row g12 lp-addfav" method="post" action="not-in-preview.html">
+    <div class="field"><label for="fav-kind">Kind</label><select id="fav-kind" class="input" name="kind"><option value="record">Record</option><option value="document">Document</option><option value="report">Report</option><option value="filter">Saved filter</option></select></div>
+    <div class="field grow"><label for="fav-ref">Number, ID or list address</label><input id="fav-ref" class="input" name="ref" required maxlength="400" placeholder="CAPA-0001, DOC-0003, car-owner or /records?f=Overdue"></div>
+    <div class="field grow"><label for="fav-label">Name on your home page (optional)</label><input id="fav-label" class="input" name="label" maxlength="80"></div>
+    <button class="btn" type="submit">Add</button></form>
+  
+</section>
+</div></main>
+</div>
+</body>
+</html>

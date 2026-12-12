@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html" aria-current="page"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-account"><div class="page">
+<div class="col g4 narrowpage"><h1>Your Account</h1><p class="muted">Demo Admin, Quality manager. Employee number 1001. Username demo. Manager: None.</p></div>
+
+
+<form class="card pad col g16 narrowpage" method="post" action="not-in-preview.html">
+  <h2>Sign-In Email</h2>
+  <p class="muted">Optional. An email lets you use single sign-on and receive notifications.</p>
+  
+  <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" maxlength="120" placeholder="name@company.com" value="" required><span class="small muted">Single sign-on works when this matches your organization email.</span></div>
+  <div class="field"><label for="mailpw">Your password</label><input class="input" id="mailpw" name="password" type="password" autocomplete="current-password" required></div>
+  
+  
+  <div><button class="btn primary" type="submit">Save email</button></div>
+</form>
+<section class="card pad col g12 narrowpage">
+  <h2>Two-Step Verification</h2>
+  
+  <p class="muted">Add a second step to sign-in: a 6-digit code from an authenticator app on your phone.</p>
+  <div><a class="btn primary linkish" href="account~twostep.html">Set up two-step verification</a></div>
+  
+  
+  
+</section>
+<section class="card pad col g16 narrowpage" aria-labelledby="dlg-h">
+  <h2 id="dlg-h">Delegation</h2>
+  <p class="muted">Going away? Hand your approvals and record steps to someone who can do them, for up to 90 days. They sign in their own name, on behalf of you. Nobody shares a password. You can still act yourself, and you can end it early.</p>
+  
+  
+  
+  
+  
+  <form class="col g12" method="post" action="not-in-preview.html">
+    
+    <div class="field"><label for="dlg-to">Delegate to</label><select class="input" id="dlg-to" name="to" required><option value="">Choose a person</option><option value="S-1001">Priya Raman, Quality engineer</option><option value="S-1002">Daniel Okoye, Plant supervisor</option></select></div>
+    <div class="dlg-dates"><div class="field"><label for="dlg-from">First day</label><input class="input" id="dlg-from" name="from" type="date" min="2026-12-12" value="2026-12-12" required></div>
+      <div class="field"><label for="dlg-until">Last day</label><input class="input" id="dlg-until" name="until" type="date" min="2026-12-12" required></div></div>
+    <div class="field"><label for="dlg-note">Note (optional)</label><input class="input" id="dlg-note" name="note" maxlength="300" placeholder="For example: on vacation"></div>
+    <div><button class="btn primary" type="submit">Delegate</button></div>
+  </form>
+</section>
+<form class="card pad col g12 narrowpage" method="post" action="not-in-preview.html">
+  <h2>Reminder Emails</h2>
+  
+  <p class="muted">Reminders always appear under Notifications. Email is off for this workspace, so nothing is emailed.</p>
+  <label class="row g8"><input type="checkbox" name="email" checked> <b>Email me reminders</b></label>
+  
+  <div><button class="btn" type="submit">Save</button></div>
+</form>
+<form class="card pad col g16 narrowpage" method="post" action="not-in-preview.html">
+  <h2>Change Password</h2>
+  
+  <div class="field"><label for="current">Current password</label><input class="input" id="current" name="current" type="password" autocomplete="current-password" required></div>
+  <div class="field"><label for="new">New password</label><input class="input" id="new" name="new" type="password" autocomplete="new-password" required><span class="small muted">At least 12 characters, with letters and a number.</span></div>
+  <div class="field"><label for="again">New password again</label><input class="input" id="again" name="again" type="password" autocomplete="new-password" required></div>
+  
+  
+  <div><button class="btn primary" type="submit">Change password</button></div>
+</form>
+</div></main>
+</div>
+</body>
+</html>

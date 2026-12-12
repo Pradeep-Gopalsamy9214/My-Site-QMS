@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Report · QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html" aria-current="page"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-dashboards"><div class="page">
+<div class="col g8"><div class="small muted"><a href="reports.html">Reports</a> / Report</div><h1>New Report</h1></div>
+<section class="card pad col g16 repform">
+  <form class="row g8" method="get" action="not-in-preview.html">
+    
+    <input type="hidden" name="name" value="">
+    <div class="field grow"><label for="rep-src">Data</label><select id="rep-src" class="input" name="src"><option value="*" selected>All processes</option><option value="docs">Documents</option><option value="APQP">APQP</option><option value="AUD">Audit</option><option value="CAL">Calibration Record</option><option value="CC">Change Control</option><option value="CAPA">Corrective Action Request (CAR)</option><option value="CMP">Customer Complaint</option><option value="CQ">Customer Quote</option><option value="DCR">Document Change Request</option><option value="ENV">Environmental Incident</option><option value="HD">Helpdesk</option><option value="LPA">Layered Process Audit (LPA)</option><option value="AST">Measuring Equipment &#38; Fixtures</option><option value="NCR">Nonconformance Report</option><option value="RFQ">Request for Quote (RFQ)</option><option value="SUP">Supplier</option><option value="SA">Supplier Assessment</option><option value="PPAP">Supplier PPAP</option><option value="TRN">Training</option></select></div>
+    <button class="btn" type="submit">Use this data</button>
+  </form>
+  <form class="col g12" method="post" action="not-in-preview.html">
+    <input type="hidden" name="src" value="*"><input type="hidden" name="dash" value="">
+    
+    <div class="field"><label for="rep-name">Report name</label><input id="rep-name" class="input" name="name" maxlength="100" value="" required></div>
+    <div class="field"><label for="rep-filter">Which records</label><select id="rep-filter" class="input" name="filter"><option value="open" selected>Open records</option><option value="all">All records</option><option value="overdue">Overdue steps</option><option value="closed">Closed records</option><option value="approval">Waiting for approval</option><option value="mine">Records you own or opened</option></select></div>
+    <div class="field"><label for="rep-x">Group by</label><select id="rep-x" class="input" name="x"><option value="status">Status</option><option value="owner">Owner</option><option value="plant">Plant</option><option value="overdue">Overdue or on time</option><option value="priority">Priority</option><option value="month">Month opened</option><option value="year">Year opened</option><option value="moy">Month of the year opened</option><option value="dueweek">Due week</option><option value="assignee">Current assignee</option><option value="type">Process</option></select></div>
+    <div class="field"><label for="rep-stack">Split each bar by</label><select id="rep-stack" class="input" name="stack"><option value="" selected>None</option><option value="status">Status</option><option value="owner">Owner</option><option value="plant">Plant</option><option value="overdue">Overdue or on time</option><option value="priority">Priority</option><option value="month">Month opened</option><option value="year">Year opened</option><option value="moy">Month of the year opened</option><option value="dueweek">Due week</option><option value="assignee">Current assignee</option><option value="type">Process</option></select><span class="small muted">Not used by donut charts.</span></div>
+    <div class="field"><label for="rep-facet">One chart per</label><select id="rep-facet" class="input" name="facet"><option value="" selected>None: one chart</option><option value="status">Status</option><option value="owner">Owner</option><option value="plant">Plant</option><option value="overdue">Overdue or on time</option><option value="priority">Priority</option><option value="month">Month opened</option><option value="year">Year opened</option><option value="moy">Month of the year opened</option><option value="dueweek">Due week</option><option value="assignee">Current assignee</option><option value="type">Process</option></select><span class="small muted">A third variable, for example one chart per year.</span></div>
+    <fieldset class="accessbox col g8"><legend>Only items where</legend>
+      <div class="row g8"><div class="field grow"><label for="rep-where">Field</label><select id="rep-where" class="input" name="where_dim"><option value="" selected>No condition</option><option value="status">Status</option><option value="owner">Owner</option><option value="plant">Plant</option><option value="overdue">Overdue or on time</option><option value="priority">Priority</option><option value="month">Month opened</option><option value="year">Year opened</option><option value="moy">Month of the year opened</option><option value="dueweek">Due week</option><option value="assignee">Current assignee</option><option value="type">Process</option></select></div>
+      <div class="field grow"><label for="rep-whereval">Is exactly</label><input id="rep-whereval" class="input" name="where_val" maxlength="100" value=""></div></div>
+      <span class="small muted">For example Plant is exactly P1, or CAR type is exactly Supplier.</span></fieldset>
+    <fieldset class="accessbox col g8"><legend>Table columns</legend><p class="small muted">Leave all unticked for the standard columns: plant, status, owner, current assignee, next action, due date and created date.</p>
+      <div class="colpick"><label class="row g8"><input type="checkbox" name="cols" value="title"> Title</label><label class="row g8"><input type="checkbox" name="cols" value="state"> Open, overdue, closed or cancelled</label><label class="row g8"><input type="checkbox" name="cols" value="next"> Next action</label><label class="row g8"><input type="checkbox" name="cols" value="assignee"> Current assignee</label><label class="row g8"><input type="checkbox" name="cols" value="due"> Due date</label><label class="row g8"><input type="checkbox" name="cols" value="created"> Created</label><label class="row g8"><input type="checkbox" name="cols" value="status"> Status</label><label class="row g8"><input type="checkbox" name="cols" value="owner"> Owner</label><label class="row g8"><input type="checkbox" name="cols" value="plant"> Plant</label><label class="row g8"><input type="checkbox" name="cols" value="overdue"> Overdue or on time</label><label class="row g8"><input type="checkbox" name="cols" value="priority"> Priority</label><label class="row g8"><input type="checkbox" name="cols" value="month"> Month opened</label><label class="row g8"><input type="checkbox" name="cols" value="year"> Year opened</label><label class="row g8"><input type="checkbox" name="cols" value="moy"> Month of the year opened</label><label class="row g8"><input type="checkbox" name="cols" value="dueweek"> Due week</label><label class="row g8"><input type="checkbox" name="cols" value="type"> Process</label></div></fieldset>
+    <div class="field"><label for="rep-kind">Chart</label><select id="rep-kind" class="input" name="kind"><option value="bar" selected>Bar chart</option><option value="donut">Donut chart</option></select></div>
+    <div class="row g8"><button class="btn primary" type="submit">Create report</button><a class="btn linkish" href="reports.html">Cancel</a></div>
+  </form>
+</section>
+</div></main>
+</div>
+</body>
+</html>

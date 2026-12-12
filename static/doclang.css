@@ -1,0 +1,21 @@
+/* Language menu and in-page document preview. */
+.langmenu{position:relative}
+.langmenu > summary{list-style:none;display:inline-flex;align-items:center;gap:6px}
+.langmenu > summary::-webkit-details-marker{display:none}
+.langmenu > summary::after{content:"\25BE";font-size:11px}
+.langpop{position:absolute;z-index:20;margin-top:6px;min-width:340px;max-width:440px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.langitems{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.langitem{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:8px;border:1px solid var(--line)}
+.langitem.cur{border-color:var(--border)}
+.langpref{flex-wrap:wrap;align-items:center}
+.langpref .input{width:auto}
+.langkiosk .langpop{min-width:340px}
+.langkiosk .btn.sm{font-size:16px;padding:8px 14px}
+.docpreview{border:1px solid var(--line);border-radius:10px;padding:12px}
+.pvhead{font-size:17px;margin:0}
+.pvframe{width:100%;height:560px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.pvframe.pvbig{height:88vh}
+.pvimg{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.pvtext{max-height:520px;overflow:auto;padding:4px 2px}
+.uppv{margin-top:6px}
+.uppv .pvframe{height:420px}

@@ -1,0 +1,10 @@
+/* Sign in with Microsoft: button, divider and the Admin status panel. */
+.sso-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;color:var(--text)}
+.sso-logo{flex:none}
+.sso-or{display:flex;align-items:center;gap:10px;margin:2px 0}
+.sso-or::before,.sso-or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.sso-panel{margin-top:16px}
+.sso-facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}
+.sso-facts dt{font-weight:600}
+.sso-facts dd{margin:0}
+@media (max-width:620px){.sso-facts{grid-template-columns:1fr}.sso-facts dd{margin-bottom:6px}}

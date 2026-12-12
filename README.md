@@ -1,5 +1,7 @@
 # My site QMS Workspace
 
-A demonstration of a quality management workspace: controlled documents, quality records and approvals.
+A read-only preview of the QMS Workspace screens: controlled documents, quality records, approvals, audits, LPA and reports.
 
-Open the site from this repository's GitHub Pages address. It runs entirely in your browser. Nothing you enter is sent anywhere, and nothing is shared between visitors. It is a working model for demonstration, not production software, and it holds no real data.
+Open it from this repository's GitHub Pages address. Every page was captured from a test copy of the site loaded with sample data, so the people, plants, documents and records are made up. Forms and buttons do not save anything, and nothing you type is sent anywhere.
+
+The working site runs privately and is not published here. This preview is refreshed whenever the site changes.

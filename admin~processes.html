@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html" aria-current="page"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-admin"><div class="page">
+<div class="col g4"><h1>Admin</h1><p class="muted">Accounts, plants, approval routes, processes, security and the audit trail.</p></div>
+<nav class="row g8 admintabs" aria-label="Admin sections">
+  <a class="btn sm linkish" href="admin~users.html">Users and Roles</a>
+  <a class="btn sm linkish" href="admin~plants.html">Plants and Categories</a>
+  <a class="btn sm linkish" href="admin~packages.html">Role Packages</a>
+  <a class="btn sm linkish" href="admin~owners.html">Owners and Approvers</a>
+  <a class="btn sm linkish" href="admin~routes.html">Approval Routes</a>
+  <a class="btn sm linkish" href="admin~doc-numbers.html">Document Numbers</a>
+  <a class="btn sm linkish" href="admin~jobs.html">Jobs and Processes</a>
+  <a class="btn sm linkish primary" href="admin~processes.html">Processes</a>
+  <a class="btn sm linkish" href="admin~car.html">CAR Settings</a>
+  <a class="btn sm linkish" href="admin~columns.html">List Columns</a>
+  <a class="btn sm linkish" href="admin~security.html">Security</a>
+  <a class="btn sm linkish" href="not-in-preview.html">Kiosks</a>
+  <a class="btn sm linkish" href="admin~delegations.html">Delegations</a>
+  <a class="btn sm linkish" href="admin~reminders.html">Reminders</a>
+  <a class="btn sm linkish" href="admin~review-intervals.html">Review Intervals</a>
+  <a class="btn sm linkish" href="lpa~admin.html">LPA</a>
+  <a class="btn sm linkish" href="admin~audit.html">Audit Trail</a>
+</nav>
+<section class="card">
+  <div class="row between g12 pad"><div class="col g4"><h2>Process Templates</h2><p class="muted small">Each process has its own statuses and checklist fields. Changes apply to records opened afterwards.</p></div>
+    <details class="inlinebox"><summary class="btn primary">New process template</summary>
+      <form class="col g8 newproc" method="post" action="not-in-preview.html">
+        <div class="field"><label for="pname">Process name</label><input class="input" id="pname" name="name" maxlength="60" value="" required></div>
+        <div class="field"><label for="pcode">Short code</label><input class="input codebox" id="pcode" name="code" maxlength="6" value="" required><span class="small muted">2 to 6 letters. Record numbers start with it, for example ABC-0001.</span></div>
+        
+        <button class="btn primary" type="submit">Create process</button></form></details></div>
+  
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Process name</th><th scope="col">Code</th><th scope="col">Home section</th><th scope="col">Active records</th><th scope="col">Total records</th><th scope="col">Statuses</th><th scope="col">Fields</th><th scope="col">Type</th></tr></thead>
+    <tbody><tr><td><a href="admin~processes~APQP.html">APQP</a></td>
+      <td class="mono">APQP</td><td>APQP</td><td>1</td><td>1</td><td>12</td><td>6</td><td>Built in</td></tr><tr><td><a href="admin~processes~AUD.html">Audit</a></td>
+      <td class="mono">AUD</td><td>Audits</td><td>2</td><td>2</td><td>4</td><td>4</td><td>Built in</td></tr><tr><td><a href="admin~processes~CAL.html">Calibration Record</a></td>
+      <td class="mono">CAL</td><td>Calibration &#38; Maintenance</td><td>0</td><td>0</td><td>3</td><td>7</td><td>Built in</td></tr><tr><td><a href="admin~processes~CC.html">Change Control</a></td>
+      <td class="mono">CC</td><td>Change Control</td><td>2</td><td>2</td><td>5</td><td>4</td><td>Built in</td></tr><tr><td><a href="admin~processes~CAPA.html">Corrective Action Request (CAR)</a></td>
+      <td class="mono">CAPA</td><td>Quality</td><td>9</td><td>11</td><td>6</td><td>9</td><td>Built in</td></tr><tr><td><a href="admin~processes~CMP.html">Customer Complaint</a></td>
+      <td class="mono">CMP</td><td>Quality</td><td>2</td><td>3</td><td>4</td><td>2</td><td>Built in</td></tr><tr><td><a href="admin~processes~CQ.html">Customer Quote</a></td>
+      <td class="mono">CQ</td><td>APQP</td><td>0</td><td>0</td><td>4</td><td>3</td><td>Built in</td></tr><tr><td><a href="admin~processes~DCR.html">Document Change Request</a></td>
+      <td class="mono">DCR</td><td>Change Control</td><td>2</td><td>2</td><td>4</td><td>2</td><td>Built in</td></tr><tr><td><a href="admin~processes~ENV.html">Environmental Incident</a></td>
+      <td class="mono">ENV</td><td>Environmental</td><td>0</td><td>0</td><td>4</td><td>3</td><td>Built in</td></tr><tr><td><a href="admin~processes~HD.html">Helpdesk</a></td>
+      <td class="mono">HD</td><td>Helpdesk</td><td>0</td><td>0</td><td>4</td><td>3</td><td>Built in</td></tr><tr><td><a href="admin~processes~LPA.html">Layered Process Audit (LPA)</a></td>
+      <td class="mono">LPA</td><td>Audits</td><td>15</td><td>57</td><td>3</td><td>4</td><td>Built in</td></tr><tr><td><a href="admin~processes~AST.html">Measuring Equipment &#38; Fixtures</a></td>
+      <td class="mono">AST</td><td>Calibration &#38; Maintenance</td><td>7</td><td>7</td><td>3</td><td>7</td><td>Built in</td></tr><tr><td><a href="admin~processes~NCR.html">Nonconformance Report</a></td>
+      <td class="mono">NCR</td><td>Quality</td><td>4</td><td>4</td><td>4</td><td>3</td><td>Built in</td></tr><tr><td><a href="admin~processes~RFQ.html">Request for Quote (RFQ)</a></td>
+      <td class="mono">RFQ</td><td>Supplier Management</td><td>0</td><td>0</td><td>4</td><td>3</td><td>Built in</td></tr><tr><td><a href="admin~processes~SUP.html">Supplier</a></td>
+      <td class="mono">SUP</td><td>Supplier Management</td><td>0</td><td>0</td><td>4</td><td>4</td><td>Built in</td></tr><tr><td><a href="admin~processes~SA.html">Supplier Assessment</a></td>
+      <td class="mono">SA</td><td>Supplier Management</td><td>0</td><td>0</td><td>4</td><td>3</td><td>Built in</td></tr><tr><td><a href="admin~processes~PPAP.html">Supplier PPAP</a></td>
+      <td class="mono">PPAP</td><td>Supplier Management</td><td>0</td><td>0</td><td>4</td><td>3</td><td>Built in</td></tr><tr><td><a href="admin~processes~TRN.html">Training</a></td>
+      <td class="mono">TRN</td><td>Training</td><td>1</td><td>1</td><td>4</td><td>4</td><td>Built in</td></tr></tbody>
+  </table></div>
+</section>
+</div></main>
+</div>
+</body>
+</html>

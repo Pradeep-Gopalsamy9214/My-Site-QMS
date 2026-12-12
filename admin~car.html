@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html" aria-current="page"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-admin"><div class="page">
+<div class="col g4"><h1>Admin</h1><p class="muted">Accounts, plants, approval routes, processes, security and the audit trail.</p></div>
+<nav class="row g8 admintabs" aria-label="Admin sections">
+  <a class="btn sm linkish" href="admin~users.html">Users and Roles</a>
+  <a class="btn sm linkish" href="admin~plants.html">Plants and Categories</a>
+  <a class="btn sm linkish" href="admin~packages.html">Role Packages</a>
+  <a class="btn sm linkish" href="admin~owners.html">Owners and Approvers</a>
+  <a class="btn sm linkish" href="admin~routes.html">Approval Routes</a>
+  <a class="btn sm linkish" href="admin~doc-numbers.html">Document Numbers</a>
+  <a class="btn sm linkish" href="admin~jobs.html">Jobs and Processes</a>
+  <a class="btn sm linkish" href="admin~processes.html">Processes</a>
+  <a class="btn sm linkish primary" href="admin~car.html">CAR Settings</a>
+  <a class="btn sm linkish" href="admin~columns.html">List Columns</a>
+  <a class="btn sm linkish" href="admin~security.html">Security</a>
+  <a class="btn sm linkish" href="not-in-preview.html">Kiosks</a>
+  <a class="btn sm linkish" href="admin~delegations.html">Delegations</a>
+  <a class="btn sm linkish" href="admin~reminders.html">Reminders</a>
+  <a class="btn sm linkish" href="admin~review-intervals.html">Review Intervals</a>
+  <a class="btn sm linkish" href="lpa~admin.html">LPA</a>
+  <a class="btn sm linkish" href="admin~audit.html">Audit Trail</a>
+</nav>
+
+
+<form class="col g16" method="post" action="not-in-preview.html">
+  <section class="card pad col g12"><h2>CAR Picklists</h2>
+    <p class="muted small">One entry per line. People choose from these lists when they open a corrective action. Changing a list does not change CARs that are already open.</p>
+    <div class="field"><label for="clauses">IATF 16949 and ISO 14001 clauses</label><textarea class="input tall" id="clauses" name="clauses" rows="10">IATF 16949 4.4.1.2 Product safety
+IATF 16949 7.1.5.1.1 Measurement systems analysis
+IATF 16949 7.1.5.2.1 Calibration and verification records
+IATF 16949 7.2.1 Competence
+IATF 16949 7.5.3.2.1 Record retention
+IATF 16949 8.3.3.3 Special characteristics
+IATF 16949 8.4.1.2 Supplier selection process
+IATF 16949 8.4.2.4 Supplier monitoring
+IATF 16949 8.5.1.1 Control plan
+IATF 16949 8.5.1.2 Standardized work
+IATF 16949 8.5.1.3 Verification of job set-ups
+IATF 16949 8.5.1.5 Total productive maintenance
+IATF 16949 8.5.2.1 Identification and traceability
+IATF 16949 8.5.6.1 Control of changes
+IATF 16949 8.6.2 Layout inspection and functional testing
+IATF 16949 8.7.1.4 Control of reworked product
+IATF 16949 9.2.2.3 Manufacturing process audit
+IATF 16949 10.2.3 Problem solving
+IATF 16949 10.2.4 Error-proofing
+IATF 16949 10.2.6 Customer complaints and field failure test analysis
+ISO 14001 6.1.3 Compliance obligations
+ISO 14001 8.1 Operational planning and control
+ISO 14001 8.2 Emergency preparedness and response
+ISO 14001 10.2 Nonconformity and corrective action</textarea></div>
+    <div class="field"><label for="processes">Processes</label><textarea class="input tall" id="processes" name="processes" rows="6">Receiving
+Pretreatment
+Painting
+Curing
+Inspection
+Packing and shipping
+Maintenance
+Laboratory
+Other</textarea></div>
+  </section>
+  <section class="card pad col g12"><h2>Planned Due Dates</h2>
+    <p class="muted small">Days after the date the CAR is opened. Every step gets its due date when the CAR is created, and the owner is reminded, by notification and by email when it is set up, when a step becomes overdue. A Customer CAR's customer response is due on the customer's due date.</p>
+    <div class="cargrid"><fieldset class="carfs"><legend>Formal</legend>
+      <div class="row g8 dayrow"><label class="grow small" for="d_Formal_0">D1 Team</label><input class="input ordbox" id="d_Formal_0" name="d_Formal_0" type="number" min="0" max="365" value="1" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Formal_1">D2 Problem description</label><input class="input ordbox" id="d_Formal_1" name="d_Formal_1" type="number" min="0" max="365" value="2" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Formal_2">D3 Containment</label><input class="input ordbox" id="d_Formal_2" name="d_Formal_2" type="number" min="0" max="365" value="5" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Formal_3">D4 Root cause analysis</label><input class="input ordbox" id="d_Formal_3" name="d_Formal_3" type="number" min="0" max="365" value="10" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Formal_4">D4 Approve the root cause</label><input class="input ordbox" id="d_Formal_4" name="d_Formal_4" type="number" min="0" max="365" value="12" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Formal_5">D5 Corrective actions</label><input class="input ordbox" id="d_Formal_5" name="d_Formal_5" type="number" min="0" max="365" value="15" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Formal_6">D6 Implement and validate the actions</label><input class="input ordbox" id="d_Formal_6" name="d_Formal_6" type="number" min="0" max="365" value="30" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Formal_7">D7 Verify effectiveness and prevent recurrence</label><input class="input ordbox" id="d_Formal_7" name="d_Formal_7" type="number" min="0" max="365" value="45" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Formal_8">D8 Final approval and close</label><input class="input ordbox" id="d_Formal_8" name="d_Formal_8" type="number" min="0" max="365" value="60" required><span class="small muted">days</span></div>
+    </fieldset><fieldset class="carfs"><legend>Customer</legend>
+      <div class="row g8 dayrow"><label class="grow small" for="d_Customer_0">D1 Team</label><input class="input ordbox" id="d_Customer_0" name="d_Customer_0" type="number" min="0" max="365" value="1" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Customer_1">D2 Customer complaint description</label><input class="input ordbox" id="d_Customer_1" name="d_Customer_1" type="number" min="0" max="365" value="2" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Customer_2">D3 Containment, including stock at the customer</label><input class="input ordbox" id="d_Customer_2" name="d_Customer_2" type="number" min="0" max="365" value="5" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Customer_3">D4 Root cause analysis</label><input class="input ordbox" id="d_Customer_3" name="d_Customer_3" type="number" min="0" max="365" value="10" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Customer_4">D4 Approve the root cause</label><input class="input ordbox" id="d_Customer_4" name="d_Customer_4" type="number" min="0" max="365" value="12" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Customer_5">D5 Corrective actions</label><input class="input ordbox" id="d_Customer_5" name="d_Customer_5" type="number" min="0" max="365" value="15" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Customer_6">Customer response</label><input class="input ordbox" id="d_Customer_6" name="d_Customer_6" type="number" min="0" max="365" value="20" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Customer_7">D6 Implement and validate the actions</label><input class="input ordbox" id="d_Customer_7" name="d_Customer_7" type="number" min="0" max="365" value="30" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Customer_8">D7 Verify effectiveness and prevent recurrence</label><input class="input ordbox" id="d_Customer_8" name="d_Customer_8" type="number" min="0" max="365" value="45" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Customer_9">D8 Final approval and close</label><input class="input ordbox" id="d_Customer_9" name="d_Customer_9" type="number" min="0" max="365" value="60" required><span class="small muted">days</span></div>
+    </fieldset><fieldset class="carfs"><legend>Audit</legend>
+      <div class="row g8 dayrow"><label class="grow small" for="d_Audit_0">D1 Team</label><input class="input ordbox" id="d_Audit_0" name="d_Audit_0" type="number" min="0" max="365" value="1" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Audit_1">D2 Audit finding</label><input class="input ordbox" id="d_Audit_1" name="d_Audit_1" type="number" min="0" max="365" value="2" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Audit_2">D3 Correction and containment</label><input class="input ordbox" id="d_Audit_2" name="d_Audit_2" type="number" min="0" max="365" value="5" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Audit_3">D4 Root cause analysis</label><input class="input ordbox" id="d_Audit_3" name="d_Audit_3" type="number" min="0" max="365" value="10" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Audit_4">D4 Auditor accepts the root cause</label><input class="input ordbox" id="d_Audit_4" name="d_Audit_4" type="number" min="0" max="365" value="12" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Audit_5">D5 Corrective actions</label><input class="input ordbox" id="d_Audit_5" name="d_Audit_5" type="number" min="0" max="365" value="15" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Audit_6">D6 Implement and validate the actions</label><input class="input ordbox" id="d_Audit_6" name="d_Audit_6" type="number" min="0" max="365" value="30" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Audit_7">D7 Verify effectiveness</label><input class="input ordbox" id="d_Audit_7" name="d_Audit_7" type="number" min="0" max="365" value="45" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Audit_8">D8 Auditor closes the finding</label><input class="input ordbox" id="d_Audit_8" name="d_Audit_8" type="number" min="0" max="365" value="60" required><span class="small muted">days</span></div>
+    </fieldset><fieldset class="carfs"><legend>Informal</legend>
+      <div class="row g8 dayrow"><label class="grow small" for="d_Informal_0">Describe the problem</label><input class="input ordbox" id="d_Informal_0" name="d_Informal_0" type="number" min="0" max="365" value="2" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Informal_1">Root cause</label><input class="input ordbox" id="d_Informal_1" name="d_Informal_1" type="number" min="0" max="365" value="10" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Informal_2">Corrective action</label><input class="input ordbox" id="d_Informal_2" name="d_Informal_2" type="number" min="0" max="365" value="15" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Informal_3">Verify and close</label><input class="input ordbox" id="d_Informal_3" name="d_Informal_3" type="number" min="0" max="365" value="30" required><span class="small muted">days</span></div>
+    </fieldset><fieldset class="carfs"><legend>Supplier</legend>
+      <div class="row g8 dayrow"><label class="grow small" for="d_Supplier_0">Describe the problem</label><input class="input ordbox" id="d_Supplier_0" name="d_Supplier_0" type="number" min="0" max="365" value="2" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Supplier_1">Supplier containment</label><input class="input ordbox" id="d_Supplier_1" name="d_Supplier_1" type="number" min="0" max="365" value="5" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Supplier_2">Supplier root cause</label><input class="input ordbox" id="d_Supplier_2" name="d_Supplier_2" type="number" min="0" max="365" value="10" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Supplier_3">Review the supplier response</label><input class="input ordbox" id="d_Supplier_3" name="d_Supplier_3" type="number" min="0" max="365" value="12" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Supplier_4">Supplier corrective action</label><input class="input ordbox" id="d_Supplier_4" name="d_Supplier_4" type="number" min="0" max="365" value="15" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Supplier_5">Verify effectiveness and close</label><input class="input ordbox" id="d_Supplier_5" name="d_Supplier_5" type="number" min="0" max="365" value="45" required><span class="small muted">days</span></div>
+    </fieldset><fieldset class="carfs"><legend>Simple ICN</legend>
+      <div class="row g8 dayrow"><label class="grow small" for="d_Simple_ICN_0">Describe the issue</label><input class="input ordbox" id="d_Simple_ICN_0" name="d_Simple_ICN_0" type="number" min="0" max="365" value="2" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Simple_ICN_1">Correct it</label><input class="input ordbox" id="d_Simple_ICN_1" name="d_Simple_ICN_1" type="number" min="0" max="365" value="5" required><span class="small muted">days</span></div><div class="row g8 dayrow"><label class="grow small" for="d_Simple_ICN_2">Confirm and close</label><input class="input ordbox" id="d_Simple_ICN_2" name="d_Simple_ICN_2" type="number" min="0" max="365" value="7" required><span class="small muted">days</span></div>
+    </fieldset></div>
+  </section>
+  <div class="row g8 endrow"><button class="btn primary" type="submit">Save CAR settings</button></div>
+</form>
+</div></main>
+</div>
+</body>
+</html>

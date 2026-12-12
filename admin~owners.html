@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html" aria-current="page"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-admin"><div class="page">
+<div class="col g4"><h1>Admin</h1><p class="muted">Accounts, plants, approval routes, processes, security and the audit trail.</p></div>
+<nav class="row g8 admintabs" aria-label="Admin sections">
+  <a class="btn sm linkish" href="admin~users.html">Users and Roles</a>
+  <a class="btn sm linkish" href="admin~plants.html">Plants and Categories</a>
+  <a class="btn sm linkish" href="admin~packages.html">Role Packages</a>
+  <a class="btn sm linkish primary" href="admin~owners.html">Owners and Approvers</a>
+  <a class="btn sm linkish" href="admin~routes.html">Approval Routes</a>
+  <a class="btn sm linkish" href="admin~doc-numbers.html">Document Numbers</a>
+  <a class="btn sm linkish" href="admin~jobs.html">Jobs and Processes</a>
+  <a class="btn sm linkish" href="admin~processes.html">Processes</a>
+  <a class="btn sm linkish" href="admin~car.html">CAR Settings</a>
+  <a class="btn sm linkish" href="admin~columns.html">List Columns</a>
+  <a class="btn sm linkish" href="admin~security.html">Security</a>
+  <a class="btn sm linkish" href="not-in-preview.html">Kiosks</a>
+  <a class="btn sm linkish" href="admin~delegations.html">Delegations</a>
+  <a class="btn sm linkish" href="admin~reminders.html">Reminders</a>
+  <a class="btn sm linkish" href="admin~review-intervals.html">Review Intervals</a>
+  <a class="btn sm linkish" href="lpa~admin.html">LPA</a>
+  <a class="btn sm linkish" href="admin~audit.html">Audit Trail</a>
+</nav>
+
+
+<section class="card pad col g12">
+  <h2>Owners and Approvers</h2>
+  <p class="muted">Who owns each process area and who approves at each level, by plant, country and department. Each entry holds the person's name; link it to their user account so they can approve. 160 of 160 entries have no account yet.</p>
+  <form class="col g8" method="post" action="not-in-preview.html">
+    
+    <label class="row g8"><input type="checkbox" name="use_for_routes" checked> <b>Build document approval routes from this list</b></label>
+    <p class="small muted">A document then goes to the preliminary department approver (IT 1st approver, or Maintenance by region), the department approver (IT 2nd approver, Maintenance, or HR and Health &amp; Safety by country), and finally Quality (plant quality, or the Quality System Manager for corporate documents) or Environmental. A route set for the document's plant under Approval Routes still overrides this list, and the default route is used when the list has nobody for a level. A document cannot be sent while someone on its route has no account.</p>
+    <div><button class="btn primary" type="submit">Save</button></div>
+  </form>
+  <form class="row g8" method="post" action="not-in-preview.html">
+    
+    <button class="btn" type="submit">Load the group plant list</button>
+    <span class="small muted">Every group plant is in the plant list.</span>
+  </form>
+</section>
+
+<section class="card pad col g12" id="managers">
+  <h2>System Managers</h2>
+  <p class="small muted">Final approvers: Quality for corporate documents, Environmental for environmental documents.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Area</th><th scope="col">Person</th></tr></thead>
+    <tbody><tr><th scope="row">Quality System Manager</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Sam Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~43.html" aria-label="Change Sam Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Environmental System Manager</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~44.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="card pad col g12" id="process">
+  <h2>Process Owners</h2>
+  <p class="small muted">The owner of each process area.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Area</th><th scope="col">Person</th></tr></thead>
+    <tbody><tr><th scope="row">APQP</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Skyler Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~1.html" aria-label="Change Skyler Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Design Control</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Parker Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~2.html" aria-label="Change Parker Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Business Planning / Management Review</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Jamie Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~3.html" aria-label="Change Jamie Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Continual Improvement</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Emerson Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~4.html" aria-label="Change Emerson Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Corrective Action Preventive Action</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Sam Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~5.html" aria-label="Change Sam Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Environmental</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  <span class="small muted">Environmental System Manager</span>
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~6.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Internal Audit</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Sam Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~8.html" aria-label="Change Sam Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Production</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Sam Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~10.html" aria-label="Change Sam Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Purchasing</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Alex Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~11.html" aria-label="Change Alex Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Quality</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Sam Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~12.html" aria-label="Change Sam Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">QMS Documentation</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Sam Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~13.html" aria-label="Change Sam Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Quoting / Contract Review</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Morgan Hughes</b></span>
+  <span class="small muted">Sales</span>
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~14.html" aria-label="Change Morgan Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Shipping &#38; Receiving</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Sam Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~15.html" aria-label="Change Sam Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Supply Chain</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Alex Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~16.html" aria-label="Change Alex Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Tooling &#38; Calibration</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Sam Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~17.html" aria-label="Change Sam Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Warranty</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~18.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Maintenance</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Jamie Brennan</b></span>
+  <span class="small muted">Department approver</span>
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~9.html" aria-label="Change Jamie Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Information Technology</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Taylor Brennan</b></span>
+  <span class="small muted">Approvers by sub-area as per Taylor Brennan</span>
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~7.html" aria-label="Change Taylor Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Human Resources</th><td><div class="col g8"><span class="muted small">Not set</span></div></td></tr><tr><th scope="row">Health &#38; Safety</th><td><div class="col g8"><span class="muted small">Not set</span></div></td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="card pad col g12" id="it">
+  <h2>Information Technology</h2>
+  <p class="small muted">Each IT sub-area has a 1st approver (preliminary) and a 2nd approver (department). IT documents then go to Quality.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Area</th><th scope="col">Person</th></tr></thead>
+    <tbody><tr><th scope="row">Infrastructure: 1st approver</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Riley Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~19.html" aria-label="Change Riley Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Infrastructure: 2nd approver</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Rowan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~20.html" aria-label="Change Rowan Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Data &#38; BI: 1st approver</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Drew Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~21.html" aria-label="Change Drew Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Data &#38; BI: 2nd approver</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Rowan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~22.html" aria-label="Change Rowan Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Plant Systems: 1st approver</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Parker Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~23.html" aria-label="Change Parker Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Plant Systems: 2nd approver</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Taylor Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~24.html" aria-label="Change Taylor Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Service Desk: 1st approver</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Morgan Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~25.html" aria-label="Change Morgan Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Service Desk: 2nd approver</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Rowan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~26.html" aria-label="Change Rowan Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Mexico: 1st approver</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Emerson Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~27.html" aria-label="Change Emerson Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Mexico: 2nd approver</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Taylor Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~28.html" aria-label="Change Taylor Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Applications: 1st approver</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Emerson Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~29.html" aria-label="Change Emerson Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Applications: 2nd approver</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Rowan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~30.html" aria-label="Change Rowan Brennan">Change</a></span>
+  
+</div></div></td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="card pad col g12" id="maint">
+  <h2>Maintenance</h2>
+  <p class="small muted">A preliminary approver for the plant&#39;s region, then the department approver, then Quality.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Area</th><th scope="col">Person</th></tr></thead>
+    <tbody><tr><th scope="row">Department approver</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Jamie Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~31.html" aria-label="Change Jamie Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Preliminary approver: USA &#38; Canada</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Drew Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~32.html" aria-label="Change Drew Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Preliminary approver: Mexico</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Drew Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~33.html" aria-label="Change Drew Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Preliminary approver: Sample site</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Riley Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~34.html" aria-label="Change Riley Hughes">Change</a></span>
+  
+</div></div></td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="card pad col g12" id="hr">
+  <h2>Human Resources</h2>
+  <p class="small muted">No preliminary step: the department approver for the plant&#39;s country, then Quality.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Area</th><th scope="col">Person</th></tr></thead>
+    <tbody><tr><th scope="row">Canada</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Reese Brennan</b></span>
+  <span class="small muted">No preliminary step for HR</span>
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~35.html" aria-label="Change Reese Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">USA</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Taylor Brennan</b> <span class="small muted">As of August 20, 2026</span></span>
+  <span class="small muted">No preliminary step for HR</span>
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~36.html" aria-label="Change Taylor Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Mexico</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Quinn Brennan</b></span>
+  <span class="small muted">No preliminary step for HR</span>
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~37.html" aria-label="Change Quinn Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Sample site</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Taylor Brennan</b></span>
+  <span class="small muted">No preliminary step for HR</span>
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~38.html" aria-label="Change Taylor Brennan">Change</a></span>
+  
+</div></div></td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="card pad col g12" id="hs">
+  <h2>Health &#38; Safety</h2>
+  <p class="small muted">The department approver for the plant&#39;s country, then Quality.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Area</th><th scope="col">Person</th></tr></thead>
+    <tbody><tr><th scope="row">Canada</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Skyler Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~39.html" aria-label="Change Skyler Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">USA</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Skyler Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~40.html" aria-label="Change Skyler Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Mexico</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Quinn Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~41.html" aria-label="Change Quinn Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">Sample site</th><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Taylor Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~42.html" aria-label="Change Taylor Brennan">Change</a></span>
+  
+</div></div></td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="card pad col g12" id="plants">
+  <h2>Plants</h2>
+  <p class="small muted">Plant quality approves plant documents. The CAR approver gets the approval steps of corrective actions, and the asset approver those of assets and calibrations, once linked to an account.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Plant</th><th scope="col">Plant manager</th><th scope="col">Plant quality</th><th scope="col">CAR approver</th><th scope="col">Asset and calibration approver</th></tr></thead>
+    <tbody><tr><th scope="row">HQ, Head office</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b> <span class="small muted">As of September 18, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~45.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b> <span class="small muted">As of September 18, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~74.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b> <span class="small muted">As of September 18, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~75.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b> <span class="small muted">As of September 18, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~76.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S5, Sample site 5</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Quinn Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~46.html" aria-label="Change Quinn Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Morgan Hughes</b> <span class="small muted">As of July 1, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~77.html" aria-label="Change Morgan Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Morgan Hughes</b> <span class="small muted">As of July 1, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~78.html" aria-label="Change Morgan Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Morgan Hughes</b> <span class="small muted">As of July 1, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~79.html" aria-label="Change Morgan Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S1005, Sample site 1005</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Sam Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~47.html" aria-label="Change Sam Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Rowan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~80.html" aria-label="Change Rowan Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Rowan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~81.html" aria-label="Change Rowan Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Rowan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~82.html" aria-label="Change Rowan Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S23, Sample site 23</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Quinn Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~48.html" aria-label="Change Quinn Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~83.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~84.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~85.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S40, Sample site 40</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Rowan Brennan</b> <span class="small muted">As of September 11, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~49.html" aria-label="Change Rowan Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~86.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~87.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~88.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S8, Sample site 8</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~50.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div><div class="col g4 ownperson">
+  <span><b>Skyler Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~51.html" aria-label="Change Skyler Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Morgan Hughes</b> <span class="small muted">As of July 1, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~89.html" aria-label="Change Morgan Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Morgan Hughes</b> <span class="small muted">As of July 1, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~90.html" aria-label="Change Morgan Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Morgan Hughes</b> <span class="small muted">As of July 1, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~91.html" aria-label="Change Morgan Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S1008, Sample site 1008</th>
+      <td><div class="col g8"><span class="muted small">Not set</span></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Rowan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~92.html" aria-label="Change Rowan Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Rowan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~93.html" aria-label="Change Rowan Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Rowan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~94.html" aria-label="Change Rowan Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S9, Sample site 9</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Morgan Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~52.html" aria-label="Change Morgan Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~95.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~96.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~97.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S11, Sample site 11</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~53.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~98.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~99.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~100.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S12, Sample site 12</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Reese Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~54.html" aria-label="Change Reese Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~101.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~102.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~103.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S16, Sample site 16</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Sam Hughes</b> <span class="small muted">As of September 23, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~55.html" aria-label="Change Sam Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~104.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~105.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~106.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S18, Sample site 18</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Alex Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~56.html" aria-label="Change Alex Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~107.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~108.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~109.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S19, Sample site 19</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Jamie Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~57.html" aria-label="Change Jamie Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~110.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~111.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~112.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S20, Sample site 20</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Riley Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~58.html" aria-label="Change Riley Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Jordan Brennan</b></span>
+  <span class="small muted">Updated</span>
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~113.html" aria-label="Change Jordan Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Jordan Brennan</b></span>
+  <span class="small muted">Updated</span>
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~114.html" aria-label="Change Jordan Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Jordan Brennan</b></span>
+  <span class="small muted">Updated</span>
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~115.html" aria-label="Change Jordan Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S21, Sample site 21</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Sam Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~59.html" aria-label="Change Sam Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~116.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~117.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~118.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S24, Sample site 24</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Alex Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~60.html" aria-label="Change Alex Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Morgan Hughes</b> <span class="small muted">As of July 1, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~119.html" aria-label="Change Morgan Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Morgan Hughes</b> <span class="small muted">As of July 1, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~120.html" aria-label="Change Morgan Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Morgan Hughes</b> <span class="small muted">As of July 1, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~121.html" aria-label="Change Morgan Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S26, Sample site 26</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Jamie Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~61.html" aria-label="Change Jamie Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~122.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~123.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~124.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S29, Sample site 29</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Riley Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~62.html" aria-label="Change Riley Hughes">Change</a></span>
+  
+</div><div class="col g4 ownperson">
+  <span><b>Skyler Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~63.html" aria-label="Change Skyler Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Morgan Hughes</b> <span class="small muted">As of July 1, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~125.html" aria-label="Change Morgan Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Morgan Hughes</b> <span class="small muted">As of July 1, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~126.html" aria-label="Change Morgan Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Morgan Hughes</b> <span class="small muted">As of July 1, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~127.html" aria-label="Change Morgan Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S1029, Sample site 1029</th>
+      <td><div class="col g8"><span class="muted small">Not set</span></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Rowan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~128.html" aria-label="Change Rowan Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Rowan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~129.html" aria-label="Change Rowan Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Rowan Brennan</b></span>
+  <span class="small muted">Listed as P29 in the asset approvals list</span>
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~130.html" aria-label="Change Rowan Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S32, Sample site 32</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Reese Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~64.html" aria-label="Change Reese Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~131.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~132.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~133.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S36, Sample site 36</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Quinn Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~65.html" aria-label="Change Quinn Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~134.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~135.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~136.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S41, Sample site 41</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Sam Hughes</b></span>
+  <span class="small muted">For now</span>
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~66.html" aria-label="Change Sam Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~137.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~138.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~139.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S90, Sample site 90</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b> <span class="small muted">As of September 8, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~67.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b> <span class="small muted">As of September 8, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~140.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b> <span class="small muted">As of September 8, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~141.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b> <span class="small muted">As of September 8, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~142.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S14, Sample site 14 <span class="badge plain">Not active</span></th>
+      <td><div class="col g8"><span class="muted small">Not set</span></div></td><td><div class="col g8"><span class="muted small">Not set</span></div></td><td><div class="col g8"><span class="muted small">Not set</span></div></td><td><div class="col g8"><span class="muted small">Not set</span></div></td></tr><tr><th scope="row">S17, Sample site 17</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Taylor Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~68.html" aria-label="Change Taylor Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~143.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~144.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Avery Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~145.html" aria-label="Change Avery Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S31, Sample site 31</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Alex Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~69.html" aria-label="Change Alex Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Jordan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~146.html" aria-label="Change Jordan Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Jordan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~147.html" aria-label="Change Jordan Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Jordan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~148.html" aria-label="Change Jordan Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S34, Sample site 34</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Jordan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~70.html" aria-label="Change Jordan Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Jordan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~149.html" aria-label="Change Jordan Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Jordan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~150.html" aria-label="Change Jordan Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Jordan Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~151.html" aria-label="Change Jordan Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S35, Sample site 35</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Casey Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~71.html" aria-label="Change Casey Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Skyler Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~152.html" aria-label="Change Skyler Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Skyler Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~153.html" aria-label="Change Skyler Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Skyler Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~154.html" aria-label="Change Skyler Hughes">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S39, Sample site 39</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Parker Hughes</b> <span class="small muted">As of October 1, 2026</span></span>
+  <span class="small muted">Changed October 1, 2026</span>
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~72.html" aria-label="Change Parker Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Reese Brennan</b> <span class="small muted">As of August 24, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~155.html" aria-label="Change Reese Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Reese Brennan</b> <span class="small muted">As of August 24, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~156.html" aria-label="Change Reese Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Reese Brennan</b> <span class="small muted">As of August 24, 2026</span></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~157.html" aria-label="Change Reese Brennan">Change</a></span>
+  
+</div></div></td></tr><tr><th scope="row">S30, Sample site 30</th>
+      <td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Taylor Brennan</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~73.html" aria-label="Change Taylor Brennan">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Drew Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~158.html" aria-label="Change Drew Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Drew Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~159.html" aria-label="Change Drew Hughes">Change</a></span>
+  
+</div></div></td><td><div class="col g8"><div class="col g4 ownperson">
+  <span><b>Drew Hughes</b></span>
+  
+  <span class="row g8 ownacct"><span class="badge warn">No account yet</span>
+    <a class="small" href="admin~owners~160.html" aria-label="Change Drew Hughes">Change</a></span>
+  
+</div></div></td></tr></tbody>
+  </table></div>
+</section>
+<form class="card pad col g12" method="post" action="not-in-preview.html" id="add">
+  <h2>Add an Owner or Approver</h2>
+  
+  <div class="row g12 wrap">
+    <div class="field"><label for="okind">Role</label><select class="input" id="okind" name="kind"><option value="process_owner">Process owner</option><option value="it_first">IT 1st approver</option><option value="it_second">IT 2nd approver</option><option value="maint_dept">Maintenance department approver</option><option value="maint_prelim">Maintenance preliminary approver</option><option value="hr_dept">Human Resources approver</option><option value="hs_dept">Health &#38; Safety approver</option><option value="plant_manager">Plant manager</option><option value="plant_quality">Plant quality (document approvals)</option><option value="car_approver">CAR approver (quality manager)</option><option value="asset_approver">Asset and calibration approver</option><option value="quality_system_manager">Quality System Manager</option><option value="env_system_manager">Environmental System Manager</option></select></div>
+    <div class="field"><label for="oarea">Area, region or country</label><input class="input" id="oarea" name="area" maxlength="60" placeholder="For example: Infrastructure, Mexico or Canada"></div>
+    <div class="field"><label for="oplant">Plant</label><select class="input" id="oplant" name="plant"><option value="">No plant</option><option value="999">HQ, Head office</option><option value="5">S5, Sample site 5</option><option value="1005">S1005, Sample site 1005</option><option value="23">S23, Sample site 23</option><option value="40">S40, Sample site 40</option><option value="8">S8, Sample site 8</option><option value="1008">S1008, Sample site 1008</option><option value="9">S9, Sample site 9</option><option value="11">S11, Sample site 11</option><option value="12">S12, Sample site 12</option><option value="16">S16, Sample site 16</option><option value="18">S18, Sample site 18</option><option value="19">S19, Sample site 19</option><option value="20">S20, Sample site 20</option><option value="21">S21, Sample site 21</option><option value="24">S24, Sample site 24</option><option value="26">S26, Sample site 26</option><option value="29">S29, Sample site 29</option><option value="1029">S1029, Sample site 1029</option><option value="32">S32, Sample site 32</option><option value="36">S36, Sample site 36</option><option value="41">S41, Sample site 41</option><option value="90">S90, Sample site 90</option><option value="14">S14, Sample site 14</option><option value="17">S17, Sample site 17</option><option value="31">S31, Sample site 31</option><option value="34">S34, Sample site 34</option><option value="35">S35, Sample site 35</option><option value="39">S39, Sample site 39</option><option value="30">S30, Sample site 30</option></select></div>
+  </div>
+  <div class="row g12 wrap">
+    <div class="field"><label for="oname">Name</label><input class="input" id="oname" name="name" maxlength="80" required></div>
+    <div class="field"><label for="ofrom">Effective from (optional)</label><input class="input" id="ofrom" name="from" type="date"></div>
+    <div class="field"><label for="onote">Note (optional)</label><input class="input" id="onote" name="note" maxlength="200"></div>
+  </div>
+  <p class="small muted">Process owners need a process area, IT approvers an IT sub-area, Maintenance preliminary approvers a region (USA &amp; Canada, Mexico or Sample site), HR and Health &amp; Safety a country. Plant roles need a plant. A dated entry replaces the earlier one on that day; today is 2026-12-12.</p>
+  <div><button class="btn primary" type="submit">Add</button></div>
+</form>
+</div></main>
+</div>
+</body>
+</html>

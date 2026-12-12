@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html" aria-current="page"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-records"><div class="page">
+<div class="col g4"><div class="small muted"><a href="records.html">Records</a> / New</div><h1>New Record</h1></div>
+
+<form class="card pad col g12 narrowpage" method="post" action="not-in-preview.html" enctype="multipart/form-data">
+  <input type="hidden" name="proc" value="APQP">
+  <p class="muted">Process <b>APQP</b> (APQP). <a href="records~new.html">Choose another process</a></p>
+  
+  <div class="field"><label for="plant">Plant</label><select class="input" id="plant" name="plant" required><option value="" selected>Choose a plant</option><option value="0">All plants</option><option value="999">HQ, Head office</option><option value="5">S5, Sample site 5</option><option value="1005">S1005, Sample site 1005</option><option value="23">S23, Sample site 23</option><option value="40">S40, Sample site 40</option><option value="8">S8, Sample site 8</option><option value="1008">S1008, Sample site 1008</option><option value="9">S9, Sample site 9</option><option value="11">S11, Sample site 11</option><option value="12">S12, Sample site 12</option><option value="16">S16, Sample site 16</option><option value="18">S18, Sample site 18</option><option value="19">S19, Sample site 19</option><option value="20">S20, Sample site 20</option><option value="21">S21, Sample site 21</option><option value="24">S24, Sample site 24</option><option value="26">S26, Sample site 26</option><option value="29">S29, Sample site 29</option><option value="1029">S1029, Sample site 1029</option><option value="32">S32, Sample site 32</option><option value="36">S36, Sample site 36</option><option value="41">S41, Sample site 41</option><option value="90">S90, Sample site 90</option><option value="17">S17, Sample site 17</option><option value="31">S31, Sample site 31</option><option value="34">S34, Sample site 34</option><option value="35">S35, Sample site 35</option><option value="39">S39, Sample site 39</option><option value="30">S30, Sample site 30</option></select></div>
+  <div class="field"><label for="title">Title</label><input class="input" id="title" name="title" maxlength="140" value="" required></div>
+  <div class="field"><label for="owner">Record owner</label><select class="input" id="owner" name="owner"><option value="" selected>The person who opens the record</option><option value="1001">Demo Admin</option><option value="S-1001">Priya Raman</option><option value="S-1002">Daniel Okoye</option><option value="S-1003">Meera Nair</option><option value="S-1004">Tom Becker</option></select><span class="small muted">The owner completes the steps that do not need a second person.</span></div>
+  <div class="field"><label for="priority">Priority</label><select class="input" id="priority" name="priority"><option value="Low">Low</option><option value="Normal" selected>Normal</option><option value="High">High</option><option value="Urgent">Urgent</option></select></div>
+  
+  <div class="field"><label for="due">Due date for the first step</label><input class="input" id="due" name="due" type="date" value="2026-12-19"></div>
+  <div class="field"><label for="description">Description</label><textarea class="input tall" id="description" name="description" maxlength="4000"></textarea></div>
+  
+  <h2>Checklist</h2><h3 class="fieldsection">Project info</h3>
+<div class="field"><label for="f_customer">Customer</label>
+  <input class="input" id="f_customer" name="f_customer" maxlength="200" value="">
+</div><div class="field"><label for="f_product_description">Product description</label>
+  <input class="input" id="f_product_description" name="f_product_description" maxlength="200" value="">
+</div><div class="field"><label for="f_vehicle_line_or_platform">Vehicle line or platform</label>
+  <input class="input" id="f_vehicle_line_or_platform" name="f_vehicle_line_or_platform" maxlength="200" value="">
+</div><div class="field"><label for="f_model_year_start">Model year start</label>
+  <select class="input" id="f_model_year_start" name="f_model_year_start"><option value="">Choose</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option></select>
+  
+</div><div class="field"><label for="f_plant_manager">Plant manager</label>
+  <select class="input" id="f_plant_manager" name="f_plant_manager"><option value="">Choose a person</option><option value="1001">Demo Admin</option><option value="S-1001">Priya Raman</option><option value="S-1002">Daniel Okoye</option><option value="S-1003">Meera Nair</option><option value="S-1004">Tom Becker</option></select>
+  
+</div><div class="field"><label for="f_revision_date">Revision date</label>
+  <input class="input" id="f_revision_date" name="f_revision_date" type="date" value="">
+  
+</div>
+  
+  <div class="row g8"><a class="btn linkish" href="records.html">Cancel</a><button class="btn primary" type="submit">Create record</button></div>
+</form>
+
+<script src="static/picklist.js"></script>
+</div></main>
+</div>
+</body>
+</html>

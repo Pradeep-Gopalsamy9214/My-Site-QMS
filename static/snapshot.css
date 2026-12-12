@@ -1,0 +1,4 @@
+.snap-banner{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center}
+.snap-banner a{color:#fff;text-decoration:underline;margin-left:8px}
+.snap-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:8px;font:14px system-ui,sans-serif;z-index:1001}
+.snap-page{max-width:720px;margin:48px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif;color:#111827}

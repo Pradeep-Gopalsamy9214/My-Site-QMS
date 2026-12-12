@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html" aria-current="page"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-contacts"><div class="page">
+<div class="col g4"><div class="small muted"><a href="contacts.html">Contacts</a> / Priya Raman</div>
+  <div class="row g12"><span class="avatar ppl-soft" aria-hidden="true">PR</span><div class="col"><h1>Priya Raman</h1><p class="muted">Quality engineer</p></div></div></div>
+<div class="ppl-split">
+  <section class="card pad col g12 ppl-wide">
+    <h2>Details</h2>
+    <dl class="ppl-dl">
+      <dt>Employee number</dt><dd class="mono">S-1001</dd>
+      <dt>Status</dt><dd><span class="badge warn">Pending</span></dd>
+      <dt>Role</dt><dd>Member</dd>
+      <dt>Email</dt><dd class="ppl-wrap"><span class="muted">No email</span></dd>
+      <dt>Department</dt><dd>Quality</dd>
+      <dt>Manager</dt><dd>Demo Admin</dd>
+      <dt>Groups</dt><dd><span class="badge plain ppl-tag">QC Lab</span></dd>
+      <dt>Last sign-in</dt><dd>Never</dd>
+    </dl>
+    <div><a class="btn primary linkish" href="messages~S-1001.html">Message</a></div>
+  </section>
+  <div class="ppl-narrow col g24">
+    <section class="card ppl-list" aria-label="Team">
+      <h2 class="pad ppl-listhead">Team</h2>
+      <p class="pad muted ppl-topline">Nobody reports to Priya Raman.</p>
+    </section>
+    <section class="card pad col g12">
+      <h2>Administration</h2>
+      <div class="row g8"><a class="btn sm linkish" href="admin~users~S-1001.html">Edit access</a>
+      </div>
+      <p class="small muted">Two-step verification is off for this account.</p>
+      <details class="ppl-details"><summary class="btn sm ppl-danger">Delete</summary>
+        <form class="col g12 ppl-detailsbody" method="post" action="not-in-preview.html">
+          
+          <p class="muted small">The account is removed and can no longer sign in. The name stays on past signatures, messages and audit entries, marked as deleted. This cannot be undone.</p>
+          
+          <div class="field"><label for="reason">Reason for deleting</label><input class="input" id="reason" name="reason" maxlength="200" required></div>
+          <div><button class="btn primary" type="submit">Delete user</button></div>
+        </form>
+      </details>
+      
+    </section>
+  </div>
+</div>
+</div></main>
+</div>
+</body>
+</html>

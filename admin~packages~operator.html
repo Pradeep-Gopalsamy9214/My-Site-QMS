@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html" aria-current="page"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-admin"><div class="page">
+<div class="col g4"><div class="small muted"><a href="admin~packages.html">Role Packages</a></div><h1>Operator (read-only)</h1></div>
+
+
+<form class="card pad col g16" method="post" action="not-in-preview.html">
+  
+  <p class="muted">0 people have this package. A change applies to them at once and is kept in the audit trail.</p>
+  <div class="field"><label for="pname">Name</label><input class="input" id="pname" name="name" maxlength="60" value="Operator (read-only)" required></div>
+  <div class="field"><label for="pdesc">Description</label><input class="input" id="pdesc" name="description" maxlength="300" value="The limited default for new people: reads records and documents, does the work given to them, no management or admin views."></div>
+  <fieldset class="pkgset col g8"><legend><b>Records by process</b></legend>
+    <p class="small muted">Create and approve include view. Approve lets the person sign second-person steps of that process.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col">Process</th><th scope="col">View</th><th scope="col">Create</th><th scope="col">Approve</th></tr></thead>
+      <tbody><tr><th scope="row">All processes</th>
+        <td><input type="checkbox" name="rec_ALL_view" aria-label="All processes: view" checked></td>
+        <td><input type="checkbox" name="rec_ALL_create" aria-label="All processes: create"></td>
+        <td><input type="checkbox" name="rec_ALL_approve" aria-label="All processes: approve"></td></tr><tr><th scope="row">APQP <span class="small muted">APQP</span></th>
+        <td><input type="checkbox" name="rec_APQP_view" aria-label="APQP: view"></td>
+        <td><input type="checkbox" name="rec_APQP_create" aria-label="APQP: create"></td>
+        <td><input type="checkbox" name="rec_APQP_approve" aria-label="APQP: approve"></td></tr><tr><th scope="row">Measuring Equipment &#38; Fixtures <span class="small muted">AST</span></th>
+        <td><input type="checkbox" name="rec_AST_view" aria-label="Measuring Equipment &#38; Fixtures: view"></td>
+        <td><input type="checkbox" name="rec_AST_create" aria-label="Measuring Equipment &#38; Fixtures: create"></td>
+        <td><input type="checkbox" name="rec_AST_approve" aria-label="Measuring Equipment &#38; Fixtures: approve"></td></tr><tr><th scope="row">Audit <span class="small muted">AUD</span></th>
+        <td><input type="checkbox" name="rec_AUD_view" aria-label="Audit: view"></td>
+        <td><input type="checkbox" name="rec_AUD_create" aria-label="Audit: create"></td>
+        <td><input type="checkbox" name="rec_AUD_approve" aria-label="Audit: approve"></td></tr><tr><th scope="row">Calibration Record <span class="small muted">CAL</span></th>
+        <td><input type="checkbox" name="rec_CAL_view" aria-label="Calibration Record: view"></td>
+        <td><input type="checkbox" name="rec_CAL_create" aria-label="Calibration Record: create"></td>
+        <td><input type="checkbox" name="rec_CAL_approve" aria-label="Calibration Record: approve"></td></tr><tr><th scope="row">Corrective Action Request (CAR) <span class="small muted">CAPA</span></th>
+        <td><input type="checkbox" name="rec_CAPA_view" aria-label="Corrective Action Request (CAR): view"></td>
+        <td><input type="checkbox" name="rec_CAPA_create" aria-label="Corrective Action Request (CAR): create"></td>
+        <td><input type="checkbox" name="rec_CAPA_approve" aria-label="Corrective Action Request (CAR): approve"></td></tr><tr><th scope="row">Change Control <span class="small muted">CC</span></th>
+        <td><input type="checkbox" name="rec_CC_view" aria-label="Change Control: view"></td>
+        <td><input type="checkbox" name="rec_CC_create" aria-label="Change Control: create"></td>
+        <td><input type="checkbox" name="rec_CC_approve" aria-label="Change Control: approve"></td></tr><tr><th scope="row">Customer Complaint <span class="small muted">CMP</span></th>
+        <td><input type="checkbox" name="rec_CMP_view" aria-label="Customer Complaint: view"></td>
+        <td><input type="checkbox" name="rec_CMP_create" aria-label="Customer Complaint: create"></td>
+        <td><input type="checkbox" name="rec_CMP_approve" aria-label="Customer Complaint: approve"></td></tr><tr><th scope="row">Customer Quote <span class="small muted">CQ</span></th>
+        <td><input type="checkbox" name="rec_CQ_view" aria-label="Customer Quote: view"></td>
+        <td><input type="checkbox" name="rec_CQ_create" aria-label="Customer Quote: create"></td>
+        <td><input type="checkbox" name="rec_CQ_approve" aria-label="Customer Quote: approve"></td></tr><tr><th scope="row">Document Change Request <span class="small muted">DCR</span></th>
+        <td><input type="checkbox" name="rec_DCR_view" aria-label="Document Change Request: view"></td>
+        <td><input type="checkbox" name="rec_DCR_create" aria-label="Document Change Request: create"></td>
+        <td><input type="checkbox" name="rec_DCR_approve" aria-label="Document Change Request: approve"></td></tr><tr><th scope="row">Environmental Incident <span class="small muted">ENV</span></th>
+        <td><input type="checkbox" name="rec_ENV_view" aria-label="Environmental Incident: view"></td>
+        <td><input type="checkbox" name="rec_ENV_create" aria-label="Environmental Incident: create"></td>
+        <td><input type="checkbox" name="rec_ENV_approve" aria-label="Environmental Incident: approve"></td></tr><tr><th scope="row">Helpdesk <span class="small muted">HD</span></th>
+        <td><input type="checkbox" name="rec_HD_view" aria-label="Helpdesk: view"></td>
+        <td><input type="checkbox" name="rec_HD_create" aria-label="Helpdesk: create"></td>
+        <td><input type="checkbox" name="rec_HD_approve" aria-label="Helpdesk: approve"></td></tr><tr><th scope="row">Layered Process Audit (LPA) <span class="small muted">LPA</span></th>
+        <td><input type="checkbox" name="rec_LPA_view" aria-label="Layered Process Audit (LPA): view"></td>
+        <td><input type="checkbox" name="rec_LPA_create" aria-label="Layered Process Audit (LPA): create"></td>
+        <td><input type="checkbox" name="rec_LPA_approve" aria-label="Layered Process Audit (LPA): approve"></td></tr><tr><th scope="row">Nonconformance Report <span class="small muted">NCR</span></th>
+        <td><input type="checkbox" name="rec_NCR_view" aria-label="Nonconformance Report: view"></td>
+        <td><input type="checkbox" name="rec_NCR_create" aria-label="Nonconformance Report: create"></td>
+        <td><input type="checkbox" name="rec_NCR_approve" aria-label="Nonconformance Report: approve"></td></tr><tr><th scope="row">Supplier PPAP <span class="small muted">PPAP</span></th>
+        <td><input type="checkbox" name="rec_PPAP_view" aria-label="Supplier PPAP: view"></td>
+        <td><input type="checkbox" name="rec_PPAP_create" aria-label="Supplier PPAP: create"></td>
+        <td><input type="checkbox" name="rec_PPAP_approve" aria-label="Supplier PPAP: approve"></td></tr><tr><th scope="row">Request for Quote (RFQ) <span class="small muted">RFQ</span></th>
+        <td><input type="checkbox" name="rec_RFQ_view" aria-label="Request for Quote (RFQ): view"></td>
+        <td><input type="checkbox" name="rec_RFQ_create" aria-label="Request for Quote (RFQ): create"></td>
+        <td><input type="checkbox" name="rec_RFQ_approve" aria-label="Request for Quote (RFQ): approve"></td></tr><tr><th scope="row">Supplier Assessment <span class="small muted">SA</span></th>
+        <td><input type="checkbox" name="rec_SA_view" aria-label="Supplier Assessment: view"></td>
+        <td><input type="checkbox" name="rec_SA_create" aria-label="Supplier Assessment: create"></td>
+        <td><input type="checkbox" name="rec_SA_approve" aria-label="Supplier Assessment: approve"></td></tr><tr><th scope="row">Supplier <span class="small muted">SUP</span></th>
+        <td><input type="checkbox" name="rec_SUP_view" aria-label="Supplier: view"></td>
+        <td><input type="checkbox" name="rec_SUP_create" aria-label="Supplier: create"></td>
+        <td><input type="checkbox" name="rec_SUP_approve" aria-label="Supplier: approve"></td></tr><tr><th scope="row">Training <span class="small muted">TRN</span></th>
+        <td><input type="checkbox" name="rec_TRN_view" aria-label="Training: view"></td>
+        <td><input type="checkbox" name="rec_TRN_create" aria-label="Training: create"></td>
+        <td><input type="checkbox" name="rec_TRN_approve" aria-label="Training: approve"></td></tr></tbody>
+    </table></div>
+  </fieldset>
+  <fieldset class="pkgset row g16"><legend><b>Library</b></legend>
+    <label class="row g8"><input type="checkbox" name="lib_view" checked> View</label><label class="row g8"><input type="checkbox" name="lib_create"> Create</label><label class="row g8"><input type="checkbox" name="lib_approve"> Approve</label>
+  </fieldset>
+  <fieldset class="pkgset col g8"><legend><b>LPA and reports</b></legend>
+    <label class="row g8"><input type="checkbox" name="lpa_perform" checked> LPA: perform audits</label><label class="row g8"><input type="checkbox" name="lpa_manage"> LPA: manage plans and questions (Admin role only)</label><label class="row g8"><input type="checkbox" name="reports"> Reports and dashboards</label>
+  </fieldset>
+  <fieldset class="pkgset col g8"><legend><b>Admin areas</b></legend>
+    <p class="small muted">Only for people whose role is Admin. An Admin with packages opens only the areas their packages list. Members never get admin areas, and a Super admin is never limited.</p>
+    <label class="row g8"><input type="checkbox" name="admin_users"> Users, role packages and access</label><label class="row g8"><input type="checkbox" name="admin_plants"> Plants and categories</label><label class="row g8"><input type="checkbox" name="admin_library"> Approval routes and document numbers</label><label class="row g8"><input type="checkbox" name="admin_owners"> Owners and approvers</label><label class="row g8"><input type="checkbox" name="admin_processes"> Processes</label><label class="row g8"><input type="checkbox" name="admin_security"> Security</label><label class="row g8"><input type="checkbox" name="admin_kiosks"> Kiosks</label><label class="row g8"><input type="checkbox" name="admin_delegations"> Delegations</label><label class="row g8"><input type="checkbox" name="admin_reminders"> Reminders</label><label class="row g8"><input type="checkbox" name="admin_audit"> Audit trail</label>
+  </fieldset>
+  <fieldset class="pkgset col g8"><legend><b>Plants</b></legend>
+    <p class="small muted">Records, documents, the inbox, dashboards and reports show only these plants. Company-wide and corporate documents are visible to everyone. You can narrow it for one person when you give them the package.</p>
+    <label class="row g8"><input type="radio" name="scope" value="all" checked> All plants</label>
+    <label class="row g8"><input type="radio" name="scope" value="country"> Every plant in one country (division)</label>
+    <div class="field"><label for="pcountry">Country</label><select class="input" id="pcountry" name="country"><option value="Canada">Canada</option><option value="USA">USA</option><option value="Mexico">Mexico</option><option value="Sample site">Sample site</option></select></div>
+    <label class="row g8"><input type="radio" name="scope" value="plants"> These plants</label>
+    <div class="row g12 wrap"><label class="row g8"><input type="checkbox" name="plant_999"> HQ, Head office</label><label class="row g8"><input type="checkbox" name="plant_5"> S5, Sample site 5</label><label class="row g8"><input type="checkbox" name="plant_1005"> S1005, Sample site 1005</label><label class="row g8"><input type="checkbox" name="plant_23"> S23, Sample site 23</label><label class="row g8"><input type="checkbox" name="plant_40"> S40, Sample site 40</label><label class="row g8"><input type="checkbox" name="plant_8"> S8, Sample site 8</label><label class="row g8"><input type="checkbox" name="plant_1008"> S1008, Sample site 1008</label><label class="row g8"><input type="checkbox" name="plant_9"> S9, Sample site 9</label><label class="row g8"><input type="checkbox" name="plant_11"> S11, Sample site 11</label><label class="row g8"><input type="checkbox" name="plant_12"> S12, Sample site 12</label><label class="row g8"><input type="checkbox" name="plant_16"> S16, Sample site 16</label><label class="row g8"><input type="checkbox" name="plant_18"> S18, Sample site 18</label><label class="row g8"><input type="checkbox" name="plant_19"> S19, Sample site 19</label><label class="row g8"><input type="checkbox" name="plant_20"> S20, Sample site 20</label><label class="row g8"><input type="checkbox" name="plant_21"> S21, Sample site 21</label><label class="row g8"><input type="checkbox" name="plant_24"> S24, Sample site 24</label><label class="row g8"><input type="checkbox" name="plant_26"> S26, Sample site 26</label><label class="row g8"><input type="checkbox" name="plant_29"> S29, Sample site 29</label><label class="row g8"><input type="checkbox" name="plant_1029"> S1029, Sample site 1029</label><label class="row g8"><input type="checkbox" name="plant_32"> S32, Sample site 32</label><label class="row g8"><input type="checkbox" name="plant_36"> S36, Sample site 36</label><label class="row g8"><input type="checkbox" name="plant_41"> S41, Sample site 41</label><label class="row g8"><input type="checkbox" name="plant_90"> S90, Sample site 90</label><label class="row g8"><input type="checkbox" name="plant_14"> S14, Sample site 14</label><label class="row g8"><input type="checkbox" name="plant_17"> S17, Sample site 17</label><label class="row g8"><input type="checkbox" name="plant_31"> S31, Sample site 31</label><label class="row g8"><input type="checkbox" name="plant_34"> S34, Sample site 34</label><label class="row g8"><input type="checkbox" name="plant_35"> S35, Sample site 35</label><label class="row g8"><input type="checkbox" name="plant_39"> S39, Sample site 39</label><label class="row g8"><input type="checkbox" name="plant_30"> S30, Sample site 30</label></div>
+  </fieldset>
+  <div class="row g8"><a class="btn linkish" href="admin~packages.html">Back</a><button class="btn primary" type="submit">Save package</button></div>
+</form>
+
+</div></main>
+</div>
+</body>
+</html>

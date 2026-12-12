@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html" aria-current="page"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-library"><div class="page">
+<div class="col g4"><div class="small muted"><a href="library.html">Library</a> / <a href="library~doc~DOC-0023.html">DOC-0023</a></div><h1>Send for Approval</h1></div>
+
+<section class="card pad col g12 narrowpage">
+  <p class="muted">DOC-0023 revision A, Packaging Instruction Template. The content is locked while it waits for approval. The author cannot approve their own document.</p>
+  <div class="note">The approval route comes from Admin, Owners and Approvers, by the document&#39;s plant and department. Each level signs in order.</div>
+  <form class="row g8 ppl-end" method="get" action="not-in-preview.html">
+    
+    <div class="field ppl-grow"><label for="route">Department route</label><select class="input" id="route" name="route"><option value="quality" selected>Quality (no department step)</option><option value="it:Infrastructure">Information Technology: Infrastructure</option><option value="it:Data &#38; BI">Information Technology: Data &#38; BI</option><option value="it:Plant Systems">Information Technology: Plant Systems</option><option value="it:Service Desk">Information Technology: Service Desk</option><option value="it:Mexico">Information Technology: Mexico</option><option value="it:Applications">Information Technology: Applications</option><option value="maintenance">Maintenance</option><option value="hr">Human Resources</option><option value="hs">Health &#38; Safety</option><option value="environmental">Environmental</option></select></div>
+    <button class="btn" type="submit">Show this route</button>
+  </form>
+  <h2>Approval Route</h2>
+  <ol class="dirlevels col g4"><li>Level 1: Quality System Manager, Sam Hughes</li></ol>
+  <div class="note err" role="alert">This document cannot be sent yet. This approver needs a user account: Sam Hughes (Quality System Manager). An administrator can link the account under Admin, Owners and Approvers.</div>
+  
+  
+  <form class="col g12" method="post" action="not-in-preview.html">
+    
+    <input type="hidden" name="route" value="quality">
+    
+    <div class="row g8"><a class="btn linkish" href="library~doc~DOC-0023.html">Cancel</a>
+    </div>
+  </form>
+</section>
+
+</div></main>
+</div>
+</body>
+</html>

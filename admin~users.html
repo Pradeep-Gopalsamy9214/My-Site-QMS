@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html" aria-current="page"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-admin"><div class="page">
+<div class="col g4"><h1>Admin</h1><p class="muted">Accounts, plants, approval routes, processes, security and the audit trail.</p></div>
+<nav class="row g8 admintabs" aria-label="Admin sections">
+  <a class="btn sm linkish primary" href="admin~users.html">Users and Roles</a>
+  <a class="btn sm linkish" href="admin~plants.html">Plants and Categories</a>
+  <a class="btn sm linkish" href="admin~packages.html">Role Packages</a>
+  <a class="btn sm linkish" href="admin~owners.html">Owners and Approvers</a>
+  <a class="btn sm linkish" href="admin~routes.html">Approval Routes</a>
+  <a class="btn sm linkish" href="admin~doc-numbers.html">Document Numbers</a>
+  <a class="btn sm linkish" href="admin~jobs.html">Jobs and Processes</a>
+  <a class="btn sm linkish" href="admin~processes.html">Processes</a>
+  <a class="btn sm linkish" href="admin~car.html">CAR Settings</a>
+  <a class="btn sm linkish" href="admin~columns.html">List Columns</a>
+  <a class="btn sm linkish" href="admin~security.html">Security</a>
+  <a class="btn sm linkish" href="not-in-preview.html">Kiosks</a>
+  <a class="btn sm linkish" href="admin~delegations.html">Delegations</a>
+  <a class="btn sm linkish" href="admin~reminders.html">Reminders</a>
+  <a class="btn sm linkish" href="admin~review-intervals.html">Review Intervals</a>
+  <a class="btn sm linkish" href="lpa~admin.html">LPA</a>
+  <a class="btn sm linkish" href="admin~audit.html">Audit Trail</a>
+</nav>
+<section class="card">
+  <div class="row between g12 pad"><div class="col g4"><h2>Users and Roles</h2><p class="muted small">You can manage every account, including administrators.</p></div><div class="row g8"><a class="btn linkish" href="admin~super.html">Super admin portal</a><a class="btn primary linkish" href="admin~users~new.html">Add user</a></div></div>
+  
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Employee number</th><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Microsoft sign-in</th><th scope="col">Last sign-in</th><th scope="col">Actions</th></tr></thead>
+    <tbody><tr>
+      <td class="mono">1001</td>
+      <td><b>Demo Admin</b><div class="small muted">Quality manager</div><div class="small muted">Username: demo</div></td>
+      <td class="small"><span class="muted">None</span></td>
+      <td>Super admin</td>
+      <td><span class="badge ok">Active</span></td>
+      <td class="small"><span class="muted">Off</span></td>
+      <td class="small">2026-12-12 08:42</td>
+      <td><span class="small muted">Your own account. Use the Account page.</span></td>
+    </tr><tr>
+      <td class="mono">S-1001</td>
+      <td><b>Priya Raman</b><div class="small muted">Quality engineer</div><div class="small muted">Username: priya.raman</div></td>
+      <td class="small"><span class="muted">None</span></td>
+      <td>Member</td>
+      <td><span class="badge ok">Active</span></td>
+      <td class="small"><span class="muted">Off</span></td>
+      <td class="small">Never</td>
+      <td><div class="row g8">
+        <a class="btn sm linkish" href="admin~users~S-1001.html">Edit access</a>
+        <form method="post" action="not-in-preview.html"><input type="hidden" name="what" value="deactivate"><button class="btn sm" type="submit">Deactivate</button></form>
+        
+        <details class="resetbox"><summary class="btn sm">Reset password</summary><form class="row g8" method="post" action="not-in-preview.html"><input type="hidden" name="what" value="reset"><input class="input" name="password" type="password" autocomplete="new-password" aria-label="New starting password" placeholder="New starting password" required><button class="btn sm primary" type="submit">Reset</button></form></details>
+        
+        <details class="resetbox"><summary class="btn sm">Reset two-step</summary><form class="col g8" method="post" action="not-in-preview.html"><span class="small muted">Turns off two-step verification so Priya Raman sets it up again. Nothing changes if it is off.</span><div><button class="btn sm primary" type="submit">Reset two-step</button></div></form></details>
+        <details class="resetbox"><summary class="btn sm ppl-danger" aria-label="Delete Priya Raman">Delete</summary><form class="col g8" method="post" action="not-in-preview.html"><span class="small muted">The account is removed and can no longer sign in. The name stays on past work, marked as deleted. This cannot be undone.</span><input class="input" name="reason" maxlength="200" aria-label="Reason for deleting" placeholder="Reason for deleting" required><div><button class="btn sm primary" type="submit">Delete user</button></div></form></details>
+      </div></td>
+    </tr><tr>
+      <td class="mono">S-1002</td>
+      <td><b>Daniel Okoye</b><div class="small muted">Plant supervisor</div><div class="small muted">Username: daniel.okoye</div></td>
+      <td class="small"><span class="muted">None</span></td>
+      <td>Member</td>
+      <td><span class="badge ok">Active</span></td>
+      <td class="small"><span class="muted">Off</span></td>
+      <td class="small">Never</td>
+      <td><div class="row g8">
+        <a class="btn sm linkish" href="admin~users~S-1002.html">Edit access</a>
+        <form method="post" action="not-in-preview.html"><input type="hidden" name="what" value="deactivate"><button class="btn sm" type="submit">Deactivate</button></form>
+        
+        <details class="resetbox"><summary class="btn sm">Reset password</summary><form class="row g8" method="post" action="not-in-preview.html"><input type="hidden" name="what" value="reset"><input class="input" name="password" type="password" autocomplete="new-password" aria-label="New starting password" placeholder="New starting password" required><button class="btn sm primary" type="submit">Reset</button></form></details>
+        
+        <details class="resetbox"><summary class="btn sm">Reset two-step</summary><form class="col g8" method="post" action="not-in-preview.html"><span class="small muted">Turns off two-step verification so Daniel Okoye sets it up again. Nothing changes if it is off.</span><div><button class="btn sm primary" type="submit">Reset two-step</button></div></form></details>
+        <details class="resetbox"><summary class="btn sm ppl-danger" aria-label="Delete Daniel Okoye">Delete</summary><form class="col g8" method="post" action="not-in-preview.html"><span class="small muted">The account is removed and can no longer sign in. The name stays on past work, marked as deleted. This cannot be undone.</span><input class="input" name="reason" maxlength="200" aria-label="Reason for deleting" placeholder="Reason for deleting" required><div><button class="btn sm primary" type="submit">Delete user</button></div></form></details>
+      </div></td>
+    </tr><tr>
+      <td class="mono">S-1003</td>
+      <td><b>Meera Nair</b><div class="small muted">Document controller</div><div class="small muted">Username: meera.nair</div></td>
+      <td class="small"><span class="muted">None</span></td>
+      <td>Member</td>
+      <td><span class="badge ok">Active</span></td>
+      <td class="small"><span class="muted">Off</span></td>
+      <td class="small">Never</td>
+      <td><div class="row g8">
+        <a class="btn sm linkish" href="admin~users~S-1003.html">Edit access</a>
+        <form method="post" action="not-in-preview.html"><input type="hidden" name="what" value="deactivate"><button class="btn sm" type="submit">Deactivate</button></form>
+        
+        <details class="resetbox"><summary class="btn sm">Reset password</summary><form class="row g8" method="post" action="not-in-preview.html"><input type="hidden" name="what" value="reset"><input class="input" name="password" type="password" autocomplete="new-password" aria-label="New starting password" placeholder="New starting password" required><button class="btn sm primary" type="submit">Reset</button></form></details>
+        
+        <details class="resetbox"><summary class="btn sm">Reset two-step</summary><form class="col g8" method="post" action="not-in-preview.html"><span class="small muted">Turns off two-step verification so Meera Nair sets it up again. Nothing changes if it is off.</span><div><button class="btn sm primary" type="submit">Reset two-step</button></div></form></details>
+        <details class="resetbox"><summary class="btn sm ppl-danger" aria-label="Delete Meera Nair">Delete</summary><form class="col g8" method="post" action="not-in-preview.html"><span class="small muted">The account is removed and can no longer sign in. The name stays on past work, marked as deleted. This cannot be undone.</span><input class="input" name="reason" maxlength="200" aria-label="Reason for deleting" placeholder="Reason for deleting" required><div><button class="btn sm primary" type="submit">Delete user</button></div></form></details>
+      </div></td>
+    </tr><tr>
+      <td class="mono">S-1004</td>
+      <td><b>Tom Becker</b><div class="small muted">Maintenance lead</div><div class="small muted">Username: tom.becker</div></td>
+      <td class="small"><span class="muted">None</span></td>
+      <td>Member</td>
+      <td><span class="badge ok">Active</span></td>
+      <td class="small"><span class="muted">Off</span></td>
+      <td class="small">Never</td>
+      <td><div class="row g8">
+        <a class="btn sm linkish" href="admin~users~S-1004.html">Edit access</a>
+        <form method="post" action="not-in-preview.html"><input type="hidden" name="what" value="deactivate"><button class="btn sm" type="submit">Deactivate</button></form>
+        
+        <details class="resetbox"><summary class="btn sm">Reset password</summary><form class="row g8" method="post" action="not-in-preview.html"><input type="hidden" name="what" value="reset"><input class="input" name="password" type="password" autocomplete="new-password" aria-label="New starting password" placeholder="New starting password" required><button class="btn sm primary" type="submit">Reset</button></form></details>
+        
+        <details class="resetbox"><summary class="btn sm">Reset two-step</summary><form class="col g8" method="post" action="not-in-preview.html"><span class="small muted">Turns off two-step verification so Tom Becker sets it up again. Nothing changes if it is off.</span><div><button class="btn sm primary" type="submit">Reset two-step</button></div></form></details>
+        <details class="resetbox"><summary class="btn sm ppl-danger" aria-label="Delete Tom Becker">Delete</summary><form class="col g8" method="post" action="not-in-preview.html"><span class="small muted">The account is removed and can no longer sign in. The name stays on past work, marked as deleted. This cannot be undone.</span><input class="input" name="reason" maxlength="200" aria-label="Reason for deleting" placeholder="Reason for deleting" required><div><button class="btn sm primary" type="submit">Delete user</button></div></form></details>
+      </div></td>
+    </tr></tbody>
+  </table></div>
+</section>
+</div></main>
+</div>
+</body>
+</html>

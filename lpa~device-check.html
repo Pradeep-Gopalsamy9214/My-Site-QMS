@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html" aria-current="page"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-lpa"><div class="page">
+<div class="lpa-m col g16 floor" id="devcheck">
+<div class="col g4"><div class="small muted"><a href="lpa.html">Audits</a></div><h1>Check This Device</h1><p class="muted">Open this page on the phone or tablet you use for audits. It shows whether the device can do everything an audit needs.</p></div>
+
+<section class="card pad col g12"><h2>What This Device Reports</h2>
+  <dl class="lpa-dl">
+    <dt>Browser</dt><dd id="r-browser">Chrome 158.0.8127.88 on Linux</dd>
+    <dt>Screen</dt><dd id="r-screen">Turn on JavaScript to see this.</dd>
+    <dt>Camera for photos</dt><dd id="r-camera">Turn on JavaScript to see this.</dd>
+    <dt>Connection</dt><dd id="r-conn">Turn on JavaScript to see this.</dd>
+    <dt>Keeps answers when offline</dt><dd id="r-store">Turn on JavaScript to see this.</dd>
+  </dl>
+  <p class="small muted breakword">User agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36</p>
+</section>
+<section class="card pad col g12"><h2>Try the Camera</h2>
+  <div class="field"><label for="trycam">Take a test photo</label><input class="input lpa-file" type="file" id="trycam" accept="image/*" capture="environment" aria-describedby="trycamhint"><span class="small muted" id="trycamhint">The photo stays on this device; it is not sent.</span></div>
+  <p id="r-try" class="small" role="status"></p>
+</section>
+<form class="card pad col g12" method="post" action="not-in-preview.html">
+  <h2>Send the Result to IT</h2>
+  <input type="hidden" id="f-screen" name="screen" value=""><input type="hidden" id="f-camera" name="camera" value=""><input type="hidden" id="f-conn" name="connection" value="">
+  <div class="field"><label for="f-dev">Which model is this?</label><select class="input" id="f-dev" name="device"><option value="">I do not know, or it is not listed</option><option value="sample-ipad10">Apple iPad (10th generation)</option><option value="sample-iphone13">Apple iPhone 13</option><option value="sample-tabs9">Samsung Galaxy Tab Active 5</option></select></div>
+  <div class="field"><label for="f-note">Note (optional)</label><input class="input" id="f-note" name="note" maxlength="200" placeholder="For example: asset tag, or anything that did not work"></div>
+  <div><button class="btn primary big lpa-wide" type="submit">Send device check</button></div>
+</form>
+<section class="card pad col g8"><h2>Approved Models</h2><ul class="lpa-qlist"><li>Apple iPad (10th generation): iPadOS 17.4 or later, Safari 17</li><li>Apple iPhone 13: iOS 17.4 or later, Safari 17</li></ul></section>
+</div>
+<script src="static/lpa-device.js" defer></script>
+</div></main>
+</div>
+</body>
+</html>

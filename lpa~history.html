@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html" aria-current="page"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-lpa"><div class="page">
+<div class="col g4"><h1>Layered Process Audits</h1><p class="muted">Every audit with its result, findings and corrective actions. Missed audits stay in the history.</p></div>
+<nav class="chips lpa-tabs" aria-label="LPA sections"><a class="chip lpa-chip" href="lpa.html">My Audits</a><a class="chip lpa-chip" href="lpa__tab-results.html">Results</a><a class="chip lpa-chip" href="lpa~history.html" aria-current="page">History</a><a class="chip lpa-chip" href="lpa~analytics.html">Analytics</a><a class="chip lpa-chip" href="not-in-preview.html">Schedule</a><a class="chip lpa-chip" href="not-in-preview.html">Questions</a><a class="chip lpa-chip" href="lpa~auditors.html">Auditors</a><a class="chip lpa-chip" href="lpa~devices.html">Devices</a></nav>
+<form class="card pad lpa-filters" method="get" action="not-in-preview.html">
+  <div class="field"><label for="hp">Plant</label><select class="input" id="hp" name="plant"><option value="" selected>All plants</option><option value="999">HQ, Head office</option><option value="5">S5, Sample site 5</option><option value="1005">S1005, Sample site 1005</option><option value="23">S23, Sample site 23</option><option value="40">S40, Sample site 40</option><option value="8">S8, Sample site 8</option><option value="1008">S1008, Sample site 1008</option><option value="9">S9, Sample site 9</option><option value="11">S11, Sample site 11</option><option value="12">S12, Sample site 12</option><option value="16">S16, Sample site 16</option><option value="18">S18, Sample site 18</option><option value="19">S19, Sample site 19</option><option value="20">S20, Sample site 20</option><option value="21">S21, Sample site 21</option><option value="24">S24, Sample site 24</option><option value="26">S26, Sample site 26</option><option value="29">S29, Sample site 29</option><option value="1029">S1029, Sample site 1029</option><option value="32">S32, Sample site 32</option><option value="36">S36, Sample site 36</option><option value="41">S41, Sample site 41</option><option value="90">S90, Sample site 90</option><option value="14">S14, Sample site 14</option><option value="17">S17, Sample site 17</option><option value="31">S31, Sample site 31</option><option value="34">S34, Sample site 34</option><option value="35">S35, Sample site 35</option><option value="39">S39, Sample site 39</option><option value="30">S30, Sample site 30</option></select></div>
+  <div class="field"><label for="hl">Layer</label><select class="input" id="hl" name="layer"><option value="" selected>All layers</option><option value="Team lead">Team lead</option><option value="Supervisor">Supervisor</option><option value="Plant manager">Plant manager</option></select></div>
+  <div class="field"><label for="hr">Process</label><select class="input" id="hr" name="process"><option value="" selected>All processes</option><option value="Wash">Wash</option><option value="Paint booth">Paint booth</option><option value="Cure oven">Cure oven</option><option value="Inspection">Inspection</option><option value="Packing">Packing</option></select></div>
+  <div class="field"><label for="ha">Auditor</label><select class="input" id="ha" name="auditor"><option value="" selected>Everyone</option><option value="S-1002">Daniel Okoye</option><option value="1001">Demo Admin</option><option value="S-1003">Meera Nair</option><option value="S-1001">Priya Raman</option><option value="S-1004">Tom Becker</option></select></div>
+  <div class="field"><label for="hs">State</label><select class="input" id="hs" name="state"><option value="" selected>Any state</option><option value="Completed">Completed</option><option value="Completed late">Completed late</option><option value="Missed">Missed</option><option value="In progress">In progress</option><option value="Not started">Not started</option></select></div>
+  <div class="field"><label for="hf">From</label><input class="input" type="date" id="hf" name="from" value="2026-11-13"></div>
+  <div class="field"><label for="ht">To</label><input class="input" type="date" id="ht" name="to" value="2026-12-12"></div>
+  <div class="lpa-filterbtn"><button class="btn primary" type="submit">Show</button></div>
+</form>
+<p class="muted" role="status">27 audits from Nov 13, 2026 to Dec 12, 2026: 19 completed on time, 3 completed late, 5 missed.</p>
+<section class="card col">
+  
+  <div class="tablewrap"><table class="lpa-table"><caption class="sr-only">Audit history</caption>
+  <thead><tr><th scope="col">Audit</th><th scope="col">Due</th><th scope="col">Plant and process</th><th scope="col">Layer</th><th scope="col">Auditor</th><th scope="col">State</th><th scope="col">Result and findings</th></tr></thead>
+  <tbody><tr><td><a href="lpa~audit~LPA-0045.html">LPA-0045</a></td><td class="nowrap">Dec 11, 2026</td><td>S5, Sample site 5<div class="small muted">Paint booth</div></td><td>Team lead</td><td>Tom Becker</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>11 pass, 0 fail, 0 not applicable
+      </td></tr><tr><td><a href="lpa~audit~LPA-0054.html">LPA-0054</a></td><td class="nowrap">Dec 11, 2026</td><td>S5, Sample site 5<div class="small muted">Inspection</div></td><td>Supervisor</td><td>Daniel Okoye</td>
+    <td><span class="badge err">Missed</span></td>
+    <td>
+      </td></tr><tr><td><a href="lpa~audit~LPA-0044.html">LPA-0044</a></td><td class="nowrap">Dec 10, 2026</td><td>S5, Sample site 5<div class="small muted">Wash</div></td><td>Team lead</td><td>Meera Nair</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>5 pass, 2 fail, 3 not applicable<div class="small lpa-late">Is the current work instruction at the station?: Work instruction missing at the station; an old copy was posted.</div><div class="small lpa-late">Are nonconforming parts tagged and held?: Not met at the wash station during the walk.</div>
+      <div class="small"><a href="records~CAPA-0009.html">Corrective action CAPA-0009</a></div></td></tr><tr><td><a href="lpa~audit~LPA-0043.html">LPA-0043</a></td><td class="nowrap">Dec 9, 2026</td><td>S5, Sample site 5<div class="small muted">Packing</div></td><td>Team lead</td><td>Tom Becker</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>7 pass, 1 fail, 1 not applicable<div class="small lpa-late">Are labels correct for the order?: Not met at the packing station during the walk.</div>
+      </td></tr><tr><td><a href="lpa~audit~LPA-0042.html">LPA-0042</a></td><td class="nowrap">Dec 8, 2026</td><td>S5, Sample site 5<div class="small muted">Inspection</div></td><td>Team lead</td><td>Meera Nair</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>7 pass, 0 fail, 3 not applicable
+      </td></tr><tr><td><a href="lpa~audit~LPA-0041.html">LPA-0041</a></td><td class="nowrap">Dec 7, 2026</td><td>S5, Sample site 5<div class="small muted">Cure oven</div></td><td>Team lead</td><td>Tom Becker</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>7 pass, 1 fail, 2 not applicable<div class="small lpa-late">Is the line speed at the posted setting?: Not met at the cure oven station during the walk.</div>
+      </td></tr><tr><td><a href="lpa~audit~LPA-0040.html">LPA-0040</a></td><td class="nowrap">Dec 4, 2026</td><td>S5, Sample site 5<div class="small muted">Packing</div></td><td>Team lead</td><td>Meera Nair</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>8 pass, 0 fail, 1 not applicable
+      </td></tr><tr><td><a href="lpa~audit~LPA-0053.html">LPA-0053</a></td><td class="nowrap">Dec 4, 2026</td><td>S5, Sample site 5<div class="small muted">Wash</div></td><td>Supervisor</td><td>Daniel Okoye</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>8 pass, 2 fail, 0 not applicable<div class="small lpa-late">Is the current work instruction at the station?: Work instruction missing at the station; an old copy was posted.</div><div class="small lpa-late">Are bath temperatures within the posted limits?: Not met at the wash station during the walk.</div>
+      </td></tr><tr><td><a href="lpa~audit~LPA-0039.html">LPA-0039</a></td><td class="nowrap">Dec 3, 2026</td><td>S5, Sample site 5<div class="small muted">Inspection</div></td><td>Team lead</td><td>Tom Becker</td>
+    <td><span class="badge err">Missed</span></td>
+    <td>
+      </td></tr><tr><td><a href="lpa~audit~LPA-0038.html">LPA-0038</a></td><td class="nowrap">Dec 2, 2026</td><td>S5, Sample site 5<div class="small muted">Paint booth</div></td><td>Team lead</td><td>Meera Nair</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>11 pass, 0 fail, 0 not applicable
+      </td></tr><tr><td><a href="lpa~audit~LPA-0037.html">LPA-0037</a></td><td class="nowrap">Dec 1, 2026</td><td>S5, Sample site 5<div class="small muted">Wash</div></td><td>Team lead</td><td>Tom Becker</td>
+    <td><span class="badge warn">Completed late</span></td>
+    <td>9 pass, 1 fail, 0 not applicable<div class="small lpa-late">Is the current work instruction at the station?: Work instruction missing at the station; an old copy was posted.</div>
+      </td></tr><tr><td><a href="lpa~audit~LPA-0036.html">LPA-0036</a></td><td class="nowrap">Nov 30, 2026</td><td>S5, Sample site 5<div class="small muted">Cure oven</div></td><td>Team lead</td><td>Meera Nair</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>9 pass, 0 fail, 1 not applicable
+      </td></tr><tr><td><a href="lpa~audit~LPA-0056.html">LPA-0056</a></td><td class="nowrap">Nov 30, 2026</td><td>S1005, Sample site 1005<div class="small muted">Paint booth</div></td><td>Plant manager</td><td>Demo Admin</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>9 pass, 2 fail, 0 not applicable<div class="small lpa-late">Is the current work instruction at the station?: Work instruction missing at the station; an old copy was posted.</div><div class="small lpa-late">Is the work area clean, safe and free of leaks?: Not met at the paint booth station during the walk.</div>
+      </td></tr><tr><td><a href="lpa~audit~LPA-0035.html">LPA-0035</a></td><td class="nowrap">Nov 27, 2026</td><td>S5, Sample site 5<div class="small muted">Paint booth</div></td><td>Team lead</td><td>Tom Becker</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>8 pass, 2 fail, 1 not applicable<div class="small lpa-late">Is the correct protective equipment worn?: Not met at the paint booth station during the walk.</div><div class="small lpa-late">Is the first-part approval signed for this run?: Not met at the paint booth station during the walk.</div>
+      </td></tr><tr><td><a href="lpa~audit~LPA-0052.html">LPA-0052</a></td><td class="nowrap">Nov 27, 2026</td><td>S5, Sample site 5<div class="small muted">Paint booth</div></td><td>Supervisor</td><td>Daniel Okoye</td>
+    <td><span class="badge warn">Completed late</span></td>
+    <td>11 pass, 0 fail, 0 not applicable
+      </td></tr><tr><td><a href="lpa~audit~LPA-0034.html">LPA-0034</a></td><td class="nowrap">Nov 26, 2026</td><td>S5, Sample site 5<div class="small muted">Wash</div></td><td>Team lead</td><td>Meera Nair</td>
+    <td><span class="badge err">Missed</span></td>
+    <td>
+      </td></tr><tr><td><a href="lpa~audit~LPA-0033.html">LPA-0033</a></td><td class="nowrap">Nov 25, 2026</td><td>S5, Sample site 5<div class="small muted">Packing</div></td><td>Team lead</td><td>Tom Becker</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>8 pass, 0 fail, 1 not applicable
+      </td></tr><tr><td><a href="lpa~audit~LPA-0032.html">LPA-0032</a></td><td class="nowrap">Nov 24, 2026</td><td>S5, Sample site 5<div class="small muted">Inspection</div></td><td>Team lead</td><td>Meera Nair</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>9 pass, 1 fail, 0 not applicable<div class="small lpa-late">Is the current work instruction at the station?: Work instruction missing at the station; an old copy was posted.</div>
+      </td></tr><tr><td><a href="lpa~audit~LPA-0031.html">LPA-0031</a></td><td class="nowrap">Nov 23, 2026</td><td>S5, Sample site 5<div class="small muted">Cure oven</div></td><td>Team lead</td><td>Tom Becker</td>
+    <td><span class="badge err">Missed</span></td>
+    <td>
+      </td></tr><tr><td><a href="lpa~audit~LPA-0030.html">LPA-0030</a></td><td class="nowrap">Nov 20, 2026</td><td>S5, Sample site 5<div class="small muted">Packing</div></td><td>Team lead</td><td>Meera Nair</td>
+    <td><span class="badge err">Missed</span></td>
+    <td>
+      </td></tr><tr><td><a href="lpa~audit~LPA-0051.html">LPA-0051</a></td><td class="nowrap">Nov 20, 2026</td><td>S5, Sample site 5<div class="small muted">Packing</div></td><td>Supervisor</td><td>Daniel Okoye</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>8 pass, 0 fail, 1 not applicable
+      </td></tr><tr><td><a href="lpa~audit~LPA-0029.html">LPA-0029</a></td><td class="nowrap">Nov 19, 2026</td><td>S5, Sample site 5<div class="small muted">Inspection</div></td><td>Team lead</td><td>Tom Becker</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>7 pass, 1 fail, 2 not applicable<div class="small lpa-late">Is the current work instruction at the station?: Work instruction missing at the station; an old copy was posted.</div>
+      </td></tr><tr><td><a href="lpa~audit~LPA-0028.html">LPA-0028</a></td><td class="nowrap">Nov 18, 2026</td><td>S5, Sample site 5<div class="small muted">Paint booth</div></td><td>Team lead</td><td>Meera Nair</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>9 pass, 0 fail, 2 not applicable
+      </td></tr><tr><td><a href="lpa~audit~LPA-0027.html">LPA-0027</a></td><td class="nowrap">Nov 17, 2026</td><td>S5, Sample site 5<div class="small muted">Wash</div></td><td>Team lead</td><td>Tom Becker</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>8 pass, 2 fail, 0 not applicable<div class="small lpa-late">Is the current work instruction at the station?: Work instruction missing at the station; an old copy was posted.</div><div class="small lpa-late">Are nonconforming parts tagged and held?: Not met at the wash station during the walk.</div>
+      </td></tr><tr><td><a href="lpa~audit~LPA-0026.html">LPA-0026</a></td><td class="nowrap">Nov 16, 2026</td><td>S5, Sample site 5<div class="small muted">Cure oven</div></td><td>Team lead</td><td>Meera Nair</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>9 pass, 0 fail, 1 not applicable
+      </td></tr><tr><td><a href="lpa~audit~LPA-0025.html">LPA-0025</a></td><td class="nowrap">Nov 13, 2026</td><td>S5, Sample site 5<div class="small muted">Paint booth</div></td><td>Team lead</td><td>Tom Becker</td>
+    <td><span class="badge warn">Completed late</span></td>
+    <td>10 pass, 1 fail, 0 not applicable<div class="small lpa-late">Is booth air flow within the posted limits?: Not met at the paint booth station during the walk.</div>
+      </td></tr><tr><td><a href="lpa~audit~LPA-0050.html">LPA-0050</a></td><td class="nowrap">Nov 13, 2026</td><td>S5, Sample site 5<div class="small muted">Cure oven</div></td><td>Supervisor</td><td>Daniel Okoye</td>
+    <td><span class="badge ok">Completed</span></td>
+    <td>6 pass, 1 fail, 3 not applicable<div class="small lpa-late">Is the temperature log filled in for this shift?: Not met at the cure oven station during the walk.</div>
+      </td></tr></tbody></table></div>
+  
+</section>
+</div></main>
+</div>
+</body>
+</html>

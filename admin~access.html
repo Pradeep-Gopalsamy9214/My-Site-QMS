@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html" aria-current="page"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-admin"><div class="page">
+<div class="col g4"><h1>Admin</h1><p class="muted">Accounts, plants, approval routes, processes, security and the audit trail.</p></div>
+<nav class="row g8 admintabs" aria-label="Admin sections">
+  <a class="btn sm linkish" href="admin~users.html">Users and Roles</a>
+  <a class="btn sm linkish" href="admin~plants.html">Plants and Categories</a>
+  <a class="btn sm linkish primary" href="admin~packages.html">Role Packages</a>
+  <a class="btn sm linkish" href="admin~owners.html">Owners and Approvers</a>
+  <a class="btn sm linkish" href="admin~routes.html">Approval Routes</a>
+  <a class="btn sm linkish" href="admin~doc-numbers.html">Document Numbers</a>
+  <a class="btn sm linkish" href="admin~jobs.html">Jobs and Processes</a>
+  <a class="btn sm linkish" href="admin~processes.html">Processes</a>
+  <a class="btn sm linkish" href="admin~car.html">CAR Settings</a>
+  <a class="btn sm linkish" href="admin~columns.html">List Columns</a>
+  <a class="btn sm linkish" href="admin~security.html">Security</a>
+  <a class="btn sm linkish" href="not-in-preview.html">Kiosks</a>
+  <a class="btn sm linkish" href="admin~delegations.html">Delegations</a>
+  <a class="btn sm linkish" href="admin~reminders.html">Reminders</a>
+  <a class="btn sm linkish" href="admin~review-intervals.html">Review Intervals</a>
+  <a class="btn sm linkish" href="lpa~admin.html">LPA</a>
+  <a class="btn sm linkish" href="admin~audit.html">Audit Trail</a>
+</nav>
+<section class="card pad col g12">
+  <div class="row between g12"><h2>Everyone's Access</h2><a class="btn linkish" href="admin~packages.html">Role packages</a></div>
+  <p class="muted">What each person can reach today: their packages, capped by their role, and the plants they see.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col">Packages</th><th scope="col">Effective access</th></tr></thead>
+    <tbody><tr>
+      <td><a href="admin~access~1001.html">Demo Admin</a><div class="small muted">1001</div></td>
+      <td>Super admin</td><td>No packages</td>
+      <td><div class="col g4"><span class="small">Super admin: everything. Packages never limit a Super admin.</span></div></td>
+    </tr><tr>
+      <td><a href="admin~access~S-1001.html">Priya Raman</a><div class="small muted">S-1001</div></td>
+      <td>Member</td><td>No packages<div><a class="small" href="admin~access~S-1001.html" aria-label="Change packages of Priya Raman">Change packages</a></div></td>
+      <td><div class="col g4"><span class="small">No packages: today&#39;s access from the role (Member).</span><span class="small">Records yes, library yes, create yes, approve yes.</span><span class="small">All plants.</span></div></td>
+    </tr><tr>
+      <td><a href="admin~access~S-1002.html">Daniel Okoye</a><div class="small muted">S-1002</div></td>
+      <td>Member</td><td>No packages<div><a class="small" href="admin~access~S-1002.html" aria-label="Change packages of Daniel Okoye">Change packages</a></div></td>
+      <td><div class="col g4"><span class="small">No packages: today&#39;s access from the role (Member).</span><span class="small">Records yes, library yes, create yes, approve yes.</span><span class="small">All plants.</span></div></td>
+    </tr><tr>
+      <td><a href="admin~access~S-1003.html">Meera Nair</a><div class="small muted">S-1003</div></td>
+      <td>Member</td><td>No packages<div><a class="small" href="admin~access~S-1003.html" aria-label="Change packages of Meera Nair">Change packages</a></div></td>
+      <td><div class="col g4"><span class="small">No packages: today&#39;s access from the role (Member).</span><span class="small">Records yes, library yes, create yes, approve no.</span><span class="small">All plants.</span></div></td>
+    </tr><tr>
+      <td><a href="admin~access~S-1004.html">Tom Becker</a><div class="small muted">S-1004</div></td>
+      <td>Member</td><td>No packages<div><a class="small" href="admin~access~S-1004.html" aria-label="Change packages of Tom Becker">Change packages</a></div></td>
+      <td><div class="col g4"><span class="small">No packages: today&#39;s access from the role (Member).</span><span class="small">Records yes, library yes, create yes, approve no.</span><span class="small">All plants.</span></div></td>
+    </tr></tbody>
+  </table></div>
+</section>
+</div></main>
+</div>
+</body>
+</html>

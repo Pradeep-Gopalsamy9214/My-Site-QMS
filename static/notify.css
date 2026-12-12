@@ -1,0 +1,10 @@
+/* Notifications, delegation and reminder pages. */
+.navbadge{margin-left:auto;min-width:22px;padding:1px 7px;border-radius:999px;background:#ffd166;color:#1b1b1b;font-size:12px;font-weight:700;text-align:center;line-height:18px}
+.ntf-list{list-style:none;margin:0;padding:0}
+.ntf-item{display:flex;align-items:flex-start;gap:12px;padding:14px 20px;border-top:1px solid var(--border)}
+.ntf-item:first-child{border-top:0}
+.ntf-item.unread{background:var(--tint)}
+.ntf-item .grow{min-width:0}
+.ntf-actions{display:flex;gap:8px;flex-wrap:wrap}
+.dlg-table td,.dlg-table th{vertical-align:top}
+.dlg-dates{display:flex;gap:16px;flex-wrap:wrap}

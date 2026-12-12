@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html" aria-current="page"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-admin"><div class="page">
+<div class="col g4"><div class="small muted"><a href="admin~users.html">Admin</a> / Users</div><h1>Edit User and Access</h1></div>
+<form class="card pad col g12 narrowpage" method="post" action="not-in-preview.html">
+  
+  <p class="muted">Employee number <b>S-1001</b></p>
+  <div class="field"><label for="name">Full name</label><input class="input" id="name" name="name" value="Priya Raman" maxlength="80" required></div>
+  <div class="field"><label for="username">Username</label><input class="input" id="username" name="username" value="priya.raman" maxlength="30" autocapitalize="none" spellcheck="false" required><span class="small muted">Used with the password to sign in.</span></div>
+  <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" value="" maxlength="120" placeholder="name@company.com"></div>
+  <div class="field"><label for="title">Job title</label><input class="input" id="title" name="title" value="Quality engineer" maxlength="80"></div>
+  <div class="field"><label for="department">Department</label><input class="input" id="department" name="department" value="Quality" maxlength="60"><span class="small muted">Department release notices and assignments go to everyone with the same department.</span></div>
+  <div class="field"><label for="home_plant">Home plant</label><select class="input" id="home_plant" name="home_plant"><option value="">No home plant</option><option value="999">HQ, Head office</option><option value="5" selected>S5, Sample site 5</option><option value="1005">S1005, Sample site 1005</option><option value="23">S23, Sample site 23</option><option value="40">S40, Sample site 40</option><option value="8">S8, Sample site 8</option><option value="1008">S1008, Sample site 1008</option><option value="9">S9, Sample site 9</option><option value="11">S11, Sample site 11</option><option value="12">S12, Sample site 12</option><option value="16">S16, Sample site 16</option><option value="18">S18, Sample site 18</option><option value="19">S19, Sample site 19</option><option value="20">S20, Sample site 20</option><option value="21">S21, Sample site 21</option><option value="24">S24, Sample site 24</option><option value="26">S26, Sample site 26</option><option value="29">S29, Sample site 29</option><option value="1029">S1029, Sample site 1029</option><option value="32">S32, Sample site 32</option><option value="36">S36, Sample site 36</option><option value="41">S41, Sample site 41</option><option value="90">S90, Sample site 90</option><option value="14">S14, Sample site 14</option><option value="17">S17, Sample site 17</option><option value="31">S31, Sample site 31</option><option value="34">S34, Sample site 34</option><option value="35">S35, Sample site 35</option><option value="39">S39, Sample site 39</option><option value="30">S30, Sample site 30</option></select><span class="small muted">Release notices of this plant's documents go to everyone whose home plant it is.</span></div>
+  <div class="field"><label for="role">Role</label><select class="input" id="role" name="role"><option value="member" selected>Member</option><option value="readonly">Read only</option><option value="external">External supplier</option><option value="admin">Admin</option><option value="superadmin">Super admin</option></select></div>
+  <div class="field"><label for="manager">Manager</label><select class="input" id="manager" name="manager"><option value="">No manager</option><option value="1001" selected>Demo Admin, Quality manager</option><option value="S-1002">Daniel Okoye, Plant supervisor</option><option value="S-1003">Meera Nair, Document controller</option><option value="S-1004">Tom Becker, Maintenance lead</option></select></div>
+  <fieldset class="col g8 accessbox"><legend class="small">Access</legend>
+    <label class="row g8"><input type="checkbox" name="records" checked> Open records</label>
+    <label class="row g8"><input type="checkbox" name="library" checked> Open the library</label>
+    <label class="row g8"><input type="checkbox" name="create" checked> Create records and documents</label>
+    <label class="row g8"><input type="checkbox" name="approver" checked> Approve documents and record steps</label>
+    <span class="small muted">Admin and Super admin always have full access. External suppliers only see records they are invited to.</span>
+    <span class="small muted"><a href="admin~access~S-1001.html">Role packages and effective access</a>. People with packages get what their packages give, within these switches.</span>
+  </fieldset>
+  
+  
+  <div class="row g8"><a class="btn linkish" href="admin~users.html">Cancel</a><button class="btn primary" type="submit">Save changes</button></div>
+</form>
+<section class="card pad col g12 narrowpage">
+  <h2>Two-step verification and account</h2>
+  <p class="small muted">Two-step verification is off for this account.</p>
+  <details class="resetbox"><summary class="btn sm ppl-danger">Delete</summary>
+    <form class="col g8" method="post" action="not-in-preview.html">
+      <p class="small muted">The account is removed and can no longer sign in. The name stays on past signatures, messages and audit entries, marked as deleted. A team they manage moves to the one other person with the same job title. This cannot be undone.</p>
+      <div class="field"><label for="reason">Reason for deleting</label><input class="input" id="reason" name="reason" maxlength="200" required></div>
+      <div><button class="btn primary" type="submit">Delete user</button></div>
+    </form>
+  </details>
+</section>
+</div></main>
+</div>
+</body>
+</html>

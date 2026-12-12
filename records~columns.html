@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Columns for every process · QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html" aria-current="page"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-records"><div class="page">
+
+<div class="col g8"><div class="small muted"><a href="not-in-preview.html">Back to the list</a></div><h1>Columns for every process</h1><p class="muted">Tick the columns you want in the records list and number them to set the order. This changes only your own view, not a report.</p></div>
+
+
+<form class="col g16" method="post" action="not-in-preview.html"><input type="hidden" name="proc" value="">
+<section class="card"><p class="pad small muted">You are using the default columns. The number is always shown first: it opens the item.</p>
+  <div class="tablewrap"><table><thead><tr><th scope="col">Show</th><th scope="col">Order</th><th scope="col">Column</th></tr></thead><tbody>
+  <tr><td><input type="checkbox" id="c_1" checked disabled><input type="hidden" name="c_number" value="on"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_number" value="1" aria-label="Order of Number"></td><td><label for="c_1">Number</label></td></tr><tr><td><input type="checkbox" id="c_2" name="c_title" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_title" value="2" aria-label="Order of Title"></td><td><label for="c_2">Title</label></td></tr><tr><td><input type="checkbox" id="c_3" name="c_process" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_process" value="3" aria-label="Order of Process"></td><td><label for="c_3">Process</label></td></tr><tr><td><input type="checkbox" id="c_4" name="c_plant" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_plant" value="4" aria-label="Order of Plant"></td><td><label for="c_4">Plant</label></td></tr><tr><td><input type="checkbox" id="c_5" name="c_owner" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_owner" value="5" aria-label="Order of Owner"></td><td><label for="c_5">Owner</label></td></tr><tr><td><input type="checkbox" id="c_6" name="c_status" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_status" value="6" aria-label="Order of Status"></td><td><label for="c_6">Status</label></td></tr><tr><td><input type="checkbox" id="c_7" name="c_due" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_due" value="7" aria-label="Order of Due date"></td><td><label for="c_7">Due date</label></td></tr><tr><td><input type="checkbox" id="c_8" name="c_next" checked></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_next" value="8" aria-label="Order of Next action"></td><td><label for="c_8">Next action</label></td></tr><tr><td><input type="checkbox" id="c_9" name="c_assignee"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_assignee" value="9" aria-label="Order of Current assignee"></td><td><label for="c_9">Current assignee</label></td></tr><tr><td><input type="checkbox" id="c_10" name="c_created"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_created" value="10" aria-label="Order of Created"></td><td><label for="c_10">Created</label></td></tr><tr><td><input type="checkbox" id="c_11" name="c_priority"></td>
+    <td><input class="input lp-order" type="number" min="1" max="99" name="o_priority" value="11" aria-label="Order of Priority"></td><td><label for="c_11">Priority</label></td></tr>
+  </tbody></table></div></section>
+<div class="row g8"><button class="btn primary" type="submit">Save columns</button><button class="btn" type="submit" name="reset" value="1">Back to the default columns</button><a class="btn linkish" href="not-in-preview.html">Back to the list</a></div>
+</form>
+</div></main>
+</div>
+</body>
+</html>

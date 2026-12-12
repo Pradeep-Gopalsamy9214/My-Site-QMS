@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html" aria-current="page"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-library"><div class="page">
+<div class="col g4"><div class="small muted"><a href="library.html">Library</a> / <a href="library~doc~DOC-0024.html">DOC-0024</a></div><h1>Approve DOC-0024 Revision B</h1></div>
+<form class="card pad col g12 narrowpage" method="post" action="not-in-preview.html">
+  <input type="hidden" name="level" value="0"><input type="hidden" name="fingerprint" value="dde603ce07d5ff40fc0a4d20309091fff6137b4fb7f6ba48bdf15b5b6320addd">
+  <div class="note warn" role="alert"><b>Check before you approve: the file does not match this record.</b><ul class="misslist"><li>The file says Rev 1 but this is Rev 2 (revision B).</li></ul>Reject it with a comment if the file must be corrected.</div>
+  <p class="small"><b>Release note:</b> Weekly instead of monthly profile; added the supplier window.</p>
+  <fieldset class="row g16 accessbox"><legend class="small">Signature type</legend>
+    <label class="row g8"><input type="radio" name="decision" value="approve" checked> Approval</label>
+    <label class="row g8"><input type="radio" name="decision" value="reject"> Rejection</label></fieldset>
+  <div class="note"><div class="small">Content fingerprint you are signing (SHA-256)</div><div class="mono">dde603ce07d5ff40fc0a4d20309091fff6137b4fb7f6ba48bdf15b5b6320addd</div></div>
+  <div class="field"><label for="pw">Re-enter your password to sign</label><input class="input" id="pw" name="password" type="password" autocomplete="current-password" required></div>
+  <div class="col g8"><b>Your signature</b><div class="sigbox"><span class="sigmark" title="Computer-generated signature">Demo Admin</span></div>
+    
+    <span class="small muted">The computer-generated signature is confirmed by your password and tied to the fingerprint above.</span></div>
+  <div class="field"><label for="comment">Comment (required for a rejection)</label><textarea class="input" id="comment" name="comment" maxlength="500"></textarea></div>
+  
+  <div class="row g8"><a class="btn linkish" href="library~doc~DOC-0024.html">Cancel</a><button class="btn primary" type="submit">Confirm and sign</button></div>
+</form>
+</div></main>
+</div>
+</body>
+</html>

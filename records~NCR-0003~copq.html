@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html" aria-current="page"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-records"><div class="page">
+<div class="col g4"><div class="small muted"><a href="records.html">Records</a> / <a href="records~NCR-0003.html">NCR-0003</a></div><h1>Cost of Poor Quality</h1><p class="muted">NCR-0003 Color mismatch. Disposition: Return to supplier. Current total $249.00.</p></div>
+<form class="card pad col g12 narrowpage" method="post" action="not-in-preview.html">
+  <p class="small muted">Amounts in dollars. The total is scrap + rework + sort + freight + labor. When no scrap cost is entered and the disposition is Scrap, scrap is the quantity times the unit cost. This formula is a prototype until the business approves one.</p>
+  <div class="field"><label for="quantity">Quantity affected</label><input class="input" id="quantity" name="quantity" inputmode="numeric" maxlength="12" value="110"></div>
+  <div class="field"><label for="unit">Unit cost</label><input class="input" id="unit" name="unit" inputmode="decimal" maxlength="16" value="6.15"></div>
+  <div class="field"><label for="scrap">Scrap cost (leave empty to count quantity times unit cost for a Scrap disposition)</label><input class="input" id="scrap" name="scrap" inputmode="decimal" maxlength="16" value=""></div>
+  <div class="field"><label for="rework">Rework cost</label><input class="input" id="rework" name="rework" inputmode="decimal" maxlength="16" value="0.00"></div>
+  <div class="field"><label for="sort">Sort cost</label><input class="input" id="sort" name="sort" inputmode="decimal" maxlength="16" value="85.00"></div>
+  <div class="field"><label for="freight">Freight cost</label><input class="input" id="freight" name="freight" inputmode="decimal" maxlength="16" value="24.00"></div>
+  <div class="field"><label for="labor">Labor cost</label><input class="input" id="labor" name="labor" inputmode="decimal" maxlength="16" value="140.00"></div>
+  <div class="field"><label for="sales_order">Sales order (typed in, NetSuite is not connected)</label><input class="input" id="sales_order" name="sales_order" maxlength="40" value="SO-48212"></div>
+  
+  <div class="row g8"><a class="btn linkish" href="records~NCR-0003.html">Cancel</a><button class="btn primary" type="submit">Save costs</button></div>
+</form>
+</div></main>
+</div>
+</body>
+</html>

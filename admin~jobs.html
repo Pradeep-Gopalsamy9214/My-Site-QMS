@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs and Processes · QMS Workspace preview</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/library.css">
+<link rel="stylesheet" href="static/doclang.css">
+<link rel="stylesheet" href="static/records.css">
+<link rel="stylesheet" href="static/people.css">
+<link rel="stylesheet" href="static/lpa.css">
+<link rel="stylesheet" href="static/reports.css">
+<link rel="stylesheet" href="static/notify.css">
+<link rel="stylesheet" href="static/owners.css">
+<link rel="stylesheet" href="static/car.css">
+<link rel="stylesheet" href="static/launch.css">
+<link rel="stylesheet" href="static/sso.css">
+<link rel="stylesheet" href="static/ui.css">
+<link rel="stylesheet" href="static/snapshot.css"><script src="static/snapshot.js" defer></script></head>
+<body><div class="snap-banner" role="note">Preview with sample data only. Nothing here is real, and buttons do not save. <a href="about-preview.html">About this preview</a></div>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><span class="wm">QMS<small>Preview</small></span><span class="small sidesub">QMS Workspace</span></div>
+    <div class="nav">
+      <a href="index.html"><span class="ni ni-home" aria-hidden="true"></span>Home</a><a href="inbox.html"><span class="ni ni-inbox" aria-hidden="true"></span>Inbox</a><a href="notifications.html"><span class="ni ni-notifications" aria-hidden="true"></span>Notifications<span class="navbadge">21<span class="sr"> unread</span></span></a><p class="navgroup">Quality</p><a href="records.html"><span class="ni ni-records" aria-hidden="true"></span>Records</a><a href="lpa.html"><span class="ni ni-lpa" aria-hidden="true"></span>LPA</a><a href="audits.html"><span class="ni ni-audits" aria-hidden="true"></span>Audits</a><a href="dashboards.html"><span class="ni ni-dashboards" aria-hidden="true"></span>Dashboards</a><p class="navgroup">Documents</p><a href="library.html"><span class="ni ni-library" aria-hidden="true"></span>Library</a><a href="templates.html"><span class="ni ni-templates" aria-hidden="true"></span>Templates</a><p class="navgroup">People</p><a href="contacts.html"><span class="ni ni-contacts" aria-hidden="true"></span>Contacts</a><a href="messages.html"><span class="ni ni-messages" aria-hidden="true"></span>Messages</a><p class="navgroup">Administration</p><a href="admin~users.html" aria-current="page"><span class="ni ni-admin" aria-hidden="true"></span>Admin</a><a href="admin~audit.html"><span class="ni ni-audit" aria-hidden="true"></span>Audit Trail</a><p class="navgroup">You</p><a href="help.html"><span class="ni ni-help" aria-hidden="true"></span>Help</a><a href="account.html"><span class="ni ni-account" aria-hidden="true"></span>Account</a>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">DA</span>
+      <div class="grow col"><b class="small">Demo Admin</b><span class="small sidesub">Quality manager</span></div>
+      <form method="post" action="not-in-preview.html"><button class="linkbtn" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="main acc-admin"><div class="page">
+<div class="col g4"><h1>Admin</h1><p class="muted">Accounts, plants, approval routes, processes, security and the audit trail.</p></div>
+<nav class="row g8 admintabs" aria-label="Admin sections">
+  <a class="btn sm linkish" href="admin~users.html">Users and Roles</a>
+  <a class="btn sm linkish" href="admin~plants.html">Plants and Categories</a>
+  <a class="btn sm linkish" href="admin~packages.html">Role Packages</a>
+  <a class="btn sm linkish" href="admin~owners.html">Owners and Approvers</a>
+  <a class="btn sm linkish" href="admin~routes.html">Approval Routes</a>
+  <a class="btn sm linkish" href="admin~doc-numbers.html">Document Numbers</a>
+  <a class="btn sm linkish primary" href="admin~jobs.html">Jobs and Processes</a>
+  <a class="btn sm linkish" href="admin~processes.html">Processes</a>
+  <a class="btn sm linkish" href="admin~car.html">CAR Settings</a>
+  <a class="btn sm linkish" href="admin~columns.html">List Columns</a>
+  <a class="btn sm linkish" href="admin~security.html">Security</a>
+  <a class="btn sm linkish" href="not-in-preview.html">Kiosks</a>
+  <a class="btn sm linkish" href="admin~delegations.html">Delegations</a>
+  <a class="btn sm linkish" href="admin~reminders.html">Reminders</a>
+  <a class="btn sm linkish" href="admin~review-intervals.html">Review Intervals</a>
+  <a class="btn sm linkish" href="lpa~admin.html">LPA</a>
+  <a class="btn sm linkish" href="admin~audit.html">Audit Trail</a>
+</nav>
+<form class="card pad col g12 narrowpage" method="post" action="not-in-preview.html">
+  <h2>Jobs and Processes</h2>
+  <p class="muted">The jobs and processes work instructions and templates are filed under, for example Paint line 1, Pretreatment, Cure oven, Inspection or Packing. Templates, the library's By plant view and kiosks group documents by them.</p>
+  
+  
+  <div class="field"><label for="jobs">Jobs and processes, one per line</label><textarea class="input tall" id="jobs" name="jobs" aria-describedby="jobshelp">Pretreatment
+Racking and masking
+Paint line 1
+Paint line 2
+Cure oven
+Inspection
+Packing
+E-coat line | S5
+Powder booth | S16</textarea></div>
+  <p class="small muted" id="jobshelp">Write only the name for a job every plant has. For a job only some plants have, add a | and the plant numbers or codes, separated by commas, for example <b>Paint line 3 | 4, 7</b>. The order here is the order on the pages. Company-wide documents can use any job.</p>
+  <div><button class="btn primary" type="submit">Save jobs and processes</button></div>
+</form>
+<details class="card pad narrowpage"><summary>Plant numbers and codes</summary>
+  <div class="tablewrap"><table><thead><tr><th scope="col">Number</th><th scope="col">Code</th><th scope="col">Plant</th></tr></thead>
+  <tbody><tr><td>999</td><td>HQ</td><td>HQ, Head office</td></tr><tr><td>5</td><td>S5</td><td>S5, Sample site 5</td></tr><tr><td>1005</td><td>S1005</td><td>S1005, Sample site 1005</td></tr><tr><td>23</td><td>S23</td><td>S23, Sample site 23</td></tr><tr><td>40</td><td>S40</td><td>S40, Sample site 40</td></tr><tr><td>8</td><td>S8</td><td>S8, Sample site 8</td></tr><tr><td>1008</td><td>S1008</td><td>S1008, Sample site 1008</td></tr><tr><td>9</td><td>S9</td><td>S9, Sample site 9</td></tr><tr><td>11</td><td>S11</td><td>S11, Sample site 11</td></tr><tr><td>12</td><td>S12</td><td>S12, Sample site 12</td></tr><tr><td>16</td><td>S16</td><td>S16, Sample site 16</td></tr><tr><td>18</td><td>S18</td><td>S18, Sample site 18</td></tr><tr><td>19</td><td>S19</td><td>S19, Sample site 19</td></tr><tr><td>20</td><td>S20</td><td>S20, Sample site 20</td></tr><tr><td>21</td><td>S21</td><td>S21, Sample site 21</td></tr><tr><td>24</td><td>S24</td><td>S24, Sample site 24</td></tr><tr><td>26</td><td>S26</td><td>S26, Sample site 26</td></tr><tr><td>29</td><td>S29</td><td>S29, Sample site 29</td></tr><tr><td>1029</td><td>S1029</td><td>S1029, Sample site 1029</td></tr><tr><td>32</td><td>S32</td><td>S32, Sample site 32</td></tr><tr><td>36</td><td>S36</td><td>S36, Sample site 36</td></tr><tr><td>41</td><td>S41</td><td>S41, Sample site 41</td></tr><tr><td>90</td><td>S90</td><td>S90, Sample site 90</td></tr><tr><td>17</td><td>S17</td><td>S17, Sample site 17</td></tr><tr><td>31</td><td>S31</td><td>S31, Sample site 31</td></tr><tr><td>34</td><td>S34</td><td>S34, Sample site 34</td></tr><tr><td>35</td><td>S35</td><td>S35, Sample site 35</td></tr><tr><td>39</td><td>S39</td><td>S39, Sample site 39</td></tr><tr><td>30</td><td>S30</td><td>S30, Sample site 30</td></tr></tbody></table></div>
+</details>
+</div></main>
+</div>
+</body>
+</html>
