@@ -219,3 +219,48 @@ tbody tr:hover{background:color-mix(in srgb,var(--tint) 35%,var(--surface))}
 .list a.btn::before{display:none}
 .bubble .inlinebox summary.btn{min-height:28px;padding:0 9px;border-radius:7px;font-size:12px;font-weight:600}
 .bubble > .row{gap:4px 8px}
+
+/* ---------- color layer: every page takes its module's accent (--acc on <main>) ----------
+   Text contrast: white sits only on accents mixed toward black (--acc-deep), never on the
+   bright --acc-hi; tinted backgrounds stay under 16% accent so body text keeps 4.5:1. */
+.main{--acc-deep:color-mix(in srgb,var(--acc,var(--c1)) 72%,#000);--acc-soft:color-mix(in srgb,var(--acc,var(--c1)) 10%,var(--surface));--acc-wash:color-mix(in srgb,var(--acc,var(--c1)) 7%,var(--bg));
+  background:radial-gradient(900px 460px at 88% -140px,color-mix(in srgb,var(--acc,var(--c1)) 22%,transparent),transparent 70%),
+    radial-gradient(700px 380px at 0% 0%,color-mix(in srgb,var(--c7) 10%,transparent),transparent 70%),
+    radial-gradient(800px 500px at 100% 100%,color-mix(in srgb,var(--c3) 9%,transparent),transparent 70%),var(--bg)}
+@media (prefers-color-scheme: dark){.main{--acc-deep:color-mix(in srgb,var(--acc,var(--c1)) 48%,#000);--acc-soft:color-mix(in srgb,var(--acc,var(--c1)) 14%,var(--surface))}}
+/* banner: module color into navy, with a second glow so each page reads in its own color */
+.main{--banner:linear-gradient(125deg,color-mix(in srgb,var(--acc,var(--c1)) 30%,#0b1a2c) 0%,color-mix(in srgb,var(--acc,var(--c1)) 55%,#0b1a2c) 55%,color-mix(in srgb,var(--acc,var(--c1)) 68%,#0b1a2c) 100%)}
+.page > :first-child:not(.floor):not(.lp):has(> h1, > div > h1, > .row > h1),.pagehead{
+  background:radial-gradient(55% 140% at 0% 0%,color-mix(in srgb,var(--acc-hi) 34%,transparent),transparent 72%),
+    radial-gradient(40% 120% at 100% 0%,color-mix(in srgb,var(--h7) 30%,transparent),transparent 70%),
+    radial-gradient(35% 90% at 80% 100%,color-mix(in srgb,var(--h3) 22%,transparent),transparent 70%),var(--banner)}
+/* side navigation: each item glows in its own module color */
+.nav a:hover{background:color-mix(in srgb,var(--acc-hi,#5aa9ff) 14%,transparent)}
+.nav a[aria-current="page"]{background:linear-gradient(90deg,color-mix(in srgb,var(--acc-hi,#5aa9ff) 30%,transparent),color-mix(in srgb,var(--acc-hi,#5aa9ff) 8%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc-hi,#5aa9ff) 35%,transparent),0 10px 24px -14px var(--acc-hi,#5aa9ff)}
+.nav a[aria-current="page"]::before{background:var(--acc-hi,#5aa9ff);box-shadow:0 0 10px var(--acc-hi,#5aa9ff)}
+.side{background:radial-gradient(130% 50% at 0% 0%,rgba(46,117,182,.55),transparent 62%),radial-gradient(90% 40% at 100% 55%,rgba(103,65,217,.28),transparent 65%),radial-gradient(110% 45% at 0% 100%,rgba(0,184,148,.24),transparent 60%),#0b1a2c}
+/* cards: an accent cap and a soft tint behind headings */
+.page .card{border-top:3px solid var(--acc,var(--c1))}
+.page .card:nth-of-type(4n+2){border-top-color:var(--c3)} .page .card:nth-of-type(4n+3){border-top-color:var(--c7)} .page .card:nth-of-type(4n+4){border-top-color:var(--c2)}
+.card > h2.pad.lineb{background:linear-gradient(90deg,var(--acc-soft),var(--surface) 70%);border-radius:var(--radius) var(--radius) 0 0}
+/* tables: tinted header, banded rows */
+th{background:var(--acc-soft,var(--tint));color:var(--text)}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--acc,var(--c1)) 4%,var(--surface))}
+tbody tr:hover{background:color-mix(in srgb,var(--acc,var(--c1)) 11%,var(--surface))}
+/* buttons, chips and inputs follow the module color */
+.main .btn.primary{background:linear-gradient(135deg,var(--acc-deep),color-mix(in srgb,var(--acc-deep) 80%,#000));border-color:var(--acc-deep);box-shadow:0 10px 20px -12px var(--acc,var(--c1))}
+.main .btn.primary:hover{background:linear-gradient(135deg,color-mix(in srgb,var(--acc-deep) 88%,#000),color-mix(in srgb,var(--acc-deep) 70%,#000))}
+.main .btn:not(.primary):hover{border-color:var(--acc,var(--c1));background:var(--acc-soft)}
+.main .chip[aria-pressed="true"],.main .chip[aria-current="true"]{background:linear-gradient(135deg,var(--acc-deep),color-mix(in srgb,var(--acc-deep) 75%,#000));color:#fff}
+.main :is(input,select,textarea):focus{border-color:var(--acc,var(--c1));box-shadow:0 0 0 3px color-mix(in srgb,var(--acc,var(--c1)) 22%,transparent)}
+.main .card a:not(.btn):not(.ktile):hover{color:var(--acc-deep)}
+/* headings in content get a small color marker */
+.page > section > h2:first-child,.page > .row > h2:first-child{display:flex;align-items:center;gap:10px}
+.page > section > h2:first-child::before,.page > .row > h2:first-child::before{content:"";width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--acc,var(--c1)),var(--c7))}
+/* nav item colors */
+.nav a:has(.ni-home){--acc-hi:var(--h1)}.nav a:has(.ni-inbox){--acc-hi:var(--h3)}.nav a:has(.ni-notifications){--acc-hi:var(--h4)}.nav a:has(.ni-records){--acc-hi:var(--h1)}.nav a:has(.ni-lpa){--acc-hi:var(--h3)}.nav a:has(.ni-audits){--acc-hi:var(--h7)}.nav a:has(.ni-dashboards){--acc-hi:var(--h5)}.nav a:has(.ni-library){--acc-hi:var(--h6)}.nav a:has(.ni-templates){--acc-hi:var(--h2)}.nav a:has(.ni-contacts){--acc-hi:var(--h7)}.nav a:has(.ni-messages){--acc-hi:var(--h3)}.nav a:has(.ni-admin){--acc-hi:var(--h8)}.nav a:has(.ni-audit){--acc-hi:var(--h8)}.nav a:has(.ni-help){--acc-hi:var(--h6)}.nav a:has(.ni-account){--acc-hi:var(--h1)}.nav a:has(.ni-equipment){--acc-hi:var(--h2)}.nav a:has(.ni-certificates){--acc-hi:var(--h4)}.nav a:has(.ni-base){--acc-hi:var(--h1)}
+/* the main button on a colored banner is bright with dark text, so it stands out */
+.page > :first-child:has(> h1, > div > h1, > .row > h1) .btn.primary,.pagehead .btn.primary{background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--acc-hi) 35%,#fff));border-color:transparent;color:#0b1a2c;box-shadow:0 10px 24px -12px var(--acc-hi)}
+.page > :first-child:has(> h1, > div > h1, > .row > h1) .btn.primary:hover,.pagehead .btn.primary:hover{background:#fff}
+/* library rows: give the title and details room before the badges */
+.docmain > .grow{flex:1 1 340px;min-width:0}
