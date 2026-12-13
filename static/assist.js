@@ -4,9 +4,10 @@
 // Without JavaScript the button opens the /assist page instead.
 (function () {
   "use strict";
-  var fab = document.querySelector("[data-assist]");
+  var opener = Array.prototype.slice.call(document.querySelectorAll("[data-assist]"));
   var panel = document.getElementById("aipanel");
-  if (!fab || !panel) return;
+  if (!opener.length || !panel) return;
+  var fab = opener[0];
   var log = panel.querySelector(".ailog");
   var form = panel.querySelector(".aiform");
   var box = panel.querySelector("textarea");
@@ -14,14 +15,17 @@
 
   function open(state) {
     panel.hidden = !state;
-    fab.setAttribute("aria-expanded", state ? "true" : "false");
-    fab.classList.toggle("on", state);
+    opener.forEach(function (o) { o.setAttribute("aria-expanded", state ? "true" : "false"); o.classList.toggle("on", state && o === fab); });
     if (state) { box.focus(); } else { fab.focus(); }
   }
-  fab.addEventListener("click", function (e) {
-    if (e.ctrlKey || e.metaKey || e.shiftKey) return; // new tab: the full page
-    e.preventDefault();
-    open(panel.hidden);
+  opener.forEach(function (o) {
+    o.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return; // new tab: the full page
+      e.preventDefault();
+      var same = o === fab;
+      fab = o;
+      open(panel.hidden || !same);
+    });
   });
   panel.querySelector("[data-aiclose]").addEventListener("click", function () { open(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) open(false); });

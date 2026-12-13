@@ -354,3 +354,11 @@ tbody tr:hover{background:color-mix(in srgb,var(--acc,var(--c1)) 11%,var(--surfa
 @media (prefers-color-scheme: dark){.aifab,.aihead,.aime{background:color-mix(in srgb,var(--c1) 52%,#000)}.aifab{border-color:color-mix(in srgb,var(--c1) 40%,#000)}}
 .assistform,.assistans{padding:16px 20px}
 .page{padding-bottom:84px}
+/* AI assist inside the page's status strip; the floating button only shows on pages without one. */
+.shell:has(.aitile) .aifab{display:none}
+.ktile.aitile{--k:var(--h7);background:linear-gradient(135deg,rgba(169,155,255,.28),rgba(90,169,255,.18));border-color:rgba(255,255,255,.28)}
+.lp-count.aitile{background:linear-gradient(135deg,rgba(169,155,255,.28),rgba(90,169,255,.18));border-color:rgba(255,255,255,.3)}
+.lp-count.aitile b{display:flex;align-items:center;gap:8px;font-size:1.35rem;white-space:nowrap}
+.shell:has(.aitile) .aipanel{bottom:20px}
+.ktile.aitile b{display:flex;align-items:center;gap:8px;font-size:1.35rem}
+.aitile.on{outline:2px solid #fff;outline-offset:2px}
