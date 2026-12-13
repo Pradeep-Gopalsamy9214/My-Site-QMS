@@ -320,3 +320,37 @@ tbody tr:hover{background:color-mix(in srgb,var(--acc,var(--c1)) 11%,var(--surfa
 .main .chip[aria-pressed="true"],.main .chip[aria-current="true"]{background:linear-gradient(180deg,color-mix(in srgb,var(--acc-deep,#22497a) 70%,#fff) 0%,var(--acc-deep,#22497a) 52%,color-mix(in srgb,var(--acc-deep,#22497a) 82%,#000) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 10px -6px var(--acc,var(--c1))}
 @media (prefers-color-scheme: dark){.chip{background:linear-gradient(180deg,#26344a,#1a2638);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}}
 .pvbtn{margin-left:8px;vertical-align:middle;min-height:32px}
+/* older page layouts: a lone button in the audit chain panel keeps its natural width */
+.chain > .btn,.chain > form{align-self:flex-start}
+/* ---------- AI assist: floating button and chat panel ---------- */
+.aifab{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 14px;border-radius:999px;color:#fff;font-weight:700;text-decoration:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 78%,#fff),var(--c1) 55%,color-mix(in srgb,var(--c1) 80%,#000));border:1px solid color-mix(in srgb,var(--c1) 70%,#000);
+  box-shadow:0 8px 24px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.45)}
+.aifab:hover,.aifab.on{filter:brightness(1.06);color:#fff}
+.aifab:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.aiico{flex:none}
+.aipanel{position:fixed;right:20px;bottom:80px;z-index:61;width:min(400px,calc(100vw - 24px));max-height:min(600px,calc(100vh - 110px));display:flex;flex-direction:column;
+  background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 48px rgba(0,0,0,.28);overflow:hidden}
+.aipanel[hidden]{display:none}
+.aihead{display:flex;align-items:flex-start;gap:8px;padding:12px 14px;color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 85%,#fff),var(--c1))}
+.aisub{opacity:.95}
+.aiclose{min-width:36px;min-height:36px;border:0;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.aiclose:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ailog{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.aimsg{padding:8px 12px;border-radius:12px;max-width:92%;line-height:1.4;overflow-wrap:anywhere}
+.aibot{align-self:flex-start;background:color-mix(in srgb,var(--c1) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--c1) 22%,var(--line))}
+.aime{align-self:flex-end;background:var(--c1);color:#fff}
+.aiwait{color:var(--muted)}
+.ailinks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ailinks a{display:flex;flex-direction:column;gap:2px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;text-decoration:none;min-height:36px;overflow-wrap:anywhere}
+.ailinks a:hover{border-color:var(--c1)}
+.aikind{font-size:12px;color:var(--muted)}
+.aiform{display:flex;gap:8px;align-items:flex-end;padding:10px 14px;border-top:1px solid var(--line)}
+.aiform textarea{flex:1;resize:vertical;min-height:44px}
+.aifoot{margin:0;padding:0 14px 10px}
+.assistans p{margin:0}
+@media print{.aifab,.aipanel{display:none}}
+@media (max-width:600px){.aifabt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.aifab{padding:0 13px}}
+@media (prefers-color-scheme: dark){.aifab,.aihead,.aime{background:color-mix(in srgb,var(--c1) 52%,#000)}.aifab{border-color:color-mix(in srgb,var(--c1) 40%,#000)}}
+.assistform,.assistans{padding:16px 20px}
+.page{padding-bottom:84px}
